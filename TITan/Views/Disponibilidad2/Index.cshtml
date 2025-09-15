@@ -1,0 +1,330 @@
+﻿@model Disponibilidad2ViewModel
+
+@{
+    ViewData["Title"] = "Consulta de Disponibilidad";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Descargar Hoteles de NewBlue</h2>
+
+
+
+    <form asp-action="Index" method="post">
+
+
+        <a href="#" class="btn btn-outline-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalProductoNewblue">
+            <i class="bi bi-gear"></i>&nbsp; Gestionar Productos Newblue
+        </a>
+
+
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Fecha" class="form-label">Fecha de inicio</label>
+                <input asp-for="Fecha" class="form-control" type="date" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ProductId" class="form-label">Product ID</label>
+                <input asp-for="ProductId" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search me-1"></i> Consultar Disponibilidad
+            </button>
+        </div>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger mt-4">@ViewBag.Error</div>
+    }
+
+    @if (ViewBag.Resultado != null)
+    {
+        <div class="mt-4">
+            <h4>Respuesta de la API:</h4>
+            <pre class="bg-light p-3 rounded border" style="max-height: 400px; overflow:auto;">@ViewBag.Resultado</pre>
+        </div>
+    }
+</div>
+
+
+
+
+<div class="modal fade" id="modalProductoNewblue" tabindex="-1" aria-labelledby="modalProductoNewblueLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">⚙️ Mantenimiento Productos Newblue</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs nav-tabs-flush px-3 pt-2" id="tabProductoNewblue" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="tab-crear-tab" data-bs-toggle="tab" data-bs-target="#tab-crear" type="button" role="tab">📝 Crear Producto</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab-tabla-tab" data-bs-toggle="tab" data-bs-target="#tab-tabla" type="button" role="tab">📦 Productos Guardados</button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4">
+                <!-- TAB: CREAR -->
+                <div class="tab-pane fade show active" id="tab-crear" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label>Destino</label>
+                            <input id="nuevoDestino" class="form-control" placeholder="Ej. Punta Cana" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>ProductId</label>
+                            <input id="nuevoProductId" type="number" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label>Nombre</label>
+                            <input id="nuevoNombre" class="form-control" placeholder="Nombre visible" />
+                        </div>
+                        <div class="col-md-6">
+                            <label>Tipo</label>
+                            <input id="nuevoTipo" class="form-control" placeholder="Ej. Essence" />
+                        </div>
+                        <div class="col-md-6">
+                            <label>Estado</label>
+                            <select id="nuevoEstado" class="form-control">
+                                <option value="1" selected>Activo</option>
+                                <option value="0">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer mt-4">
+                        <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn-guardar-destino" onclick="agregarProductoNewblue()">
+                            <i class="bi bi-save2"></i> Guardar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB: TABLA -->
+                <div class="tab-pane fade" id="tab-tabla" role="tabpanel">
+                    <div class="table-responsive mt-2">
+                        <table class="table modern-table table-sm text-center" id="tablaProductoNewblue">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Destino</th>
+                                    <th>ProductId</th>
+                                    <th>Nombre</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaProducto">
+                                <tr><td colspan="7">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div> <!-- tab-content -->
+        </div>
+    </div>
+</div>
+
+<script>
+    async function cargarProductosNewblue() {
+        const response = await fetch('/Disponibilidad2/GetProductosNewblue');
+        const data = await response.json();
+        const cuerpo = document.getElementById("cuerpoTablaProducto");
+        cuerpo.innerHTML = "";
+
+        data.forEach(p => {
+            cuerpo.innerHTML += `
+                <tr data-id="${p.id_Producto_Newblue}">
+                    <td>${p.id_Producto_Newblue}</td>
+                    <td><input value="${p.id_Destino}" class="form-control form-control-sm campo-id_destino" disabled /></td>
+                    <td><input value="${p.productId}" type="number" class="form-control form-control-sm campo-productId" disabled /></td>
+                    <td><input value="${p.nombre}" class="form-control form-control-sm campo-nombre" disabled /></td>
+                    <td><input value="${p.tipo}" class="form-control form-control-sm campo-tipo" disabled /></td>
+                    <td>
+                        <select class="form-control form-control-sm campo-estado" disabled>
+                            <option value="1" ${p.estado === 1 ? "selected" : ""}>Activo</option>
+                            <option value="0" ${p.estado === 0 ? "selected" : ""}>Inactivo</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" onclick="toggleEditarProducto(this)">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="eliminarProductoNewblue(${p.id_Producto_Newblue})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function toggleEditarProducto(button) {
+        const row = button.closest('tr');
+        const isEditing = row.classList.toggle('editando');
+
+        const inputs = row.querySelectorAll('input, select');
+        inputs.forEach(input => input.disabled = !isEditing);
+
+        if (isEditing) {
+            button.innerHTML = '<i class="bi bi-save2"></i> Guardar';
+            button.classList.remove('btn-outline-primary');
+            button.classList.add('btn-success');
+        } else {
+            button.innerHTML = '<i class="bi bi-pencil-square"></i> Editar';
+            button.classList.remove('btn-success');
+            button.classList.add('btn-outline-primary');
+            guardarEdicionProducto(row);
+        }
+    }
+
+    function guardarEdicionProducto(row) {
+        const id = row.dataset.id;
+
+        const producto = {
+            id_Producto_Newblue: parseInt(id),
+            id_Destino: row.querySelector('.campo-id_destino').value,
+            productId: parseInt(row.querySelector('.campo-productId').value),
+            nombre: row.querySelector('.campo-nombre').value,
+            tipo: row.querySelector('.campo-tipo').value,
+            estado: parseInt(row.querySelector('.campo-estado').value)
+        };
+
+        fetch('/Disponibilidad2/EditarProductoNewblue', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(producto)
+        }).then(() => cargarProductosNewblue());
+    }
+
+    function eliminarProductoNewblue(id) {
+        if (!confirm("¿Estás seguro de eliminar este producto?")) return;
+
+        fetch(`/Disponibilidad2/EliminarProductoNewblue/${id}`, {
+            method: 'DELETE'
+        }).then(() => cargarProductosNewblue());
+    }
+
+    function agregarProductoNewblue() {
+        const nuevo = {
+            id_Destino: document.getElementById("nuevoDestino").value,
+            productId: parseInt(document.getElementById("nuevoProductId").value),
+            nombre: document.getElementById("nuevoNombre").value,
+            tipo: document.getElementById("nuevoTipo").value,
+            estado: parseInt(document.getElementById("nuevoEstado").value)
+        };
+
+        fetch('/Disponibilidad2/GuardarProductoNewblue', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nuevo)
+        }).then(() => {
+            cargarProductosNewblue();
+            document.getElementById("nuevoDestino").value = "";
+            document.getElementById("nuevoProductId").value = "";
+            document.getElementById("nuevoNombre").value = "";
+            document.getElementById("nuevoTipo").value = "";
+            document.getElementById("nuevoEstado").value = "1";
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById("modalProductoNewblue")
+            .addEventListener("shown.bs.modal", cargarProductosNewblue);
+    });
+</script>
+
+
+<style>
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+    select.gordito-select {
+        height: 50px !important;
+        padding: 12px 16px !important;
+        font-size: 1.1rem !important;
+        border-radius: 12px !important;
+        border: 1px solid #ccc !important;
+        font-weight: 500 !important;
+        background-color: #fff !important;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.2s ease-in-out;
+    }
+
+        select.gordito-select:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+            outline: none !important;
+        }
+
+
+
+
+    .tabla-mini {
+        font-size: 8px;
+    }
+
+        .tabla-mini th,
+        .tabla-mini td {
+            padding: 0.35rem 0.5rem;
+            vertical-align: middle;
+        }
+
+        .tabla-mini .badge {
+            font-size: 8px;
+            padding: 0.25em 0.6em;
+        }
+
+        .tabla-mini th {
+            white-space: nowrap;
+        }
+
+        .tabla-mini td {
+            white-space: nowrap;
+        }
+</style>

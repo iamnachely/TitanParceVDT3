@@ -1,0 +1,65 @@
+﻿@model TITan.Models.Tipo_AlojamientoViewModel
+@{
+    ViewData["Title"] = "Crear Tipo Alojamiento ";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear Tipo Alojamiento  </h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+
+                <div class="form-group form-col">
+                    <label class="control-label">Codigo Tipo Alojamiento</label>
+                    <input asp-for="Id_Tipo_Alojamiento" class="form-control" placeholder="Ingrese el Codigo de Tipo Alojamiento" />
+                    <span asp-validation-for="Id_Tipo_Alojamiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Descripcion</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingrese una Descripción" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+
+
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+
+
+        </form>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

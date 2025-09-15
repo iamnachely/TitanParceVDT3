@@ -1,0 +1,571 @@
+﻿@using X.PagedList
+@model IPagedList<TITan.Models.DestinoViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<form id="tokenForm" method="post" style="display: none;">
+    @Html.AntiForgeryToken()
+</form>
+
+<!-- Header -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="page-title">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Gestión de Destinos
+                </h1>
+                <p class="page-subtitle text-muted">Administra los destinos disponibles en el sistema</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="badge bg-primary fs-6">
+                    <i class="bi bi-list-ul"></i> Total: @Model.TotalItemCount
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Barra de acciones -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <div class="row g-3 align-items-center">
+@*             <div class="col-auto">
+                <a asp-action="CreateManual" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i>
+                    Crear Destino 7 idiomas
+                </a>
+            </div> *@
+            <div class="col-auto">
+                <a asp-action="CreateOrUpdate" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i>
+                    Crear Destino 
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <div class="row g-3 align-items-center">
+            <div class="col">
+                <form method="get" asp-action="Index" class="mb-4">
+                    <div class="card shadow-lg p-4 border-0 bg-gradient rounded-4 position-relative overflow-hidden">
+                        <!-- Decorative background elements -->
+                        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+                            <div class="bg-primary rounded-circle position-absolute" style="width: 120px; height: 120px; top: -60px; right: -60px;"></div>
+                            <div class="bg-info rounded-circle position-absolute" style="width: 80px; height: 80px; bottom: -40px; left: -40px;"></div>
+                        </div>
+
+                        <div class="position-relative">
+                            <h5 class="mb-4 text-primary fw-bold d-flex align-items-center">
+                                <span class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                    <i class="bi bi-funnel-fill text-primary"></i>
+                                </span>
+                                Filtrar Destinos
+                            </h5>
+
+<div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+
+    <div class="col">
+        <div class="form-floating">
+            <select id="idDestino" name="idDestino" class="form-select form-select-lg border-2 rounded-3 shadow-sm" placeholder="ID Destino">
+                @if (!string.IsNullOrEmpty(ViewBag.IdDestino))
+                {
+                    <option selected>@ViewBag.IdDestino</option>
+                }
+            </select>
+            <label for="idDestino" class="text-muted fw-medium">
+                <i class="bi bi-geo-alt-fill me-2 text-primary"></i>ID Destino
+            </label>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="form-floating">
+            <select id="idPais" name="idPais" class="form-select form-select-lg border-2 rounded-3 shadow-sm" placeholder="ID País">
+                @if (!string.IsNullOrEmpty(ViewBag.IdPais))
+                {
+                    <option selected>@ViewBag.IdPais</option>
+                }
+            </select>
+            <label for="idPais" class="text-muted fw-medium">
+                <i class="bi bi-flag-fill me-2 text-success"></i>ID País
+            </label>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="form-floating">
+            <select id="id" name="id" class="form-select form-select-lg border-2 rounded-3 shadow-sm" placeholder="ID">
+                @if (ViewBag.Id != null)
+                {
+                    <option selected>@ViewBag.Id</option>
+                }
+            </select>
+            <label for="id" class="text-muted fw-medium">
+                <i class="bi bi-hash me-2 text-info"></i>ID
+            </label>
+        </div>
+    </div>
+
+</div>
+
+
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold text-uppercase tracking-wide position-relative overflow-hidden">
+                                            <span class="position-relative z-1">
+                                                <i class="bi bi-search me-2"></i>
+                                                Buscar
+                                            </span>
+                                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-white opacity-0"></div>
+                                        </button>
+
+                                        <a href="@Url.Action("Index", "Destino")"
+                                           class="btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill shadow-sm fw-bold text-uppercase">
+                                            <i class="bi bi-arrow-clockwise me-2"></i>
+                                            Limpiar
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenido -->
+<div class="content-section">
+    <div class="container-fluid">
+        @if (Model.Any())
+        {
+            <div class="results-info">
+                <small class="text-muted">Mostrando @Model.FirstItemOnPage - @Model.LastItemOnPage de @Model.TotalItemCount destinos</small>
+            </div>
+
+            <div class="card table-card">
+                <table class="table table-hover mb-0">
+                    <thead class="table-header">
+                        <tr>
+                            <th><i class="bi bi-geo-alt"></i> Destino</th>
+                            <th><i class="bi bi-translate"></i> Idioma</th>
+                            <th><i class="bi bi-flag-fill"></i> País</th>
+                            <th><i class="bi bi-hash"></i> ID</th>
+                            <th><i class="bi bi-compass"></i> Latitud</th>
+                            <th><i class="bi bi-compass"></i> Longitud</th>
+                            <th class="text-center"><i class="bi bi-gear"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr data-id-destino="@item.Id_Destino" data-id-idioma="@item.Id_Idioma">
+                                <td>@item.Id_Destino</td>
+                                <td>@item.Id_Idioma</td>
+                                <td>@item.NombrePais</td>
+                                <td>@item.Id</td>
+                                <td>@item.Latitud</td>
+                                <td>@item.Longitud</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edictar"
+                                           asp-route-id_destino="@item.Id_Destino"
+                                           asp-route-id_idioma="@item.Id_Idioma"
+                                           class="btn btn-outline-info btn-sm shadow-sm px-3 rounded-circle d-flex align-items-center justify-content-center"
+                                           data-bs-toggle="tooltip"
+                                           title="Editar destino">
+                                            <i class="bi bi-pencil-fill fs-6"></i>
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm shadow-sm px-3 rounded-circle d-flex align-items-center justify-content-center btn-eliminar"
+                                                data-id-destino="@item.Id_Destino"
+                                                data-id-idioma="@item.Id_Idioma"
+                                                data-bs-toggle="tooltip"
+                                                title="Eliminar destino">
+                                            <i class="bi bi-trash-fill fs-6"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-wrapper mt-3">
+                @await Html.PartialAsync("_paginacion", Model)
+            </div>
+        }
+        else
+        {
+            <div class="empty-state text-center p-5">
+                <i class="bi bi-geo-alt fs-1 text-primary"></i>
+                <h3 class="mt-3">No hay destinos registrados</h3>
+                <p class="text-muted">Haz clic en los botones para agregar el primer destino al sistema</p>
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <a asp-action="CreateManual" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Crear Destino 7 idiomas
+                    </a>
+                    <a asp-action="CreateOrUpdate" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Crear Destino 1 idioma
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Estilos del header */
+    .page-header {
+        background: linear-gradient(135deg, #81d4fa 0%, #4fc3f7 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(129, 212, 250, 0.3);
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+    }
+
+    .badge {
+        padding: 0.75rem 1.5rem;
+        border-radius: 2rem;
+    }
+
+    /* Barra de acciones */
+    .action-bar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        margin-bottom: 1rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 2px 10px rgba(79, 195, 247, 0.1);
+    }
+
+    /* Botones principales */
+    .btn-primary {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(79, 195, 247, 0.5);
+            background: linear-gradient(135deg, #29b6f6 0%, #03a9f4 100%);
+        }
+
+    /* Card de filtros */
+    .card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(79, 195, 247, 0.15);
+    }
+
+    .bg-gradient {
+        background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+    }
+
+    /* Formularios */
+    .form-floating .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 1rem 0.75rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-floating .form-control:focus {
+            border-color: #4fc3f7;
+            box-shadow: 0 0 0 0.25rem rgba(79, 195, 247, 0.25);
+        }
+
+    .form-floating label {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Botones de búsqueda */
+    .btn-lg.rounded-pill {
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #6c757d;
+        color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    /* Tabla */
+    .content-section {
+        padding: 1rem 0;
+    }
+
+    .results-info {
+        margin-bottom: 1rem;
+        padding: 0 1rem;
+    }
+
+    .table-card {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(79, 195, 247, 0.15);
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        color: white;
+    }
+
+        .table-header th {
+            border: none;
+            padding: 1.25rem 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: rgba(79, 195, 247, 0.08);
+            transform: scale(1.01);
+        }
+
+    .table tbody td {
+        padding: 1.25rem 1rem;
+        vertical-align: middle;
+        border-color: #f8f9fa;
+    }
+
+    /* Botones de acción */
+    .btn-group .btn {
+        width: 38px;
+        height: 38px;
+        transition: all 0.2s ease-in-out;
+        margin: 0 2px;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #4fc3f7;
+        color: white;
+        border-color: #4fc3f7;
+        transform: scale(1.1);
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+        border-color: #dc3545;
+        transform: scale(1.1);
+    }
+
+    .btn .bi {
+        margin: 0;
+    }
+
+    /* Estado vacío */
+    .empty-state {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(79, 195, 247, 0.15);
+        margin: 2rem 0;
+    }
+
+        .empty-state i {
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+
+    /* Paginación */
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    /* Animaciones */
+
+
+    .page-header, .action-bar, .card, .table-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Responsive */
+
+
+    /* SweetAlert personalización */
+    .swal2-border-radius {
+        border-radius: 15px !important;
+    }
+
+    .swal2-popup {
+        box-shadow: 0 15px 35px rgba(79, 195, 247, 0.3) !important;
+    }
+</style>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Tooltips
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+
+            // Alertas iniciales
+            const tipo = '@TempData["AlertaTipo"]';
+            const mensaje = @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]));
+
+            if (tipo && mensaje) {
+                Swal.fire({
+                    icon: tipo === 'success' ? 'success' : 'error',
+                    title: tipo === 'success' ? 'Éxito' : 'Error',
+                    text: mensaje,
+                    confirmButtonColor: '#3b82f6'
+                });
+            }
+        });
+
+        // Función original de eliminar manteniendo la funcionalidad AJAX
+        function confirmarEliminar(idDestino, idIdioma) {
+            Swal.fire({
+                title: '¿Eliminar destino?',
+                text: `Se eliminará el destino ${idDestino} con idioma ${idIdioma}`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                background: '#fff',
+                customClass: {
+                    popup: 'swal2-border-radius'
+                }
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+                    const response = await fetch('/Destino/Eliminar', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        },
+                        body: `__RequestVerificationToken=${encodeURIComponent(token)}&id_destino=${encodeURIComponent(idDestino)}&id_idioma=${encodeURIComponent(idIdioma)}`
+                    });
+
+                    if (response.ok) {
+                        const row = document.querySelector(`tr[data-id-destino='${idDestino}'][data-id-idioma='${idIdioma}']`);
+                        if (row) row.remove();
+
+                        const resultText = await response.text();
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Eliminado',
+                            text: 'Destino eliminado correctamente.',
+                            confirmButtonColor: '#3b82f6'
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'No se pudo eliminar el destino.',
+                            confirmButtonColor: '#3b82f6'
+                        });
+                    }
+                }
+            });
+        }
+
+        // Event listeners para botones eliminar
+        document.querySelectorAll('.btn-eliminar').forEach(button => {
+            button.addEventListener('click', function () {
+                const idDestino = this.dataset.idDestino;
+                const idIdioma = this.dataset.idIdioma;
+                confirmarEliminar(idDestino, idIdioma);
+            });
+        });
+
+
+
+          new TomSelect("#idDestino", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 10,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Destino/BuscarIdDestino?term=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#idPais", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 10,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Destino/BuscarIdPais?term=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#id", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 10,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Destino/BuscarIdDestinoInt?term=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(callback).catch(() => callback());
+        }
+    });
+    </script>
+}

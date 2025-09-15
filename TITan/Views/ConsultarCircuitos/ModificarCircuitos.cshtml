@@ -1,0 +1,170 @@
+﻿@{
+    Layout = null; // Para que sea una vista parcial
+}
+
+<!-- Modal Bootstrap -->
+<div class="modal fade" id="modalModificarCircuitos" tabindex="-1" aria-labelledby="modalModificarCircuitosLabel" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="modalModificarOfertasLabel">
+                    <strong><i class="bi bi-wrench-adjustable m-2"></i>Modificar los Circuitos mostradas</strong>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <!-- Cuerpo del modal con scroll -->
+            <div class="modal-body">
+                <div class="modal-scroll">
+                    <div class="row">
+                        <!-- Columna A -->
+                        <div class="col-md-6">
+                            <label>Tour Op.</label>
+                            <select class="form-select">
+                                <option selected>Seleccione una Tour_op</option>
+                            </select>
+
+                            <label>Hotel</label>
+                            <input type="text" class="form-control">
+
+                            <label>Orígenes</label>
+                            <select class="form-select">
+                                <option selected>Seleccione un Origen</option>
+                            </select>
+
+                            <label>Precio Original</label>
+                            <input type="number" class="form-control">
+
+                            <label>Precio Final</label>
+                            <input type="number" class="form-control">
+
+                            <label>Fecha de baja</label>
+                            <input type="date" class="form-control">
+
+                            <label>Vuelo IDA sale</label>
+                            <input type="time" class="form-control">
+
+                            <label>Línea Aérea</label>
+                            <input type="text" class="form-control">
+
+                            <label>Línea Aérea Local</label>
+                            <input type="text" class="form-control">
+
+                            <label>Destino ID</label>
+                            <input type="text" class="form-control">
+
+
+                        </div>
+
+                        <!-- Columna B -->
+                        <div class="col-md-6">
+                            <label>Campañas</label>
+                            <select class="form-select">
+                                <option selected>Seleccione una Campaña</option>
+                            </select>
+
+                            <label>Noches</label>
+                            <input type="number" class="form-control">
+
+                            <label>Régimen</label>
+                            <input type="text" class="form-control">
+
+                            <label>Destino</label>
+                            <select class="form-select">
+                                <option selected>Seleccione un Destino</option>
+                            </select>
+
+                            <label>Descuento</label>
+                            <input type="number" class="form-control">
+
+                            <label>+/- Supl.</label>
+                            <input type="number" class="form-control">
+
+                            <label>Código Oferta</label>
+                            <input type="text" class="form-control">
+
+                            <label>Vuelo REG sale</label>
+                            <input type="time" class="form-control">
+
+                            <label>ID Vuelo</label>
+                            <input type="text" class="form-control">
+
+                            <label>Escala en</label>
+                            <select class="form-select">
+                                <option selected>Escala</option>
+                            </select>
+
+                            <label>Escala Regreso</label>
+                            <select class="form-select">
+                                <option selected>Escala Regreso</option>
+                            </select>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer con botón de actualización general -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-A">
+                    <i class="bi bi-files m-2"></i> Duplicar
+                </button>
+                <button type="button" class="btn btn-B" data-bs-dismiss="modal"><i class="bi bi-door-closed m-2"></i>Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Asegurar que el modal esté bien centrado y sea grande */
+    .modal-dialog {
+        max-width: 1400px !important;
+        width: 95% !important;
+        position: absolute;
+        top: 25% !important;
+        left: 50% !important;
+        transform: translate(-50%, -40%) !important;
+    }
+
+    /* Ajustar el contenido del modal */
+    .modal-content {
+        min-width: 1100px !important;
+        max-width: 1100px !important;
+        width: 100% !important;
+    }
+
+    /* Hacer que el contenido tenga scroll */
+    .modal-scroll {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    /* Agregar espacio entre cada input y select */
+    .modal-body label {
+        font-size: 14px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .modal-body .form-control,
+    .modal-body .form-select {
+        font-size: 14px !important;
+        padding: 5px !important;
+        height: 30px !important;
+        margin-bottom: 15px !important; /* Espaciado entre los elementos */
+    }
+
+    /* Separación entre las columnas */
+    .col-md-6 {
+        padding-right: 15px !important;
+        padding-left: 15px !important;
+    }
+
+    /* Asegurar que las filas del formulario tengan espacio */
+    .row {
+        margin-bottom: 20px !important; /* Espaciado entre filas */
+    }
+</style>
+
+

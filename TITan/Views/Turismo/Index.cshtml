@@ -1,0 +1,121 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.TurismoViewModel>
+
+@{
+    ViewData["Title"] = "Turismos";
+}
+
+
+<div class="titulo">
+    <center>
+        <h1>Turismos</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div class="search-container">
+
+        <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+        <span class="search-icon" onclick="this.closest('form').submit();">
+            <i class="bi bi-search"></i>
+        </span>
+    </div>
+</div>
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Código Idioma</th>
+            <th>Nombre</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Nombre</td>
+                <td>
+                    <a asp-action="EditarTurismo"
+                       asp-route-id_idioma="@item.Id_Idioma"
+                       asp-route-nombre="@item.Nombre"
+                       asp-controller="Turismo" class="action-buttonA"> <i class="bi bi-pencil-square"></i></a>
+
+                    <button type="button" class="btn-borde-rojoA"
+                            onclick="confirmarEliminarTurismo('@item.Id_Idioma', '@item.Nombre')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmarEliminarTurismo(idIdioma, nombre) {
+        Swal.fire({
+            title: `¿Eliminar "${nombre}" (${idIdioma})?`,
+            text: "¡Esta acción no se puede deshacer!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3b82f6',  // azul
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch('/Turismo/EliminarTurismo', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ Id_Idioma: idIdioma, Nombre: nombre })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Eliminado',
+                            text: 'El turismo ha sido eliminado correctamente.',
+                            confirmButtonColor: '#3b82f6'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: data.message || 'No se pudo eliminar el turismo.',
+                            confirmButtonColor: '#3b82f6'
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Ocurrió un error al eliminar el turismo.',
+                        confirmButtonColor: '#3b82f6'
+                    });
+                });
+            }
+        });
+    }
+</script>
+

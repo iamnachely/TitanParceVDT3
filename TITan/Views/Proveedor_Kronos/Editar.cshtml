@@ -1,0 +1,121 @@
+﻿@model TITan.Models.Alojamiento_FiltroViewModel
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Alojamiento Filtro</title>
+    <style>
+        /* Estilo para hacer el formulario más atractivo */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Títulos centrados y con espaciado */
+        h2 {
+            font-size: 24px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Espaciado y bordes suaves para los inputs */
+        .form-control {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo de los botones transparentes */
+        .btn-success, .btn-secondary {
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: transparent;
+            border: 2px solid; /* Borde transparente inicial */
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Botón de éxito (Editar) */
+        .btn-success {
+            color: #28a745;
+            border-color: #28a745;
+        }
+
+        /* Botón secundario (Regresar) */
+        .btn-secondary {
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+
+        /* Hover para los botones */
+        .btn-success:hover {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: #6c757d;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Alineación de los botones */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-content-between {
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Editar Alojamiento Filtro</h2>
+    <br />
+    <form asp-action="EditarAlojamiento_Filtro" method="post" class="shadow p-4 bg-white rounded">
+        <div class="form-group">
+            <label for="Id_Alojamiento">Código de Alojamiento</label>
+            <input type="text" class="form-control" id="Id_Alojamiento" value="@Model.Id_Alojamiento" readonly />
+            <input type="hidden" asp-for="Id_Alojamiento" />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Idioma">Idioma</label>
+            <input type="text" class="form-control" id="Id_Idioma" value="@Model.Id_Idioma" readonly />
+            <input type="hidden" asp-for="Id_Idioma" />
+        </div>
+
+        <div class="form-group">
+            <label for="Nombre_Filtro">Nombre del Filtro</label>
+            <select asp-for="Nombre_Filtro" class="form-control" asp-items="Model.Filtros">
+                <option value="">Seleccione un filtro</option>
+            </select>
+        </div>
+
+        <div class="form-group d-flex justify-content-between">
+            <input type="submit" value="Editar" class="btn btn-success btn-lg px-5" />
+            <a asp-action="Index" class="btn btn-secondary btn-lg px-5">Regresar</a>
+        </div>
+    </form>
+
+</body>
+</html>
+

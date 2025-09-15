@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "Circuito";
+}
+@model TITan.Models.CargarOfertaViewModel
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+<div class="tituloCircuito">
+    <center><h1>Cargar Circuitos</h1></center>
+</div>
+<br /><br/>
+<!-- Tabs Navigation -->
+<ul class="nav nav-tabs mb-3" id="tabsCircuito" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-datos" data-bs-toggle="tab" data-bs-target="#datos" type="button" role="tab">📋 Datos Principales</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-vuelos" data-bs-toggle="tab" data-bs-target="#vuelos" type="button" role="tab">✈️ Datos Vuelos</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-calendario" data-bs-toggle="tab" data-bs-target="#calendario" type="button" role="tab">📅 Datos Calendario</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-carga" data-bs-toggle="tab" data-bs-target="#carga" type="button" role="tab">📂 Cargar Datos</button>
+    </li>
+</ul>
+<br /><br />
+<!-- Tabs Content -->
+<div class="tab-content" id="tabsCircuitoContent">
+    <!-- Tab 1 -->
+    <!-- Tab 1 -->
+    <div class="tab-pane fade show active" id="datos" role="tabpanel">
+        <div class="p-3 border rounded">
+            <h5 class="mb-3">📋 Datos Principales</h5>
+
+            <div class="row g-3">
+                <!-- ID Oferta + Botón Generar -->
+                <div class="col-md-4">
+                    <label for="idOferta">ID Oferta</label>
+                    <input type="text" id="idOferta" class="form-control" disabled />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-outline-primary w-100" onclick="generarId()">
+                        <i class="bi bi-magic me-2"></i> Generar
+                    </button>
+                </div>
+
+                <!-- Tipo Servicio + Idioma -->
+                <div class="col-md-6">
+                    <label for="Id_Tipo_Servicio">Tipo Servicio</label>
+                    <select id="Id_Tipo_Servicio" name="Id_Tipo_Servicio" class="form-control">
+                        <option value="">Seleccione un Tipo Servicio</option>
+                        <option value="1">Hotel</option>
+                        <option value="2">Vuelo</option>
+                        <option value="3">Circuito</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="Id_Idioma">Idioma</label>
+                    <select id="Id_Idioma" name="Id_Idioma" class="form-control">
+                        <option value="">Seleccione un idioma</option>
+                        <option value="ES">Español</option>
+                        <option value="EN">Inglés</option>
+                        <option value="FR">Francés</option>
+                    </select>
+                </div>
+
+                <!-- Código Servicio + Botón Actualizar -->
+                <div class="col-md-4">
+                    <label for="CodigoServicio">Código Servicio</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" id="ActualizarCodigo" class="btn btn-outline-secondary w-100" onclick="actualizarCodigoServicio()" title="Actualizar Código">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Proveedor + Descuento -->
+                <div class="col-md-6">
+                    <label for="Id_Proveedor">Selecciona Proveedor</label>
+                    <select id="Id_Proveedor" name="Id_Proveedor" class="form-control select-proveedor">
+                        <option value="">Seleccione un proveedor</option>
+                        <option value="1">Newblue</option>
+                        <option value="2">Travelplan</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="Descuento">Descuento</label>
+                    <input class="form-control" name="Descuento" value="0" id="Descuento" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+
+                <!-- Origen + Destino -->
+                <div class="col-md-4">
+                    <label for="Id_Origen">Select Origen</label>
+                    <select id="Id_Origen" name="Id_Origen" class="form-control">
+                        <option value="">Seleccione un origen</option>
+                        <option value="PUJ">Punta Cana</option>
+                        <option value="MAD">Madrid</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="Id_Destino">Select Destino</label>
+                    <select id="Id_Destino" name="Id_Destino" class="form-control">
+                        <option value="">Seleccione un destino</option>
+                        <option value="ROM">Roma</option>
+                        <option value="NYC">Nueva York</option>
+                    </select>
+                    <div id="tagsContainer" class="mt-2"></div>
+                </div>
+
+                <!-- Nombre del Circuito -->
+                <div class="col-md-6 mt-3">
+                    <label for="nombre_circuito">Nombre del circuito</label>
+                    <select id="nombre_circuito" name="Nombre_Circuito" class="form-control">
+                        <option value="">Seleccione un circuito</option>
+                        <option value="1">Caribe Express</option>
+                        <option value="2">Europa Mágica</option>
+                    </select>
+                </div>
+
+                <!-- Campos ocultos -->
+                <div class="col-md-4" style="display: none">
+                    <label for="Fecha_Baja">Fecha de Baja</label>
+                    <input type="date" id="Fecha_Baja" value="2025-01-01" name="Fecha_Baja" class="form-control datepicker" />
+                </div>
+                <div class="col-md-4" style="display: none" id="Oferta-input">
+                    <label for="ofertaEspecial">Oferta Especial</label>
+                    <input class="form-control" name="ofertaEspecial" value="Oferta" id="ofertaEspecial" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="col-md-4" style="display: none" id="Noches-input">
+                    <label for="nochesCombinados">Noches</label>
+                    <input class="form-control" name="noches-combinado" value="7" id="nochesCombinados" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+
+                <!-- Botón Agregar Hotel -->
+                <div class="col-12">
+                    <button type="button" id="addHotelForm" class="btn btn-primary mt-3">
+                        <i class="bi bi-plus-circle me-2"></i> Agregar Hotel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Tab 2 -->
+    <div class="tab-pane fade" id="vuelos" role="tabpanel">
+        <div class="p-3 border rounded">
+            <h5>✈️ Datos Vuelos</h5>
+            <!-- Aquí van los campos de vuelo -->
+            <div class="mb-3">
+                <label class="form-label">Código de Vuelo</label>
+                <input type="text" class="form-control" name="CodigoVuelo" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3 -->
+    <div class="tab-pane fade" id="calendario" role="tabpanel">
+        <div class="p-3 border rounded">
+            <h5>📅 Datos Calendario</h5>
+            <!-- Aquí van los campos de calendario -->
+            <div class="mb-3">
+                <label class="form-label">Fecha de Salida</label>
+                <input type="date" class="form-control" name="FechaSalida" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 4 -->
+    <div class="tab-pane fade" id="carga" role="tabpanel">
+        <div class="p-3 border rounded">
+            <h5>📂 Cargar Datos</h5>
+            <!-- Aquí van campos finales para confirmar la carga -->
+            <div class="mb-3">
+                <label class="form-label">Archivo Excel</label>
+                <input type="file" class="form-control" name="ArchivoExcel" accept=".xlsx" />
+            </div>
+            <button class="btn btn-success" type="submit">📤 Cargar</button>
+        </div>
+    </div>
+</div>

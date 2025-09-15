@@ -1,0 +1,858 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Inicio";
+    // var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+    // var nombreUsuario = HttpContextAccessor.HttpContext.Session.GetString("NombreUsuario");
+    // var rolUsuario = HttpContextAccessor.HttpContext.Session.GetString("Rol");
+    // ViewBag.UserName = userName;
+    // ViewBag.NombreUsuario = nombreUsuario;
+    // ViewBag.RolUsuario = rolUsuario;
+}
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITAN ParceVDT- Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 0.5rem 1.2rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            height: 110px; /* compacto pero sin cortar */
+        }
+
+        .stat-icon {
+            background-color: #bce3f8;
+            color: #fff;
+            font-size: 1.4rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4a90e2;
+            margin-left: 0.4rem;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #87ceeb 0%, #add8e6 100%);
+            --secondary-gradient: linear-gradient(135deg, #b3d9ff 0%, #87ceeb 100%);
+            --success-gradient: linear-gradient(135deg, #87ceeb 0%, #b3d9ff 100%);
+            --warning-gradient: linear-gradient(135deg, #add8e6 0%, #e0f6ff 100%);
+            --dark-bg: #f0f8ff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #2c5f7d;
+            --text-secondary: #4682b4;
+            --border-color: rgba(173, 216, 230, 0.3);
+            --shadow-light: 0 4px 20px rgba(135, 206, 235, 0.15);
+            --shadow-medium: 0 8px 30px rgba(135, 206, 235, 0.25);
+            --shadow-heavy: 0 20px 60px rgba(135, 206, 235, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f6ff 0%, #b3d9ff 25%, #87ceeb 50%, #add8e6 75%, #e0f6ff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(135, 206, 235, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+
+
+        /* Header Section */
+        .hero-section {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            max-width: 95%;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 200%;
+                height: 200%;
+                background: conic-gradient(from 0deg, transparent, rgba(135, 206, 235, 0.2), transparent);
+                animation: rotate 20s linear infinite;
+            }
+
+
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c5f7d 0%, #4682b4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(135, 206, 235, 0.3);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: #2c5f7d;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Profile Section */
+        .profile-wrapper {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .user-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(135, 206, 235, 0.8);
+            box-shadow: 0 8px 32px rgba(135, 206, 235, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            object-fit: cover;
+        }
+
+            .user-avatar:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 20px 60px rgba(135, 206, 235, 0.5);
+            }
+
+        .upload-icon {
+            margin-top: -20px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+        }
+
+            .upload-icon:hover {
+                transform: scale(1.1);
+                box-shadow: var(--shadow-heavy);
+            }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+
+
+
+
+
+
+
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stat-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(135, 206, 235, 0.3), transparent);
+                transition: left 0.5s;
+            }
+
+            .stat-card:hover::before {
+                left: 100%;
+            }
+
+            .stat-card:hover {
+                transform: translateY(-10px);
+                box-shadow: var(--shadow-heavy);
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--primary-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Module Sections */
+        .modules-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+
+
+
+
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+            .section-title i {
+                width: 40px;
+                height: 40px;
+                background: var(--primary-gradient);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.2rem;
+            }
+
+        /* Module Cards Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .module-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: var(--primary-gradient);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            .module-card:hover::before {
+                transform: scaleX(1);
+            }
+
+            .module-card:hover {
+                transform: translateY(-8px);
+                box-shadow: var(--shadow-heavy);
+                text-decoration: none;
+                color: inherit;
+            }
+
+        .module-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover .module-icon {
+            transform: scale(1.1);
+        }
+
+        .module-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-heavy);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+            .chatbot-button:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 20px;
+            box-shadow: var(--shadow-heavy);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+            .chatbot-container.hidden {
+                transform: translateY(100px);
+                opacity: 0;
+                pointer-events: none;
+            }
+
+        .chatbot-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: rgba(240, 248, 255, 0.3);
+        }
+
+            .chatbot-messages div {
+                margin-bottom: 0.5rem;
+                padding: 0.5rem;
+                border-radius: 8px;
+                background: rgba(224, 246, 255, 0.8);
+                font-size: 0.9rem;
+                border: 1px solid rgba(135, 206, 235, 0.2);
+            }
+
+        .chatbot-input-container {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(240, 248, 255, 0.7);
+        }
+
+        #chatbot-input {
+            flex: 1;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        #chatbot-send {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container-fluid">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="welcome-title">Bienvenido a Titan ParceVDT</h1>
+                <p class="welcome-subtitle">@ViewBag.NombreUsuario | @ViewBag.RolUsuario</p>
+
+
+                <!-- Quick Stats -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Módulos de carga</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                        </div>
+                        <div class="stat-number">@ViewBag.CantidadCircuitos</div>
+
+                        <div class="stat-label">Circuitos Cargados </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Disponibilidad</div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+            <!-- Profile Section -->
+@*             <div class="profile-wrapper">
+                <img src="https://via.placeholder.com/120x120/87ceeb/ffffff?text=User" alt="Usuario" class="user-avatar" />
+                <label class="upload-icon">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    <input type="file" style="display: none;" accept="image/*" />
+                </label>
+            </div> *@
+
+
+
+
+            <div class="profile-wrapper">
+                <img src="~/imagenes/@ViewBag.NombreImagen" alt="Usuario" class="user-avatar rounded-circle" />
+
+                <form asp-controller="Home" asp-action="SubirImagen" enctype="multipart/form-data" method="post" class="upload-form">
+                    <input type="file" id="uploadInput" name="imagen" accept="image/*" class="d-none" onchange="this.form.submit()" />
+                    <input type="hidden" name="userName" value="@ViewBag.UserName" />
+
+                    <label for="uploadInput" class="upload-icon">
+                        <i class="bi bi-plus-circle-fill"></i>
+                    </label>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modules Section -->
+        <!-- Modules Section -->
+        <div class="modules-section">
+            <h2 class="section-title">
+                <i class="bi bi-layers"></i>
+                Módulos Principales
+            </h2>
+
+            <!-- Carrusel contenedor -->
+            <div class="carousel-wrapper">
+                <div class="modules-grid ">
+                    <a href="@Url.Action("Index", "Idioma")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-tag"></i></div>
+                        <h3 class="module-title">Idiomas</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Moneda")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-gift"></i></div>
+                        <h3 class="module-title">Monedas</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Estacion")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-bookmark-star"></i></div>
+                        <h3 class="module-title">Aeropuertos</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Proveedor")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-calendar-check"></i></div>
+                        <h3 class="module-title">Proveedores</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Destino")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-heart"></i></div>
+                        <h3 class="module-title">Destinos</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Campanya")" class="module-card">
+                        <div class="module-icon"><i class="bi bi-percent"></i></div>
+                        <h3 class="module-title">Campañas</h3>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Utilities Section -->
+        <!-- Utilities Section -->
+        <div class="modules-section">
+            <h2 class="section-title">
+                <i class="bi bi-tools"></i>
+                Utilidades
+            </h2>
+
+            <div class="carousel-wrapper">
+                <div class="modules-grid ">
+                    <a href="@Url.Action("Index", "M")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                        <h3 class="module-title">Moneda</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Servicio")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h3 class="module-title">Destino</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Servicio")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-megaphone"></i>
+                        </div>
+                        <h3 class="module-title">Campañas</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Servicio")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-map"></i>
+                        </div>
+                        <h3 class="module-title">Países</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Servicio")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-globe2"></i>
+                        </div>
+                        <h3 class="module-title">Continente</h3>
+                    </a>
+                    <a href="@Url.Action("Index", "Servicio")" class="module-card">
+                        <div class="module-icon">
+                            <i class="bi bi-suitcase"></i>
+                        </div>
+                        <h3 class="module-title">Turismo</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+@*     <!-- Chatbot -->
+    <button id="chatbot-toggle" class="chatbot-button">
+        🤖 TitanBot
+    </button> *@
+
+    <div id="chatbot-container" class="chatbot-container hidden">
+        <div class="chatbot-header">
+            <span>🤖 Chat del BackTitan</span>
+            <button id="chatbot-close" style="background: none; border: none; color: white; cursor: pointer;">✖</button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <div class="chatbot-input-container">
+            <input type="text" id="chatbot-input" placeholder="Escribe tu pregunta..." />
+            <button id="chatbot-send">➤</button>
+        </div>
+    </div>
+
+    <script>
+  
+            document.addEventListener('DOMContentLoaded', function () {
+                const carruseles = document.querySelectorAll('.carrusel-auto');
+                carruseles.forEach(grid => {
+                
+                    grid.parentElement.appendChild(clone);
+                });
+            });
+
+
+
+
+
+
+
+
+        // Create animated background particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Chatbot functionality
+        document.getElementById('chatbot-toggle').addEventListener('click', function() {
+            document.getElementById('chatbot-container').classList.toggle('hidden');
+        });
+
+        document.getElementById('chatbot-close').addEventListener('click', function() {
+            document.getElementById('chatbot-container').classList.add('hidden');
+        });
+
+        document.getElementById('chatbot-send').addEventListener('click', function() {
+            sendMessage();
+        });
+
+        document.getElementById('chatbot-input').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const inputField = document.getElementById('chatbot-input');
+            const message = inputField.value.trim();
+            if (!message) return;
+
+            displayMessage('Tú: ' + message);
+            inputField.value = '';
+
+            let response = getChatbotResponse(message);
+            setTimeout(() => displayMessage('Titanbot: ' + response), 500);
+        }
+
+        function displayMessage(text) {
+            const messageContainer = document.getElementById('chatbot-messages');
+            const messageElement = document.createElement('div');
+            messageElement.textContent = text;
+            messageContainer.appendChild(messageElement);
+            messageContainer.scrollTop = messageContainer.scrollHeight;
+        }
+
+        function getChatbotResponse(message) {
+            const responses = {
+                'hola': '¡Hola! ¿En qué puedo ayudarte con el sistema BackTITAN?',
+                'que es el backtitan': 'BackTITAN es un sistema de gestión y carga de información desarrollado para optimizar la administración de datos en la Agencia de Viajes Grupo VDT.',
+                'para que sirve el backtitan': 'Sirve como un intermediario entre la base de datos y las aplicaciones de la empresa, facilitando la gestión de información sin necesidad de conocimientos técnicos avanzados.',
+                'cuales son los modulos del sistema': 'BackTITAN tiene varios módulos, incluyendo: Moneda, Campaña, Continente, Estación, Filtro, Idioma, País, Proveedor, Régimen, Rol, Tasas, Tipos de Alojamiento, Turismo, Usuario y Zona.',
+                'como accedo al backtitan': 'Puedes acceder al sistema a través del enlace: https://bktitan.dominicanatours.com/',
+                'que operaciones puedo realizar en el sistema': 'Puedes realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) sobre diferentes tipos de datos, como alojamientos, servicios, usuarios, monedas y más.',
+                'adios': '¡Hasta luego! Si necesitas más ayuda con BackTITAN, estaré aquí.',
+            };
+
+            message = message.toLowerCase();
+            return responses[message] || 'Lo siento, no entiendo la pregunta. ¿Podrías ser más específico?';
+        }
+
+        // Animate stats on scroll
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                const increment = target / 50;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + (stat.textContent.includes('%') ? '%' : '');
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + (stat.textContent.includes('%') ? '%' : '');
+                    }
+                }, 30);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setTimeout(animateStats, 1000);
+        });
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

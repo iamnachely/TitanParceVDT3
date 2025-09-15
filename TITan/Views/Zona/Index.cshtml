@@ -1,0 +1,70 @@
+﻿@using X.PagedList
+@model List<TITan.Models.ZonaViewModel>
+
+
+@{
+    ViewData["Title"] = "Zonas";
+}
+
+<div class="titulo">
+    <center>
+        <h1>Zonas</h1>
+    </center>
+</div>
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div class="search-container">
+        <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+        <span class="search-icon" onclick="this.closest('form').submit();">
+            <i class="bi bi-search"></i>
+        </span>
+    </div>
+</div>
+<br />
+
+<table class="table table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Código Zona</th>
+            <th>Tipo Zona</th>
+            <th>País</th>
+            <th>Idioma</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Zona</td>
+                <td>@item.Id_Tipo_Zona</td>
+                <td>@item.Id_Pais</td>
+                <td>@item.Id_Idioma</td>
+                <td>
+                    <a asp-action="Edictar"
+                       asp-route-id="@item.Id_Zona"
+                       asp-controller="Zona" class="btn btn-outline-info btn-sm">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="pagination-container">
+    <nav>
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+

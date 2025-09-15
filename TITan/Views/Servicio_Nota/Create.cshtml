@@ -1,0 +1,58 @@
+﻿@model TITan.Models.Servicio_NotaViewModel
+
+@{
+    ViewData["Title"] = "Crear Nota de Servicio";
+}
+<style>
+    .form-group {
+        margin-bottom: 20px; /* Aumenta el espacio entre campos */
+    }
+</style>
+
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear Nota de Servicio</h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <!-- Selección de Id Servicio -->
+                <div class="form-group w-100">
+                    <label asp-for="Id_Servicio"></label>
+                    <select asp-for="Id_Servicio" class="form-control" asp-items="Model.Servicios">
+                        <option value="">Seleccione un Servicio</option>
+                    </select>
+                    <span asp-validation-for="Id_Servicio" class="text-danger"></span>
+                </div>
+                <br/>
+                <!-- Campo para Nota 1 -->
+                <div class="form-group w-100">
+                    <label asp-for="Nota1"></label>
+                    <textarea asp-for="Nota1" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Nota1" class="text-danger"></span>
+                </div>
+
+                <!-- Campo para Nota 2 -->
+                <div class="form-group w-100">
+                    <label asp-for="Nota2"></label>
+                    <textarea asp-for="Nota2" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Nota2" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="d-flex mt-3">
+                <button type="submit" class="btn btn-success">Guardar Nota</button>
+                <a asp-action="Index" class="btn btn-secondary ml-2">Regresar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

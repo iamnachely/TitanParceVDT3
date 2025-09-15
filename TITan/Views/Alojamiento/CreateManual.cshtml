@@ -1,0 +1,775 @@
+﻿@model TITan.Models.AlojamientoViewModel
+@{
+    ViewData["Title"] = "Crear Alojamiento";
+}
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div class="css-form-container">
+    <div class="cssGeneral8">
+        <form asp-action="CreateManual" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <!-- ✅ Colócalo aquí -->
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Registro de Nuevos Hoteles 🏨✨ </h4>
+                </div>
+                <br />
+            </div>
+
+            <div class="form-row">
+                <!-- Id Alojamiento -->
+                <div class="form-group form-col">
+                    <label for="Id_Alojamiento">Id Alojamiento<span class="text-danger">*</span></label>
+                    <input type="text" class="form-control input-readonly" id="Id_Alojamiento" name="Id_Alojamiento" value="@Model.Id_Alojamiento" readonly />
+                </div>
+
+                <!-- Idioma -->
+                @*                 <div class="form-group form-col">
+                    <label for="Id_Idioma">Idioma<span class="text-danger">*</span></label>
+                    @Html.DropDownListFor(model => model.Id_Idioma, Model.Idiomas, "Seleccione un idioma", new { @class = "form-control", id = "Id_Idioma" })
+                </div> *@
+
+                <!-- Tipo Alojamiento -->
+                <div class="form-group form-col">
+                    <label for="Id_Tipo_Alojamiento">Tipo Alojamiento<span class="text-danger">*</span></label>
+                    @Html.DropDownListFor(model => model.Id_Tipo_Alojamiento, Model.Tipos_Alojamiento, "Seleccione un Tipo Alojamiento", new { @class = "form-control", id = "Id_Tipo_Alojamiento" })
+                </div>
+                <!-- Nombre -->
+                <div class="form-group form-col">
+                    <label>Nombre<span class="text-danger">*</span></label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingrese un nombre" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <!-- Grupo -->
+                <div class="form-group form-col">
+                    <label>Grupo<span class="text-danger">*</span></label>
+                    <input asp-for="Grupo" class="form-control input-readonly" readonly />
+                </div>
+
+                <!-- Categoría -->
+                <div class="form-group form-col">
+                    <label>Categoría<span class="text-danger">*</span></label>
+                    <input asp-for="Categoria" class="form-control" placeholder="Ingrese una categoría" />
+                    <span asp-validation-for="Categoria" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <!-- Destino -->
+                <div class="form-group form-col">
+                    <label for="Id_Destino">Destino<span class="text-danger">*</span></label>
+                    <select class="form-control tom-select" id="Id_Destino" name="Id_Destino">
+                        <option value="">Seleccione un destino</option>
+                        @foreach (var destino in Model.Destinos)
+                        {
+                            if (destino.Value == Model.Id_Destino)
+                            {
+                                <option value="@destino.Value" selected>@destino.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@destino.Value">@destino.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <!-- País -->
+                <div class="form-group form-col">
+                    <label for="Id_Pais">País<span class="text-danger">*</span></label>
+                    <select class="form-control tom-select" id="Id_Pais" name="Id_Pais">
+                        <option value="">Seleccione un país</option>
+                        @foreach (var pais in Model.Paises)
+                        {
+                            if (pais.Value == Model.Id_Pais)
+                            {
+                                <option value="@pais.Value" selected>@pais.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@pais.Value">@pais.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+
+
+
+            <br /><br />
+
+            <!-- Campos adicionales -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold">Coordenadas Geográficas (Obligatorio) 🗺🌏 </h4>
+                </div>
+                <br />
+            </div>
+
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Latitude">Latitude<span class="text-danger">*</span></label>
+                    <input asp-for="Latitude" id="Latitude" class="form-control" required />
+                </div>
+                <div class="form-group form-col">
+                    <label for="Longitude">Longitude<span class="text-danger">*</span></label>
+                    <input asp-for="Longitude" id="Longitude" class="form-control" required />
+                </div>
+
+            </div>
+            <div class="d-flex justify-content-center mt-3">
+                <button type="button" class="btn btn-azul-claro" data-bs-toggle="modal" data-bs-target="#ModalMap">
+                    <i class="fa fa-map-marker-alt"></i> Seleccionar Ubicación
+                </button>
+            </div>
+
+
+
+            <br />
+
+
+
+            <div class="form-row">
+                <!-- ¿Es circuito? -->
+                <!-- ✅ Checkbox manual si Circuito es nullable -->
+                <div class="form-group form-col form-check mt-4">
+                    <input type="hidden" name="Circuito" value="false" />
+                    <input type="checkbox" class="form-check-input" id="Circuito" name="Circuito" value="true" @(Model.Circuito == true ? "checked" : "") />
+                    <label class="form-check-label" for="Circuito">¿Es circuito?</label>
+                </div>
+
+
+                <!-- Categoría circuito -->
+                <!-- Categoría circuito -->
+                <div class="form-group form-col">
+                    <label>Categoría Circuito</label>
+                    <select asp-for="Categoria_Circuito" class="form-control">
+                        <option value="">Seleccione una opción</option>
+                        <option value="ESTANDAR">ESTANDAR</option>
+                        <option value="A">A</option>
+                    </select>
+                    <span asp-validation-for="Categoria_Circuito" class="text-danger"></span>
+                </div>
+
+
+
+
+            </div>
+
+
+            <br /><br />
+
+            <!-- Campos adicionales -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold">Cargar Imagenes  (Opcional) ➕🖼 </h4>
+                </div>
+                <br />
+            </div>
+            <div class="form-group mb-4">
+                <label class="form-label fw-bold">📷 Subir Imágenes del Hotel</label>
+                <div class="input-upload d-flex align-items-center gap-2">
+                    <input type="file" id="inputImagen" class="form-control" accept="image/*">
+                    <button type="button" class="btn btn-azul-claro" onclick="agregarImagen()">Agregar</button>
+                </div>
+                <input type="file" id="Imagenes" name="Imagenes" multiple hidden>
+            </div>
+
+            <div id="previewContainer">
+                <div id="preview" class="preview-grid"></div>
+            </div>
+
+            <div class="form-group mt-4 mb-4">
+                <label class="form-label fw-bold">🛏️ Subir Imágenes de Habitaciones (ROOM)</label>
+                <div class="input-upload d-flex align-items-center gap-2">
+                    <input type="file" id="inputRoom" class="form-control" accept="image/*">
+                    <button type="button" class="btn btn-azul-claro" onclick="agregarImagenRoom()">Agregar</button>
+                </div>
+                <input type="file" id="ImagenesRoom" name="ImagenesRoom" multiple hidden>
+            </div>
+
+            <div id="previewRoomContainer">
+                <div id="previewRoom" class="preview-grid"></div>
+            </div>
+
+
+            <br /><br />
+
+            <!-- Campos adicionales -->
+
+
+
+            <br />
+
+            <br />
+            <!-- Descripción -->
+            <!-- Descripciones por idioma -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold">Descripciónes (Opcional) ➕📝</h4>
+                </div>
+                <br />
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                <button type="button" id="btnTraducir" class="btn btn-azul-claro">
+                    <i class="bi bi-translate m-2"></i> Traducir
+                </button>
+            </div>
+            <br />
+
+            <div class="form-group form-col">
+                <label>Descripción (ES)</label>
+                <textarea asp-for="Descripcion" class="form-control text-es" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (EX)</label>
+                <textarea asp-for="DescripcionEX" class="form-control text-es" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (FR)</label>
+                <textarea asp-for="DescripcionFR" class="form-control text-fr" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (US)</label>
+                <textarea asp-for="DescripcionUS" class="form-control text-en" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (IT)</label>
+                <textarea asp-for="DescripcionIT" class="form-control text-it" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (PT)</label>
+                <textarea asp-for="DescripcionPT" class="form-control text-pt" rows="2"></textarea>
+            </div>
+            <div class="form-group form-col">
+                <label>Descripción (RO)</label>
+                <textarea asp-for="DescripcionRO" class="form-control text-ro" rows="2"></textarea>
+            </div>
+
+            <br /><br />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-floppy m-2"></i>Guardar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-square m-2"></i>Regresar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="ModalMap" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="ModalMapaddress">Ubicación</label>
+                    <input type="text" id="ModalMapaddress" class="form-control" placeholder="Escribe el nombre del hotel..." />
+                </div>
+
+                <div id="ModalMapPreview" style="width:100%; height:400px; margin:15px 0;"></div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Latitud:</label>
+                        <input type="text" id="ModalMapLat" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Longitud:</label>
+                        <input type="text" id="ModalMapLon" class="form-control" readonly />
+                    </div>
+                </div>
+
+                <div class="mt-3 text-end">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALJjppZh8gC3M5BlioBUJTbRK5PHycWdI&libraries=places&callback=initAutocompleteMap">
+</script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+                      let map;
+                    let marker;
+                    let autocomplete;
+
+                    window.initAutocompleteMap = function () {
+                        const input = document.getElementById("ModalMapaddress");
+                        const latInput = document.getElementById("ModalMapLat");
+                        const lngInput = document.getElementById("ModalMapLon");
+                        const previewMap = document.getElementById("ModalMapPreview");
+
+                        autocomplete = new google.maps.places.Autocomplete(input, {
+                                   types: ["establishment"]
+
+                        });
+
+                        map = new google.maps.Map(previewMap, {
+                            center: { lat: 18.7357, lng: -70.1627 },
+                            zoom: 6
+                        });
+
+                        marker = new google.maps.Marker({
+                            map: map,
+                            draggable: false
+                        });
+
+                        autocomplete.addListener("place_changed", function () {
+                            const place = autocomplete.getPlace();
+
+                            if (!place.geometry || !place.geometry.location) {
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "Ubicación inválida",
+                                    text: "Selecciona una opción válida del menú desplegable."
+                                });
+                                return;
+                            }
+
+                            const lat = place.geometry.location.lat().toFixed(6);
+                            const lng = place.geometry.location.lng().toFixed(6);
+
+                            latInput.value = lat;
+                            lngInput.value = lng;
+
+                            document.getElementById("Latitude").value = lat;
+                            document.getElementById("Longitude").value = lng;
+
+                            map.setCenter(place.geometry.location);
+                            map.setZoom(15);
+                            marker.setPosition(place.geometry.location);
+                        });
+                    };
+
+                    // Bootstrap 5: inicializar cuando el modal se muestra
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const modal = document.getElementById("ModalMap");
+                        modal.addEventListener("shown.bs.modal", function () {
+                            if (!autocomplete) {
+                                window.initAutocompleteMap();
+                            }
+                        });
+                    });
+
+
+
+
+
+
+        //Imagenes ROOM
+                            let listaRoom = [];
+
+                    function agregarImagenRoom() {
+                        const input = document.getElementById('inputRoom');
+                        const preview = document.getElementById('previewRoom');
+                        const inputFinal = document.getElementById('ImagenesRoom');
+
+                        if (input.files.length === 0) {
+                            Swal.fire({
+                                icon: 'info',
+                                text: 'Selecciona una imagen ROOM antes de agregar.',
+                                confirmButtonColor: '#3b82f6'
+                            });
+                            return;
+                        }
+
+                        Array.from(input.files).forEach(file => {
+                            listaRoom.push(file);
+
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                const item = document.createElement("div");
+                                item.className = "preview-item";
+
+                                const img = document.createElement("img");
+                                img.src = e.target.result;
+
+                                const btn = document.createElement("button");
+                                btn.innerHTML = "×";
+                                btn.onclick = () => {
+                                    item.remove();
+                                    listaRoom = listaRoom.filter(f => f !== file);
+                                    const dt = new DataTransfer();
+                                    listaRoom.forEach(f => dt.items.add(f));
+                                    inputFinal.files = dt.files;
+                                };
+
+                                item.appendChild(img);
+                                item.appendChild(btn);
+                                preview.appendChild(item);
+                            };
+
+                            reader.readAsDataURL(file);
+                        });
+
+                        input.value = "";
+
+                        const dataTransfer = new DataTransfer();
+                        listaRoom.forEach(f => dataTransfer.items.add(f));
+                        inputFinal.files = dataTransfer.files;
+                    }
+
+
+
+
+
+
+
+
+
+                //Imagenes id_alojamiento
+
+                let listaImagenes = [];
+
+                   function agregarImagen() {
+                       const input = document.getElementById('inputImagen');
+                       const preview = document.getElementById('preview');
+                       const inputFinal = document.getElementById('Imagenes');
+
+                       if (input.files.length === 0) {
+                           Swal.fire({
+                               icon: 'info',
+                               text: 'Selecciona una imagen antes de agregar.',
+                               confirmButtonColor: '#3b82f6'
+                           });
+                           return;
+                       }
+
+                       Array.from(input.files).forEach(file => {
+                           listaImagenes.push(file);
+
+                           const reader = new FileReader();
+                           reader.onload = (e) => {
+                               const item = document.createElement("div");
+                               item.className = "preview-item";
+
+                               const img = document.createElement("img");
+                               img.src = e.target.result;
+
+                               const btn = document.createElement("button");
+                               btn.innerHTML = "×";
+                               btn.onclick = () => {
+                                   // Remover visualmente
+                                   item.remove();
+                                   // Remover del array
+                                   listaImagenes = listaImagenes.filter(f => f !== file);
+                                   // Actualizar el input final
+                                   const dt = new DataTransfer();
+                                   listaImagenes.forEach(f => dt.items.add(f));
+                                   inputFinal.files = dt.files;
+                               };
+
+                               item.appendChild(img);
+                               item.appendChild(btn);
+                               preview.appendChild(item);
+                           };
+
+                           reader.readAsDataURL(file);
+                       });
+
+                       // Reset input temporal
+                       input.value = "";
+
+                       // Actualizar input real
+                       const dataTransfer = new DataTransfer();
+                       listaImagenes.forEach(f => dataTransfer.items.add(f));
+                       inputFinal.files = dataTransfer.files;
+                   }
+
+
+
+
+
+
+
+
+                document.addEventListener('DOMContentLoaded', function () {
+
+                    // ✅ Activar TomSelect en todos los selects que tengan clase .tom-select
+                    document.querySelectorAll('.tom-select').forEach(function (element) {
+                        if (!element.tomselect) {
+                            new TomSelect(element, {
+                                create: false,
+                                sortField: {
+                                    field: "text",
+                                    direction: "asc"
+                                }
+                            });
+                        }
+                    });
+
+                    // ✅ Mostrar modales flotantes Swal
+        @if (TempData["AlertaTipo"]?.ToString() == "success" && TempData["AlertaMensaje"] != null)
+        {
+            <text>
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: '¡Éxito!',
+                                                   text: @Html.Raw(Json.Serialize(TempData["AlertaMensaje"])),
+                                        confirmButtonColor: '#3b82f6'
+                                    }).then(async () => {
+                                        // ✅ Limpiar el formulario
+                                        const form = document.querySelector('form');
+                                        if (form) {
+                                            form.reset();
+                                        }
+
+                                        // ✅ Volver a activar TomSelect después de reset
+                                        document.querySelectorAll('.tom-select').forEach(function (element) {
+                                            if (!element.tomselect) {
+                                                new TomSelect(element, {
+                                                    create: false,
+                                                    sortField: {
+                                                        field: "text",
+                                                        direction: "asc"
+                                                    }
+                                                });
+                                            }
+                                        });
+
+                                        // ✅ Obtener el nuevo Id_Alojamiento
+                                        try {
+                                            const response = await fetch('/Alojamiento/ObtenerNuevoIdAlojamiento');
+                                            const data = await response.json();
+
+                                            if (data.nuevoId) {
+                                                document.getElementById('Id_Alojamiento').value = data.nuevoId;
+                                                document.getElementById('Grupo').value = data.nuevoId;
+                                            }
+                                        } catch (error) {
+                                            console.error('Error al obtener nuevo Id_Alojamiento:', error);
+                                        }
+                                    });
+            </text>
+        }
+
+        @if (TempData["AlertaTipo"]?.ToString() == "error" && TempData["AlertaMensaje"] != null)
+        {
+            <text>
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                                    text: @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]))
+                        ,
+                                        confirmButtonColor: '#3b82f6'
+                                    });
+            </text>
+        }
+                });
+
+                document.getElementById("btnTraducir").addEventListener("click", async function () {
+                    const originalText = document.querySelector(".text-es")?.value || "";
+                    if (!originalText.trim()) {
+                        alert("La descripción en español está vacía.");
+                        return;
+                    }
+
+                    const idiomas = [
+                        { clase: "text-fr", lang: "fr" },
+                        { clase: "text-en", lang: "en" },
+                        { clase: "text-it", lang: "it" },
+                        { clase: "text-pt", lang: "pt" },
+                        { clase: "text-ro", lang: "ro" }
+                        // puedes agregar más idiomas si necesitas
+                    ];
+
+                    for (const item of idiomas) {
+                        const textarea = document.querySelector("." + item.clase);
+                        if (textarea) {
+                            try {
+                                const response = await fetch(`https://erp.grupovdt.com/translate/TranslateMessages?text=${encodeURIComponent(originalText)}&fromLanguage=es&toLanguage=${item.lang}`);
+                                if (response.ok) {
+                                    const translatedText = JSON.parse(await response.text());
+                                    textarea.value = translatedText;
+                                } else {
+                                    console.error(`Error traduciendo a ${item.lang}: ${response.statusText}`);
+                                }
+                            } catch (err) {
+                                console.error(`Error en la solicitud a ${item.lang}:`, err);
+                            }
+                        }
+                    }
+                });
+
+
+
+
+
+
+
+
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+<style>
+    .pac-container {
+        z-index: 1056 !important; /* por encima del modal de Bootstrap */
+    }
+
+
+
+
+
+
+    .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+        padding: 10px;
+        border: 2px dashed #3b82f6;
+        border-radius: 10px;
+        background: #f9f9f9;
+    }
+
+    .preview-item {
+        position: relative;
+    }
+
+        .preview-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .preview-item button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            line-height: 24px;
+            padding: 0;
+        }
+
+
+
+
+
+
+
+
+
+
+    .input-readonly {
+        background-color: #e9ecef !important;
+        cursor: not-allowed;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 14px;
+        display: none;
+    }
+
+    input.required, select.required {
+        border: 2px solid #ccc;
+    }
+
+        input.required.error, select.required.error {
+            border-color: red;
+            background-color: #ffefef;
+        }
+    /*Subir imagen*/
+    .file-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed #007bff;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+
+        .file-upload:hover {
+            background-color: #e9ecef;
+            border-color: #0056b3;
+        }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-label {
+        font-size: 16px;
+        color: #007bff;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .preview-container {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .image-preview {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+</style>

@@ -1,0 +1,242 @@
+﻿@{
+    ViewData["Title"] = "Descargar Imágenes y Buscar Habitaciones";
+}
+
+<!-- Librería SweetAlert2 para modales -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="form-container">
+    <h2 class="form-title">Descargar Imágenes</h2>
+
+    <form id="formDescargar">
+        <button type="button" class="btn-modern" onclick="descargarImagenes()">Descargar Imágenes de Alojamientos</button>
+    </form>
+
+    <div id="descargaStatus"></div> <!-- Estado en vivo aquí -->
+
+
+    <hr class="divider" />
+
+    @if (ViewBag.Habitaciones != null && ViewBag.Habitaciones.Count > 0)
+    {
+        <h3 class="section-title">Habitaciones del Alojamiento: @ViewBag.IdAlojamiento</h3>
+
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID Habitación</th>
+                        <th>Nombre</th>
+                        <th>Idioma</th>
+                        <th>Cargar Imagen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var habitacion in ViewBag.Habitaciones)
+                    {
+                        <tr>
+                            <td>@habitacion.Id_Habitacion</td>
+                            <td>@habitacion.Nombre</td>
+                            <td>@habitacion.Id_Idioma</td>
+                            <td>
+                                <a href="@Url.Action("DetallesHabitacion", "Imagen", new { idHabitacion = habitacion.Id_Habitacion })" class="btn-modern-secondary">
+                                    <i class="bi bi-image"></i> Ver Imágenes
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (ViewBag.Habitaciones != null)
+    {
+        <div class="empty-message">
+            No se encontraron habitaciones para el ID de alojamiento: <strong>@ViewBag.IdAlojamiento</strong>
+        </div>
+    }
+</div>
+
+<!-- Script de SweetAlert y actualización de status -->
+<script>
+    // Actualizar seguimiento de descarga
+    @if (TempData["Status"] != null)
+    {
+        <text>
+                document.getElementById('descargaStatus').innerText = "@TempData["Status"]";
+        </text>
+    }
+
+    // Mensaje de éxito
+    @if (TempData["Message"] != null)
+    {
+        <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: '@TempData["Message"]',
+                    confirmButtonColor: '#3b82f6'
+                });
+        </text>
+    }
+
+    // Mensaje de error
+    @if (TempData["Error"] != null)
+    {
+        <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '@TempData["Error"]',
+                    confirmButtonColor: '#3b82f6'
+                });
+        </text>
+    }
+    async function descargarImagenes() {
+    const statusDiv = document.getElementById('descargaStatus');
+    statusDiv.innerHTML = "Iniciando descarga de imágenes...";
+
+    try {
+        const response = await fetch('/Imagen/DescargarImagenesLive', {
+            method: 'POST'
+        });
+
+        if (!response.body) {
+            throw new Error('No hay datos.');
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            const texto = decoder.decode(value, { stream: true });
+            statusDiv.innerHTML = texto;
+        }
+
+        Swal.fire({
+            icon: 'success',
+            title: '¡Completado!',
+            text: 'Imágenes descargadas correctamente.',
+            confirmButtonColor: '#3b82f6'
+        });
+    } catch (error) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.message,
+            confirmButtonColor: '#3b82f6'
+        });
+    }
+}
+</script>
+
+<style>
+    /* Estilos modernos y actualizados */
+    .form-container {
+        background: linear-gradient(145deg, #ffffff, #f3f4f6);
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        max-width: 900px;
+        margin: 40px auto;
+        transition: all 0.3s ease-in-out;
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-modern {
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        margin-top: 10px;
+    }
+
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+        }
+
+    .btn-modern-secondary {
+        background-color: #6b7280;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        border: none;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-modern-secondary:hover {
+            background-color: #4b5563;
+        }
+
+    #descargaStatus {
+        margin-top: 20px;
+        font-size: 1rem;
+        color: #4b5563;
+        font-weight: 500;
+    }
+
+    .divider {
+        margin: 2rem 0;
+        border: none;
+        height: 1px;
+        background: #d1d5db;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #374151;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+        .modern-table th, .modern-table td {
+            padding: 0.8rem;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modern-table th {
+            background-color: #f9fafb;
+            font-weight: bold;
+            color: #374151;
+        }
+
+    .empty-message {
+        text-align: center;
+        margin-top: 2rem;
+        color: #9ca3af;
+        font-size: 1.2rem;
+    }
+</style>

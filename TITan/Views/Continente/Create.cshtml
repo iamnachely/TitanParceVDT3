@@ -1,0 +1,17 @@
+﻿@model TITan.Models.ContinenteViewModel
+<div class="cssGeneral2">
+<h2>Crear Continente</h2>
+
+
+        <form asp-action="Create" method="post" class="row" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_continenteView" model="Model" />
+            <div class="form-group col-md-12">
+                <br />
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+</div>
+

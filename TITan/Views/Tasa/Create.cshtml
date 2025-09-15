@@ -1,0 +1,137 @@
+﻿@model TITan.Models.TasaViewModel
+@{
+    ViewData["Title"] = "Crear Tasa";
+}
+
+<!-- Encabezado -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="page-title">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    Crear Nueva Tasa
+                </h1>
+                <p class="page-subtitle text-muted">
+                    Ingresa la información de la nueva tasa en el sistema
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a asp-action="Index" class="btn btn-light btn-outline-light">
+                    <i class="bi bi-arrow-left"></i> Volver al Listado
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenido principal -->
+<div class="content-section">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="form-card">
+                <!-- Cabecera de la tarjeta -->
+                <div class="form-card-header">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-wrapper">
+                            <i class="bi bi-currency-exchange"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-1">Información de la Tasa</h4>
+                            <p class="text-muted mb-0">
+                                Complete todos los campos requeridos
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cuerpo de la tarjeta -->
+                <div class="form-card-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data" class="modern-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <!-- Campos del formulario (parcial) -->
+                        <div class="row g-4">
+                            @* Se incluye aquí el contenido de _tasaView con las clases modern-form *@
+                            <partial name="_tasaView" model="Model" />
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="form-actions mt-5">
+                            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3 btn-action">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    Crear Tasa
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5 py-3 btn-action">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<!-- SweetAlert2 (solo si no está en _Layout.cshtml) -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@using System.Text.Json
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    new TomSelect('#selectIdioma', {
+      plugins: ['remove_button'],
+      create: false,
+      persist: false,
+      maxItems: null,
+      placeholder: 'Seleccione uno o varios idiomas',
+      sortField: { field: 'text', direction: 'asc' }
+    });
+  });
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Leer TempData de forma segura (evita problemas con acentos/comillas)
+    const tipo    = @Html.Raw(JsonSerializer.Serialize(TempData["AlertaTipo"] ?? ""));
+    const mensaje = @Html.Raw(JsonSerializer.Serialize(TempData["AlertaMensaje"] ?? ""));
+
+    if (!tipo || !mensaje) return;
+
+    // Mapeo de iconos
+    const icono = (t => {
+      t = t.toString().toLowerCase();
+      if (t === 'success') return 'success';
+      if (t === 'error')   return 'error';
+      if (t === 'warning') return 'warning';
+      return 'info';
+    })(tipo);
+
+    Swal.fire({
+      icon: icono,
+      title: mensaje,              // título grande
+      // text: 'Detalle opcional aquí', // si quieres subtítulo, usa 'text' o 'html'
+      confirmButtonText: 'Aceptar',
+      confirmButtonColor: '#3b82f6', // azul como pediste
+      buttonsStyling: false,
+      customClass: {
+        confirmButton: 'btn btn-primary px-4 py-2',
+        popup: 'shadow-lg rounded-3'
+      },
+      allowOutsideClick: true,
+      allowEscapeKey: true
+    });
+  });
+</script>
+

@@ -1,0 +1,373 @@
+﻿@model TITan.Models.EstacionViewModel
+@{
+    ViewData["Title"] = "Crear Estación";
+}
+
+<div class="cssGeneral8">
+   
+        <div class="row justify-content-center">
+           
+                <!-- Header Card -->
+                <div class="card border-0 shadow-lg mb-4 bg-gradient rounded-4 overflow-hidden">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+                        <div class="bg-success rounded-circle position-absolute" style="width: 150px; height: 150px; top: -75px; right: -75px;"></div>
+                        <div class="bg-primary rounded-circle position-absolute" style="width: 100px; height: 100px; bottom: -50px; left: -50px;"></div>
+                    </div>
+
+                    <div class="card-body text-center py-5 position-relative">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 80px; height: 80px;">
+                            <i class="bi bi-geo-alt-fill text-success" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark mb-2">Crear Nueva Estación</h2>
+                        <p class="text-muted mb-0">Complete todos los campos para registrar una nueva estación</p>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-5">
+                        <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                            <div class="row g-4">
+                                <!-- ID Estación -->
+                                <div class="col-12 col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="Id_Estacion" class="form-control form-control-lg border-2 rounded-3 shadow-sm"
+                                               id="Id_Estacion" placeholder="ID Estación" />
+                                        <label asp-for="Id_Estacion" class="text-muted fw-medium">
+                                            <i class="bi bi-hash text-primary me-2"></i>ID Estación
+                                        </label>
+                                        <span asp-validation-for="Id_Estacion" class="text-danger small mt-1 d-block"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Nombre -->
+                                <div class="col-12 col-md-6">
+                                    <div class="form-floating">
+                                        <input asp-for="Nombre" class="form-control form-control-lg border-2 rounded-3 shadow-sm"
+                                               id="Nombre" placeholder="Nombre de la Estación" />
+                                        <label asp-for="Nombre" class="text-muted fw-medium">
+                                            <i class="bi bi-tag-fill text-info me-2"></i>Nombre de la Estación
+                                        </label>
+                                        <span asp-validation-for="Nombre" class="text-danger small mt-1 d-block"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Destino - ARREGLADO -->
+                                <div class="col-12 col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Id_Destino" class="form-label text-muted fw-medium mb-2">
+                                            <i class="bi bi-pin-map-fill text-success me-2"></i>Destino
+                                        </label>
+                                        <select asp-for="Id_Destino" asp-items="Model.Destinos"
+                                                class="form-select form-select-lg border-2 rounded-3 shadow-sm tom-select"
+                                                id="Id_Destino" data-placeholder="Selecciona un destino...">
+                                            <option value="">Selecciona un destino...</option>
+                                        </select>
+                                        <span asp-validation-for="Id_Destino" class="text-danger small mt-1 d-block"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Idioma -->
+                        <div class="col-12 col-md-6">
+                            <div class="form-floating">
+                                <select asp-for="IdiomasSeleccionados"
+                                        asp-items="Model.Idiomas"
+                                        class="form-select form-select-lg border-2 rounded-3 shadow-sm"
+                                        id="IdiomasSeleccionados"
+                                        multiple>
+                                </select>
+                                <label for="IdiomasSeleccionados" class="text-muted fw-medium">
+                                    <i class="bi bi-translate text-warning me-2"></i>Idiomas
+                                </label>
+                                <span asp-validation-for="IdiomasSeleccionados" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                                <!-- País -->
+                                <!-- País -->
+                                <!-- País -->
+                                <div class="col-12 col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Id_Pais" class="form-label text-muted fw-medium mb-2">
+                                            <i class="bi bi-flag-fill text-danger me-2"></i>País
+                                        </label>
+                                        <select asp-for="Id_Pais" asp-items="Model.Paises"
+                                                class="form-select form-select-lg border-2 rounded-3 shadow-sm tom-select"
+                                                id="Id_Pais" data-placeholder="Selecciona un país...">
+                                            <option value="">Selecciona un país...</option>
+                                        </select>
+                                        <span asp-validation-for="Id_Pais" class="text-danger small mt-1 d-block"></span>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Tipo Estación -->
+                                <div class="col-12 col-md-6">
+                                    <div class="form-floating">
+                                        <select asp-for="Id_Tipo_Estacion" asp-items="Model.Tipos_Estacion"
+                                                class="form-select form-select-lg border-2 rounded-3 shadow-sm"
+                                                id="Id_Tipo_Estacion">
+                                            <option value="">Selecciona un tipo...</option>
+                                        </select>
+                                        <label asp-for="Id_Tipo_Estacion" class="text-muted fw-medium">
+                                            <i class="bi bi-building-fill text-purple me-2"></i>Tipo de Estación
+                                        </label>
+                                        <span asp-validation-for="Id_Tipo_Estacion" class="text-danger small mt-1 d-block"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                        <button type="submit" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold text-uppercase position-relative overflow-hidden">
+                                            <span class="position-relative z-1">
+                                                <i class="bi bi-floppy-fill me-2"></i>
+                                                Guardar Estación
+                                            </span>
+                                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-white opacity-0 save-hover-effect"></div>
+                                        </button>
+
+                                <a asp-action="Index" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold text-uppercase position-relative overflow-hidden">
+                                            <i class="bi bi-arrow-left-circle me-2"></i>
+                                            Regresar
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="card border-0 bg-light mt-4 rounded-4">
+                    <div class="card-body p-4 text-center">
+                        <div class="d-flex align-items-center justify-content-center text-muted">
+                            <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                            <small class="fw-medium">Todos los campos marcados son obligatorios para crear la estación</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     
+
+</div>
+
+<!-- Tom Select CDN -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Custom Styles -->
+<style>
+
+</style>
+
+<script>
+        new TomSelect("#IdiomasSeleccionados", {
+        plugins: ['remove_button'],
+        placeholder: "Selecciona uno o varios idiomas...",
+    });
+
+
+
+
+    // Initialize Tom Select
+    new TomSelect('.tom-select', {
+        create: false,
+        sortField: {
+            field: "text",
+            direction: "asc"
+        },
+        placeholder: 'Selecciona un destino...',
+        render: {
+            no_results: function(data, escape) {
+                return '<div class="no-results">No se encontraron resultados</div>';
+            }
+        }
+    });
+
+    // Form Validation Enhancement
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const submitBtn = document.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+
+        // Add loading state
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Guardando...';
+
+        // Simulate form processing (remove this in production)
+        setTimeout(() => {
+            submitBtn.classList.remove('loading');
+            submitBtn.innerHTML = originalText;
+        }, 2000);
+    });
+
+    // Enhanced form interactions
+    document.querySelectorAll('.form-control, .form-select').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.closest('.form-floating').style.transform = 'scale(1.02)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.closest('.form-floating').style.transform = 'scale(1)';
+        });
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+        // Inicializar Tom Select con configuración mejorada
+        const tomSelect = new TomSelect('.tom-select', {
+            create: false,
+            sortField: {
+                field: "text",
+                direction: "asc"
+            },
+            placeholder: 'Selecciona un destino...',
+            searchField: ['text'],
+            maxOptions: null,
+            render: {
+                no_results: function(data, escape) {
+                    return '<div class="no-results">No se encontraron resultados para "' + escape(data.input) + '"</div>';
+                },
+                option: function(data, escape) {
+                    return '<div class="option">' +
+                           '<i class="bi bi-geo-alt-fill text-success me-2"></i>' +
+                           escape(data.text) +
+                           '</div>';
+                },
+                item: function(data, escape) {
+                    return '<div class="item">' +
+                           '<i class="bi bi-geo-alt-fill text-success me-2"></i>' +
+                           escape(data.text) +
+                           '</div>';
+                }
+            },
+            onFocus: function() {
+                this.wrapper.style.transform = 'scale(1.02)';
+            },
+            onBlur: function() {
+                this.wrapper.style.transform = 'scale(1)';
+            }
+        });
+
+        // Agregar efectos hover al contenedor
+        const wrapper = document.querySelector('.ts-wrapper');
+        if (wrapper) {
+            wrapper.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('focus')) {
+                    this.style.transform = 'scale(1.01)';
+                }
+            });
+
+            wrapper.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('focus')) {
+                    this.style.transform = 'scale(1)';
+                }
+            });
+        }
+    });
+
+
+        // Inicializar Tom Select para el campo País
+    // Inicializar Tom Select para los campos con la clase tom-select
+    document.addEventListener('DOMContentLoaded', function() {
+        // Inicializar Tom Select para los destinos
+        new TomSelect('.tom-select', {
+            create: false,
+            sortField: {
+                field: "text",
+                direction: "asc"
+            },
+            placeholder: 'Selecciona un destino...',
+            render: {
+                no_results: function(data, escape) {
+                    return '<div class="no-results">No se encontraron resultados</div>';
+                }
+            }
+        });
+
+        // Inicializar Tom Select para el país
+        new TomSelect('#Id_Pais', {
+            create: false,
+            sortField: {
+                field: "text",
+                direction: "asc"
+            },
+            placeholder: 'Selecciona un país...',
+            render: {
+                no_results: function(data, escape) {
+                    return '<div class="no-results">No se encontraron resultados</div>';
+                }
+            }
+        });
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const alertaTipo = '@TempData["AlertaTipo"]';
+        const alertaMensaje = '@TempData["AlertaMensaje"]';
+
+        if (alertaTipo && alertaMensaje) {
+            Swal.fire({
+                icon: alertaTipo,
+                title: alertaTipo === 'success' ? '¡Éxito!' : 'Error',
+                text: alertaMensaje,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+
+        // Mostrar errores de ModelState como alerta
+        const errores = document.querySelectorAll('.validation-summary-errors ul li');
+        if (errores.length > 0) {
+            let listaErrores = '';
+            errores.forEach(e => listaErrores += '• ' + e.innerText + '<br>');
+            Swal.fire({
+                icon: 'error',
+                title: 'Errores en el formulario',
+                html: listaErrores,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+    });
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,135 @@
+﻿@model TITan.Models.AlojamientoViajeViewModel
+@{
+    ViewData["Title"] = "Crear Alojamiento Viaje";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear Alojamiento Viaje </h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                
+                <div class="form-group form-col">
+                    <label class="control-label">Codigo Alojamiento</label>
+                    <input asp-for="CodigoAlojamiento" class="form-control" placeholder="Ingrese el Codigo del Alojamiento" />
+                    <span asp-validation-for="CodigoAlojamiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="NombreTipoAlojamiento">Tipo Alojamiento</label>
+                    <select asp-for="NombreTipoAlojamiento" class="form-control" asp-items="Model.Tipos_Alojamiento">
+                        <option value="">Seleccione un Tipo Alojamiento</option>
+                    </select>
+                    <span asp-validation-for="NombreTipoAlojamiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="NombreDestino">Destino</label>
+                    <select asp-for="NombreDestino" class="form-control" asp-items="Model.Destinos">
+                        <option value="">Seleccione un Destino</option>
+                    </select>
+                    <span asp-validation-for="NombreDestino" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="CodigoIdioma">Idioma</label>
+                    <select asp-for="CodigoIdioma" class="form-control" asp-items="Model.Idiomas">
+                        <option value="">Seleccione un Idioma</option>
+                    </select>
+                    <span asp-validation-for="CodigoIdioma" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="CodigoPais">Pais</label>
+                    <select asp-for="CodigoPais" class="form-control" asp-items="Model.Paises">
+                        <option value="">Seleccione un Pais</option>
+                    </select>
+                    <span asp-validation-for="CodigoPais" class="text-danger"></span>
+                </div>
+
+
+                <div class="form-group form-col">
+                    <label class="control-label">Nombre</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingrese el Nombre" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+
+                <div class="form-group form-col">
+                    <label class="control-label">Referencia 1</label>
+                    <input asp-for="Referencia1" class="form-control" placeholder="Ingrese la primera Referencia" />
+                    <span asp-validation-for="Referencia1" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Caratula</label>
+                    <input asp-for="Caratula" class="form-control" placeholder="Ingrese una Caratula" />
+                    <span asp-validation-for="Caratula" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Descripcion</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingrese una Descripcion" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Referencia 2</label>
+                    <input asp-for="Referencia2" class="form-control" placeholder="Ingrese la Segunda Referencia" />
+                    <span asp-validation-for="Referencia2" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Grupo</label>
+                    <input asp-for="Grupo" class="form-control" placeholder="Ingrese el Grupo" />
+                    <span asp-validation-for="Grupo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Categoria</label>
+                    <input asp-for="Categoria" class="form-control" placeholder="Ingrese una Categoria" />
+                    <span asp-validation-for="Categoria" class="text-danger"></span>
+                </div>
+
+
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+
+
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+
+
+        </form>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

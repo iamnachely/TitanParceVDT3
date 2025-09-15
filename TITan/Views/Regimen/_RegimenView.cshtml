@@ -1,0 +1,28 @@
+﻿@model TITan.Models.RegimenViewModel
+
+<div class="form-group col-md-6">
+    <label class="control-label">ID de Régimen</label>
+    <input asp-for="Id_Regimen" class="form-control" />
+    <span asp-validation-for="Id_Regimen" class="text-danger"></span>
+</div>
+
+<div class="form-group col-md-6">
+    <label class="control-label">Idioma</label>
+    <select asp-for="Id_Idioma" class="form-control">
+        <option value="ES">Español</option>
+        <option value="EX">Excursivo</option>
+        <option value="US">Inglés</option>
+        <option value="FR">Francés</option>
+        <option value="IT">Italiano</option>
+        <option value="PT">Portugués</option>
+        <option value="RO">Rumano</option>
+    </select>
+    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+</div>
+
+<div class="form-group col-md-12">
+    <label class="control-label">Descripción</label>
+    <input asp-for="Descripcion" class="form-control" />
+    <span asp-validation-for="Descripcion" class="text-danger"></span>
+</div>
+

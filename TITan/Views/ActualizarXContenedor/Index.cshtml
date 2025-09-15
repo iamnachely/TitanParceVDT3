@@ -1,0 +1,1329 @@
+﻿@{
+    ViewData["Title"] = "Actualizar Por Contenedor";
+}
+
+
+<link href="~/css/mapawebindex.css" rel="stylesheet" />
+
+<div class="tituloCircuito text-center mb-4">
+    <h1>Actualizar por Contenedor</h1>
+</div>
+<br/>
+<div class="css-form-container">
+    <div class="cssGeneral4">
+
+        <!-- Botones de acción -->
+        <div class="botones-mapaweb text-center mb-4">
+            <button type="button" class="btn-zona" onclick="abrirModal('modalActualizarInicio')">
+                <i class="bi bi-rocket-takeoff"></i> Gestión Actualización de Inicio
+            </button>
+            <button type="button" class="btn-contenedor" onclick="abrirModal('modalAlojamientoContenedor')">
+                <i class="bi bi-building-add"></i> Gestión Actualización de Alojamiento 
+            </button>
+        </div>
+        <br />
+        <!-- Tabs -->
+        <ul class="nav nav-tabs justify-content-center mb-4" id="tabsActualizar" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-inicio" data-bs-toggle="tab" data-bs-target="#contenido-inicio" type="button" role="tab"> 🏡 Inicio</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-destino" data-bs-toggle="tab" data-bs-target="#contenido-destino" type="button" role="tab"> 🌴 Alojamiento Destino</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-combinado" data-bs-toggle="tab" data-bs-target="#contenido-combinado" type="button" role="tab">🚀 Alojamiento Combinado</button>
+            </li>
+        </ul>
+
+        <!-- Contenido Tabs -->
+        <div class="tab-content">
+
+            <!-- Tab 1: INICIO -->
+            <div class="tab-pane fade show active form-tipo-contenedor" id="contenido-inicio" role="tabpanel">
+                <h5 class="tituloformulario">🏠 Actualización de Inicio</h5>
+                <form asp-action="EjecutarInicioDesdeContenedor" asp-controller="ActualizarXContenedor" method="post" onsubmit="mostrarAlertaCarga()">
+                
+                <div class="row g-3 align-items-end">
+                    <!-- Idioma -->
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">🌐 Idioma</label>
+                        <select name="Id_idioma" class="form-select gordito-select">
+                            <option value="">Seleccione un idioma</option>
+                  @*        <option value="ES">ESPAÑOL</option> *@
+                            <option value="EX">EXCURSIVO</option>
+                            <option value="FR">FRANCÉS</option>
+                            <option value="US">INGLÉS</option>
+                            <option value="IT">ITALIANO</option>
+                         @*    <option value="PT">PORTUGUÉS</option>  *@
+                            <option value="RO">RUMANO</option>
+                        </select>
+                    </div>
+
+                    <!-- Tipo Contenedor -->
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">🗂 Tipo Contenedor</label>
+                        <select name="Tipo_Contenedor" class="form-select gordito-select">
+                            <option value="">Seleccione uno</option>
+                            <option value="1">CARIBE</option>
+                            <option value="2">COMBINADO</option>
+                            <option value="5">ISLAS</option>
+                            <option value="6">AFRICA / ASIA / EUROPA</option>
+                            <option value="9">CIRCUITO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn-guardar-mapa" onclick="mostrarAlertaCarga('Actualizando Inicio...')">
+                        <i class="bi bi-save2 me-2"></i>Actualizar Inicio
+                    </button>
+
+                </div>
+                </form>
+            </div>
+
+            <!-- Tab 2: ALOJAMIENTO DESTINO -->
+            <div class="tab-pane fade form-tipo-contenedor" id="contenido-destino" role="tabpanel">
+                <h5 class="tituloformulario">🌴 Actualización de Alojamiento Destino</h5>
+                <form asp-action="EjecutarAlojamientoDestinoDesdeContenedor" asp-controller="ActualizarXContenedor" method="post" onsubmit="mostrarAlertaCarga()">
+                    
+                    <div class="row g-3 align-items-end">
+                        <!-- Idioma -->
+                        <div class="col-md-6 mb-1">
+                            <label class="form-label">🌐 Idioma</label>
+                            <select name="Id_idioma" class="form-select gordito-select" required>
+                                <option value="">Seleccione un idioma</option>
+                             @*    <option value="ES">ESPAÑOL</option> *@
+                                <option value="EX">EXCURSIVO</option>
+                                <option value="FR">FRANCÉS</option>
+                                <option value="US">INGLÉS</option>
+                                <option value="IT">ITALIANO</option>
+                             @*    <option value="PT">PORTUGUÉS</option> *@
+                                <option value="RO">RUMANO</option>
+                            </select>
+                        </div>
+
+                        <!-- Tipo Contenedor -->
+                        <div class="col-md-6 mb-1">
+                            <label class="form-label">🗂 Tipo Contenedor</label>
+                            <select name="Tipo_Contenedor" class="form-select gordito-select" required>
+                                <option value="">Seleccione uno</option>
+                                <option value="1">CARIBE</option>
+                                <option value="2">COMBINADO</option>
+                                <option value="5">ISLAS</option>
+                                <option value="6">AFRICA / ASIA / EUROPA</option>
+                                <option value="9">CIRCUITO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn-guardar-mapa" onclick="mostrarAlertaCarga('Actualizando Alojamiento Destino...')">
+                            <i class="bi bi-save2 me-2"></i>Actualizar Alojamiento Destino
+                        </button>
+                      
+
+
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab 3: ALOJAMIENTO COMBINADO -->
+            <div class="tab-pane fade form-tipo-contenedor" id="contenido-combinado" role="tabpanel">
+                <h5 class="tituloformulario">🏖 Actualización Alojamiento Combinado</h5>
+                <div class="row g-3 align-items-end">
+                    <!-- Idioma -->
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">🌐 Idioma</label>
+                        <select name="Id_idioma" class="form-select gordito-select">
+                            <option value="">Seleccione un idioma</option>
+                            <option value="ES">ESPAÑOL</option>
+                            <option value="EX">EXCURSIVO</option>
+                            <option value="FR">FRANCÉS</option>
+                            <option value="US">INGLÉS</option>
+                            <option value="IT">ITALIANO</option>
+                            <option value="PT">PORTUGUÉS</option>
+                            <option value="RO">RUMANO</option>
+                        </select>
+                    </div>
+
+                    <!-- Tipo Contenedor -->
+                    <div class="col-md-6 mb-1">
+                        <label class="form-label">🗂 Tipo Contenedor</label>
+                        <select name="Tipo_Contenedor" class="form-select gordito-select">
+                            <option value="">Seleccione uno</option>
+                            <option value="1">CARIBE</option>
+                            <option value="2">COMBINADO</option>
+                            <option value="5">ISLAS</option>
+                            <option value="6">AFRICA / ASIA / EUROPA</option>
+                            <option value="9">CIRCUITO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <button type="button" class="btn-guardar-mapa">
+                        <i class="bi bi-save2 me-2"></i>Actualizar Alojamiento Combinado
+                    </button>
+                </div>
+            </div>
+
+        </div> <!-- tab-content -->
+
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<!-- Modal para actualizar inicio -->
+<div class="modal fade" id="modalActualizarInicio" tabindex="-1" aria-labelledby="modalActualizarInicioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">⚙️ Actualizar Inicio por Contenedor</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs nav-tabs-flush px-3 pt-2" id="tabInicioContenedor" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="tab-formulario-tab" data-bs-toggle="tab" data-bs-target="#tab-formulario" type="button" role="tab">📝 Formulario</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="tab-tablaInicio-tab" data-bs-toggle="tab" data-bs-target="#tab-tablaInicio" type="button" role="tab">📦 Contenido Guardado</button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4">
+                <!-- Tab Formulario -->
+                <div class="tab-pane fade show active" id="tab-formulario" role="tabpanel">
+                    <form asp-action="GuardarInicioContenedor" asp-controller="ActualizarXContenedor" method="post">
+                       
+                        <div class="row g-3">
+                            <!-- Tipo Contenedor -->
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo Contenedor</label>
+                                <select name="Tipo_Contenedor" class="form-control">
+                                    <option value="">Seleccione uno</option>
+                                    <option value="1">CARIBE</option>
+                                    <option value="2">COMBINADO</option>
+                                    <option value="5">ISLAS</option>
+                                    <option value="6">AFRICA / ASIA / EUROPA</option>
+                                    <option value="9">CIRCUITO</option>
+                                </select>
+                            </div>
+
+                            <!-- Tipo Servicio -->
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo Servicio</label>
+                                <select name="Tipo_Servicio" class="form-control">
+                                    <option value="">Seleccione uno</option>
+                                    @foreach (var item in ViewBag.TipoServicio)
+                                    {
+                                        <option value="@item.id_tipo_servicio">@item.id_tipo_servicio</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Campaña -->
+                            <div class="col-md-6">
+                                <label class="form-label">Campaña</label>
+                                <select name="Campanya" class="form-control tom-select">
+                                    <option value="">Seleccione una campaña</option>
+                                    @foreach (var item in ViewBag.Campanyas)
+                                    {
+                                        <option value="@item.id_campanya">@item.nombre</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Destino -->
+                            <div class="col-md-6">
+                                <label class="form-label">Destino</label>
+                                <select name="Destino" class="form-control tom-select">
+                                    <option value="">Seleccione un destino</option>
+                                    @foreach (var item in ViewBag.Destinos)
+                                    {
+                                        <option value="@item.id_destino">@item.id_destino</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Idioma -->
+                            <div class="col-md-6">
+                                <label class="form-label">Idioma</label>
+                                <select name="Idioma" class="form-control">
+                                    <option value="">Seleccione un idioma</option>
+                                    <option value="ES">ESPAÑOL</option>
+                                    <option value="EX">EXCURSIVO</option>
+                                    <option value="FR">FRANCÉS</option>
+                                    <option value="US">INGLÉS</option>
+                                    <option value="IT">ITALIANO</option>
+                                    <option value="PT">PORTUGUÉS</option>
+                                    <option value="RO">RUMANO</option>
+                                </select>
+                            </div>
+
+                            <!-- Moneda -->
+                            <div class="col-md-6">
+                                <label class="form-label">Moneda</label>
+                                <select name="Moneda" class="form-control">
+                                    <option value="">Seleccione una moneda</option>
+                                    @foreach (var item in ViewBag.Monedas)
+                                    {
+                                        <option value="@item.id_moneda">@item.nombre</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Origen -->
+                            <div class="col-md-6">
+                                <label class="form-label">Origen</label>
+                                <select name="Origen" class="form-control tom-select">
+                                    <option value="">Seleccione un origen</option>
+                                    @foreach (var item in ViewBag.Origenes)
+                                    {
+                                        <option value="@item.id_destino">@item.id_destino</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- País Origen -->
+                            <div class="col-md-6">
+                                <label class="form-label">País Origen</label>
+                                <select name="Pais_Origen" class="form-control tom-select">
+                                    <option value="">Seleccione un país</option>
+                                    @foreach (var item in ViewBag.Paises)
+                                    {
+                                        <option value="@item.id_pais">@item.nombre</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="col-md-6">
+                                <label class="form-label">Estado</label>
+                                <select name="Estado" class="form-control">
+                                    <option value="1">ACTIVO</option>
+                                    <option value="0">INACTIVO</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer mt-4">
+                            <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn-guardar-destino">
+                                <i class="bi bi-save2"></i> Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tab Contenido Guardado -->
+                <div class="tab-pane fade" id="tab-tablaInicio" role="tabpanel">
+                    <div class="mb-3 d-flex flex-wrap gap-2 justify-content-center">
+                        <input type="text" id="filtroTipoContenedorInicio" class="form-control w-auto" placeholder="🔎 Tipo Contenedor" />
+                        <input type="text" id="filtroTipoServicioInicio" class="form-control w-auto" placeholder="🔎 Tipo Servicio" />
+                        <input type="text" id="filtroCampanaInicio" class="form-control w-auto" placeholder="🔎 Campaña" />
+                        <input type="text" id="filtroDestinoInicio" class="form-control w-auto" placeholder="🔎 Destino" />
+                        <input type="text" id="filtroIdiomaInicio" class="form-control w-auto" placeholder="🔎 Idioma" />
+                        <input type="text" id="filtroOrigenInicio" class="form-control w-auto" placeholder="🔎 Origen" />
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover text-center modern-table small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Acción</th>
+                                    <th>Tipo Contenedor</th>
+                                    <th>Tipo Servicio</th>
+                                    <th>Campaña</th>
+                                    <th>Destino</th>
+                                    <th>Idioma</th>
+                                    <th>Moneda</th>
+                                    <th>Origen</th>
+                                    <th>País Origen</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaInicioBody">
+                                @if (ViewBag.ContenidosInicio != null && ViewBag.ContenidosInicio.Count > 0)
+                                {
+                                    foreach (var item in ViewBag.ContenidosInicio)
+                                    {
+                                        <tr id="fila-@item.id_actualizar_inicio">
+
+                                            <td class="d-flex justify-content-center align-items-center gap-1">
+                                                <!-- Botón actualizar -->
+                                                <button type="button" class="btn btn-sm btn-outline-primary"
+                                                        onclick="ejecutarInicioIndividual('@item.id_actualizar_inicio')">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </button>
+
+                                                <!-- Botón cambiar estado -->
+                                                <button type="button" class="btn btn-sm btn-outline-warning"
+                                                        onclick="cambiarEstado(@item.id_actualizar_inicio, @item.Estado)">
+                                                    <i class="bi bi-toggle-@((item.Estado == 1) ? "on" : "off")"></i>
+                                                </button>
+
+                                                <!-- Botón eliminar -->
+                                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        onclick="confirmarEliminacion(@item.id_actualizar_inicio)">
+                                                    <i class="bi bi-trash3-fill"></i>
+                                                </button>
+                                            </td>
+
+
+
+
+
+                                            <td>
+                                                @{
+                                                    var tipoNombre = item.Tipo_Contenedor switch
+                                                    {
+                                                        1 => "CARIBE",
+                                                        2 => "COMBINADO",
+                                                        5 => "ISLAS",
+                                                        6 => "AFRICA / ASIA / EUROPA",
+                                                        9 => "CIRCUITO",
+                                                        _ => "Desconocido"
+                                                    };
+                                                }
+                                                @tipoNombre
+                                            </td>
+                                            <td>@item.Tipo_Servicio</td>
+                                            <td>@item.Campanya</td>
+                                            <td>@item.Destino</td>
+                                            <td>@item.Idioma</td>
+                                            <td>@item.Moneda</td>
+                                            <td>@item.Origen</td>
+                                            <td>@item.Pais_Origen</td>
+                                            <td>
+                                                @if (item.Estado == 1)
+                                                {
+                                                    <div class="badge bg-primary px-2 py-1 rounded-pill">ACTIVO</div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="badge bg-danger px-2 py-1 rounded-pill">INACTIVO</div>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="10" class="text-muted">No hay registros guardados aún.</td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div> <!-- tab-content -->
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal Alojamiento Destino -->
+<div class="modal fade" id="modalAlojamientoContenedor" tabindex="-1" aria-labelledby="modalAlojamientoContenedorLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-verde">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">🏨 Asignar Alojamiento por Contenedor</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" id="tabsAlojamientoContenedor" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-form-tab" data-bs-toggle="tab" data-bs-target="#tab-form" type="button" role="tab">📝 Formulario</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-tabla-tab" data-bs-toggle="tab" data-bs-target="#tab-tabla" type="button" role="tab">📦 Contenido Guardado</button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="tabsAlojamientoContenedorContent">
+
+                    <!-- Formulario Tab -->
+                    <div class="tab-pane fade show active" id="tab-form" role="tabpanel">
+                        <form asp-action="GuardarAlojamientoContenedor" asp-controller="ActualizarXContenedor" method="post">
+                            <div class="row g-3">
+
+                                <!-- Tipo Contenedor -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo Contenedor</label>
+                                    <select name="Tipo_Contenedor" class="form-control">
+                                        <option value="">Seleccione uno</option>
+                                        <option value="1">CARIBE</option>
+                                        <option value="2">COMBINADO</option>
+                                        <option value="5">ISLAS</option>
+                                        <option value="6">AFRICA / ASIA / EUROPA</option>
+                                        <option value="9">CIRCUITO</option>
+                                    </select>
+                                </div>
+
+                                <!-- Idioma -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Idioma</label>
+                                    <select name="Id_idioma" class="form-control">
+                                        <option value="">Seleccione un idioma</option>
+                                        <option value="ES">ESPAÑOL</option>
+                                        <option value="EX">EXCURSIVO</option>
+                                        <option value="FR">FRANCÉS</option>
+                                        <option value="US">INGLÉS</option>
+                                        <option value="IT">ITALIANO</option>
+                                        <option value="PT">PORTUGUÉS</option>
+                                        <option value="RO">RUMANO</option>
+                                    </select>
+                                </div>
+
+                                <!-- Tipo Servicio -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo Servicio</label>
+                                    <select name="Tipo_Servicio" class="form-control">
+                                        <option value="">Seleccione uno</option>
+                                        @foreach (var item in ViewBag.TipoServicio)
+                                        {
+                                            <option value="@item.id_tipo_servicio">@item.id_tipo_servicio</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Campaña -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Campaña</label>
+                                    <select name="Campanya" class="form-control tom-select">
+                                        <option value="">Seleccione una campaña</option>
+                                        @foreach (var item in ViewBag.Campanyas)
+                                        {
+                                            <option value="@item.id_campanya">@item.nombre</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Moneda -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Moneda</label>
+                                    <select name="Moneda" class="form-control">
+                                        <option value="">Seleccione una moneda</option>
+                                        @foreach (var item in ViewBag.Monedas)
+                                        {
+                                            <option value="@item.id_moneda">@item.nombre</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- País Origen -->
+                                <div class="col-md-6">
+                                    <label class="form-label">País Origen</label>
+                                    <select name="Pais_Origen" class="form-control tom-select">
+                                        <option value="">Seleccione un país</option>
+                                        @foreach (var item in ViewBag.Paises)
+                                        {
+                                            <option value="@item.id_pais">@item.nombre</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Origen -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Origen</label>
+                                    <select name="Origen" class="form-control tom-select">
+                                        <option value="">Seleccione un origen</option>
+                                        @foreach (var item in ViewBag.Origenes)
+                                        {
+                                            <option value="@item.id_destino">@item.id_destino</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- País Destino -->
+                                <div class="col-md-6">
+                                    <label class="form-label">País Destino</label>
+                                    <select name="Pais_Destino" class="form-control tom-select">
+                                        <option value="">Seleccione un país</option>
+                                        @foreach (var item in ViewBag.Paises)
+                                        {
+                                            <option value="@item.id_pais">@item.nombre</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Destino -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Destino</label>
+                                    <select name="Destino" class="form-control tom-select">
+                                        <option value="">Seleccione un destino</option>
+                                        @foreach (var item in ViewBag.Destinos)
+                                        {
+                                            <option value="@item.id_destino">@item.id_destino</option>
+                                        }
+                                    </select>
+                                </div>
+                                <!-- Estado -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Estado</label>
+                                    <select name="Estado" class="form-control">
+                                        <option value="1">ACTIVO</option>
+                                        <option value="0">INACTIVO</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer mt-4">
+                                <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn-guardar-destino">
+                                    <i class="bi bi-save"></i> Guardar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contenido Guardado Tab -->
+                    <div class="tab-pane fade" id="tab-tabla" role="tabpanel">
+                        <div class="mb-3 d-flex flex-wrap gap-2 justify-content-center">
+                            <input type="text" id="filtroContenedorDestino" class="form-control w-auto" placeholder="🔎 Tipo Contenedor" />
+                            <input type="text" id="filtroIdiomaDestino" class="form-control w-auto" placeholder="🔎 Idioma" />
+                            <input type="text" id="filtroTipoServicioDestino" class="form-control w-auto" placeholder="🔎 Tipo Servicio" />
+                            <input type="text" id="filtroCampanaDestino" class="form-control w-auto" placeholder="🔎 Campaña" />
+                            <input type="text" id="filtroOrigenDestino" class="form-control w-auto" placeholder="🔎 Origen" />
+                            <input type="text" id="filtroDestinoDestino" class="form-control w-auto" placeholder="🔎 Destino" />
+
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover text-center modern-table tabla-mini">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Acción</th>
+                                        <th>Tipo Contenedor</th>
+                                        <th>Idioma</th>
+                                        <th>Tipo Servicio</th>
+                                        <th>Campaña</th>
+                                        <th>Moneda</th>
+                                        <th>País Origen</th>
+                                        <th>Origen</th>
+                                        <th>País Destino</th>
+                                        <th>Destino</th>
+                                        <th>Estado</th>
+                                        
+
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tablaDestinoBody">
+
+                                    
+                                    @if (ViewBag.Contenidos != null && ViewBag.Contenidos.Count > 0)
+                                    {
+                                        foreach (var item in ViewBag.Contenidos)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <!-- Botón Actualizar -->
+                                                    <button type="button" class="btn btn-sm btn-outline-primary btn-actualizar-destino"
+                                                            data-id="@item.id_alojamiento_destino">
+                                                        <i class="bi bi-arrow-repeat"></i> 
+                                                    </button>
+
+                                                    <button type="button" class="btn btn-sm btn-outline-warning me-1"
+                                                            onclick="cambiarEstadoDestino(@item.id_alojamiento_destino, @item.Estado)">
+                                                        <i class="bi @(item.Estado == 1 ? "bi-toggle-on" : "bi-toggle-off")"></i>
+                                                    </button>
+
+                                                    <form asp-action="EliminarAlojamientoContenedor" asp-controller="ActualizarXContenedor"
+                                                          method="post" class="form-eliminar-contenedor d-inline">
+                                                        <input type="hidden" name="id_alojamiento_destino" value="@item.id_alojamiento_destino" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger btn-eliminar-contenedor">
+                                                            <i class="bi bi-trash3-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+
+
+                                                <td>
+                                                    @(item.Tipo_Contenedor switch
+                                                    {
+                                                        1 => "CARIBE",
+                                                        2 => "COMBINADO",
+                                                        5 => "ISLAS",
+                                                        6 => "AFRICA / ASIA / EUROPA",
+                                                        9 => "CIRCUITO",
+                                                        _ => "Desconocido"
+                                                    })
+                                                </td>
+
+                                               
+                                                <td>@item.Id_idioma</td>
+                                                <td>@item.Tipo_Servicio</td>
+                                                <td>@item.Campanya</td>
+                                                <td>@item.Moneda</td>
+                                                <td>@item.Pais_Origen</td>
+                                                <td>@item.Origen</td>
+                                                <td>@item.Pais_Destino</td>
+                                                <td>@item.Destino</td>
+                                               
+                                                <td id="fila-@item.id_alojamiento_destino">
+                                                    <div class="badge @(item.Estado == 1 ? "bg-primary" : "bg-danger") px-2 py-1 rounded-pill">
+                                                            @(item.Estado == 1 ? "ACTIVO" : "INACTIVO")
+                                                    </div>
+                                                </td>
+
+                                               
+
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="9" class="text-muted">No hay registros guardados aún.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div> <!-- end tab content -->
+            </div> <!-- end modal-body -->
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function abrirModal(idModal) {
+        const modal = new bootstrap.Modal(document.getElementById(idModal));
+        modal.show();
+    }
+
+    function abrirModal(idModal) {
+        const modal = new bootstrap.Modal(document.getElementById(idModal));
+        modal.show();
+
+        // Inicializa Tom Select solo si aún no está aplicado
+        document.querySelectorAll(`#${idModal} .tom-select`).forEach(function (el) {
+            if (!el.tomselect) {
+                new TomSelect(el, {
+                    create: false,
+                    sortField: { field: "text", direction: "asc" }
+                });
+            }
+        });
+    }
+
+</script>
+
+
+
+@using System.Text.Encodings.Web
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function mostrarAlertaCarga(mensaje = "Actualizando...") {
+            Swal.fire({
+                title: mensaje,
+                html: 'Por favor espera unos segundos mientras procesamos los destinos.',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // ✅ Mensaje de éxito
+        @if (TempData["Success"] != null)
+        {
+            <text>
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Guardado!',
+                            text: '@TempData["Success"]',
+                            confirmButtonColor: '#3b82f6'
+                        });
+            </text>
+        }
+
+            // ✅ Mensaje de error
+        @if (TempData["Error"] != null)
+        {
+            <text>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: '@TempData["Error"]',
+                            confirmButtonColor: '#3b82f6'
+                        });
+            </text>
+        }
+
+            // ✅ Mensaje HTML Resultado (interno por seguridad)
+        @if (TempData["AlertaMensajeHtml"] != null)
+        {
+            <text>
+                        Swal.close(); // Cierra el Swal de carga si quedó activo
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Resultado',
+                            html: @Html.Raw(TempData["AlertaMensajeHtml"]),
+                            confirmButtonColor: '#3b82f6'
+                        });
+            </text>
+        }
+        });
+
+
+        //Mensaje de eliminar inicio
+                function confirmarEliminacion(id) {
+            Swal.fire({
+                title: '¿Estás segura?',
+                text: 'Esta acción eliminará el registro permanentemente.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3b82f6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    eliminarRegistro(id);
+                }
+            });
+        }
+
+        function eliminarRegistro(id) {
+            const form = document.createElement('form');
+            form.method = 'post';
+            form.action = '/ActualizarXContenedor/EliminarInicioContenedor';
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'id_actualizar_inicio';
+            input.value = id;
+
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+
+
+
+        //Eliminar alojamineto destino
+                document.querySelectorAll('.form-eliminar-contenedor').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Swal.fire({
+                    title: '¿Eliminar este registro?',
+                    text: "Esta acción no se puede deshacer.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3b82f6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+
+
+        //cambiar estado en inicio
+        function cambiarEstado(id, estadoActual) {
+            const nuevoEstado = estadoActual === 1 ? 0 : 1;
+
+            fetch(`/ActualizarXContenedor/CambiarEstado?id=${id}&estado=${nuevoEstado}`, {
+                method: "POST"
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const fila = document.getElementById(`fila-${id}`);
+                        const celdaEstado = fila.querySelector("td:last-child");
+
+                        // ✅ Actualizar badge de estado
+                        celdaEstado.innerHTML = nuevoEstado === 1
+                            ? `<div class="badge bg-primary px-2 py-1 rounded-pill">ACTIVO</div>`
+                            : `<div class="badge bg-danger px-2 py-1 rounded-pill">INACTIVO</div>`;
+
+                        // ✅ Actualizar ícono del botón
+                        const boton = fila.querySelector("button.btn-outline-warning");
+                        const icono = boton.querySelector("i");
+                        icono.className = nuevoEstado === 1 ? "bi bi-toggle-on" : "bi bi-toggle-off";
+
+                        // ✅ ACTUALIZAR el onclick con el nuevo estado
+                        boton.setAttribute("onclick", `cambiarEstado(${id}, ${nuevoEstado})`);
+
+                        // ✅ Notificación opcional
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Estado actualizado',
+                            text: `El estado ha sido cambiado a ${nuevoEstado === 1 ? 'ACTIVO' : 'INACTIVO'}.`,
+                            confirmButtonColor: '#3b82f6'
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: data.message || 'No se pudo actualizar el estado.',
+                            confirmButtonColor: '#3b82f6'
+                        });
+                    }
+                });
+        }
+
+
+
+
+
+        //cambiar estdo en alojamiento destino
+        function cambiarEstadoDestino(id, estadoActual) {
+            const nuevoEstado = estadoActual === 1 ? 0 : 1;
+
+            fetch(`/ActualizarXContenedor/CambiarEstadoDestino?id=${id}&estado=${nuevoEstado}`, {
+                method: "POST"
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const celda = document.getElementById(`fila-${id}`);
+                    const fila = document.querySelector(`button[onclick*="cambiarEstadoDestino(${id}"]`);
+                    const icono = fila.querySelector("i");
+
+                    // Actualiza el icono
+                    icono.className = nuevoEstado === 1 ? "bi bi-toggle-on" : "bi bi-toggle-off";
+                    fila.setAttribute("onclick", `cambiarEstadoDestino(${id}, ${nuevoEstado})`);
+
+                    // Actualiza el badge
+                    celda.innerHTML = `<div class="badge ${nuevoEstado === 1 ? 'bg-primary' : 'bg-danger'} px-2 py-1 rounded-pill">
+                        ${nuevoEstado === 1 ? 'ACTIVO' : 'INACTIVO'}
+                    </div>`;
+
+                    // ✅ Alerta de éxito
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Estado actualizado',
+                        text: `El estado se ha cambiado a ${nuevoEstado === 1 ? 'ACTIVO' : 'INACTIVO'}.`,
+                        confirmButtonColor: '#3b82f6',
+                        timer: 2000,
+                        timerProgressBar: true
+                    });
+
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: data.message || 'No se pudo cambiar el estado.',
+                        confirmButtonColor: '#3b82f6'
+                    });
+                }
+            });
+        }
+
+        //Para actualizar inicio un solo id
+                function ejecutarInicioIndividual(id) {
+            Swal.fire({
+                title: 'Actualizando...',
+                text: 'Por favor espera mientras se actualiza el inicio',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            fetch(`/ActualizarXContenedor/EjecutarInicioIndividual?id=${id}`, {
+                method: "POST"
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Actualizado correctamente',
+                        text: data.message,
+                        confirmButtonColor: '#3b82f6'
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: data.message || 'No se pudo actualizar el inicio',
+                        confirmButtonColor: '#3b82f6'
+                    });
+                }
+            })
+            .catch(() => {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error inesperado',
+                    text: 'Verifica tu conexión o intenta nuevamente.',
+                    confirmButtonColor: '#3b82f6'
+                });
+            });
+        }
+
+
+
+        // Actualizar alojamiento destino solo por id
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.btn-actualizar-destino').forEach(button => {
+                button.addEventListener('click', async function () {
+                    const id = this.getAttribute('data-id');
+
+                    Swal.fire({
+                        title: 'Actualizando...',
+                        text: 'Por favor espera',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    try {
+                        const response = await fetch('/ActualizarXContenedor/EjecutarAlojamientoDestinoIndividual', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded'
+                            },
+                            body: new URLSearchParams({ id }) // Enviar correctamente como form-data
+                        });
+
+                        const result = await response.json();
+
+                        Swal.fire({
+                            icon: result.success ? 'success' : 'error',
+                            title: result.success ? 'Éxito' : 'Error',
+                            html: result.message
+                        });
+                    } catch (error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Ocurrió un error inesperado.'
+                        });
+                    }
+                });
+            });
+        });
+
+        //Para buscar en tabla de inicio
+        document.addEventListener('DOMContentLoaded', function () {
+            const filtros = {
+                filtroTipoContenedorInicio: '',
+                filtroTipoServicioInicio: '',
+                filtroCampanaInicio: '',
+                filtroDestinoInicio: '',
+                filtroIdiomaInicio: '',
+                filtroOrigenInicio: ''
+            };
+
+            const campos = Object.keys(filtros);
+
+            campos.forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener("input", function () {
+                        filtros[id] = this.value.toLowerCase();
+                        filtrarTablaInicio();
+                    });
+                }
+            });
+
+            function filtrarTablaInicio() {
+                const filas = document.querySelectorAll("#tab-tablaInicio tbody tr");
+
+                filas.forEach(fila => {
+                    const columnas = fila.querySelectorAll("td");
+                    if (columnas.length < 10) return;
+
+                    const [
+                        tdAccion, tdTipoContenedor, tdTipoServicio,
+                        tdCampana, tdDestino, tdIdioma,
+                        tdMoneda, tdOrigen, tdPaisOrigen, tdEstado
+                    ] = columnas;
+
+                    const coincide =
+                        (!filtros.filtroTipoContenedorInicio || tdTipoContenedor.textContent.toLowerCase().includes(filtros.filtroTipoContenedorInicio)) &&
+                        (!filtros.filtroTipoServicioInicio || tdTipoServicio.textContent.toLowerCase().includes(filtros.filtroTipoServicioInicio)) &&
+                        (!filtros.filtroCampanaInicio || tdCampana.textContent.toLowerCase().includes(filtros.filtroCampanaInicio)) &&
+                        (!filtros.filtroDestinoInicio || tdDestino.textContent.toLowerCase().includes(filtros.filtroDestinoInicio)) &&
+                        (!filtros.filtroIdiomaInicio || tdIdioma.textContent.toLowerCase().includes(filtros.filtroIdiomaInicio)) &&
+                        (!filtros.filtroOrigenInicio || tdOrigen.textContent.toLowerCase().includes(filtros.filtroOrigenInicio));
+
+                    fila.style.display = coincide ? "" : "none";
+                });
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Buscar en alojamiento destino
+        document.addEventListener('DOMContentLoaded', function () {
+            const filtros = {
+                filtroContenedorDestino: '',
+                filtroIdiomaDestino: '',
+                filtroTipoServicioDestino: '',
+                filtroCampanaDestino: '',
+                filtroOrigenDestino: '',
+                filtroDestinoDestino: ''
+            };
+
+            const campos = Object.keys(filtros);
+
+            campos.forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.addEventListener("input", function () {
+                        filtros[id] = this.value.toLowerCase();
+                        filtrarTablaDestino();
+                    });
+                }
+            });
+
+            function filtrarTablaDestino() {
+                const filas = document.querySelectorAll("#tablaDestinoBody tr");
+
+                filas.forEach(fila => {
+                    const columnas = fila.querySelectorAll("td");
+                    if (columnas.length < 11) return;
+
+                    const [
+                        tdAccion, tdContenedor, tdIdioma, tdTipoServicio,
+                        tdCampana, tdMoneda, tdPaisOrigen, tdOrigen,
+                        tdPaisDestino, tdDestino, tdEstado
+                    ] = columnas;
+
+                    const coincide =
+                        (!filtros.filtroContenedorDestino || tdContenedor.innerText.toLowerCase().includes(filtros.filtroContenedorDestino)) &&
+                        (!filtros.filtroIdiomaDestino || tdIdioma.innerText.toLowerCase().includes(filtros.filtroIdiomaDestino)) &&
+                        (!filtros.filtroTipoServicioDestino || tdTipoServicio.innerText.toLowerCase().includes(filtros.filtroTipoServicioDestino)) &&
+                        (!filtros.filtroCampanaDestino || tdCampana.innerText.toLowerCase().includes(filtros.filtroCampanaDestino)) &&
+                        (!filtros.filtroOrigenDestino || tdOrigen.innerText.toLowerCase().includes(filtros.filtroOrigenDestino)) &&
+                        (!filtros.filtroDestinoDestino || tdDestino.innerText.toLowerCase().includes(filtros.filtroDestinoDestino));
+
+                    fila.style.display = coincide ? "" : "none";
+                });
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //Clave momentanea
+             document.addEventListener("DOMContentLoaded", function () {
+            if (!sessionStorage.getItem("clave_correcta")) {
+                Swal.fire({
+                    title: '🔒 Acceso restringido',
+                    text: 'Por favor, introduce la clave de acceso',
+                    input: 'password',
+                    inputPlaceholder: 'Introduce la clave...',
+                    inputAttributes: {
+                        autocapitalize: 'off',
+                        autocomplete: 'off'
+                    },
+                    confirmButtonColor: '#3b82f6',
+                    showCancelButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    inputValidator: (value) => {
+                        if (!value) {
+                            return 'Debes ingresar la clave';
+                        }
+                    },
+                    preConfirm: (value) => {
+                        if (value !== 'holis1234') {
+                            Swal.showValidationMessage('⚠️ Clave incorrecta');
+                            return false;
+                        } else {
+                            sessionStorage.setItem("clave_correcta", "true");
+                            return true;
+                        }
+                    }
+                }).then((result) => {
+                    if (!result.isConfirmed) {
+                        window.location.href = "https://www.google.com"; // redirección si se cierra forzadamente
+                    }
+                });
+            }
+        });
+    </script>
+}
+
+@* ✅ Doble seguridad: por si no entra en DOMContentLoaded *@
+@if (TempData["AlertaMensajeHtml"] != null)
+{
+    <script>
+        Swal.close(); // Cierra el Swal de carga si quedó activo
+        Swal.fire({
+            icon: 'info',
+            title: 'Resultado',
+            html: '@Html.Raw(TempData["AlertaMensajeHtml"])',
+            confirmButtonColor: '#3b82f6'
+        });
+    </script>
+}
+
+
+
+<style>
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+
+
+            /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+    select.gordito-select {
+        height: 50px !important;
+        padding: 12px 16px !important;
+        font-size: 1.1rem !important;
+        border-radius: 12px !important;
+        border: 1px solid #ccc !important;
+        font-weight: 500 !important;
+        background-color: #fff !important;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.2s ease-in-out;
+    }
+
+    select.gordito-select:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+        outline: none !important;
+    }
+
+
+
+
+    .tabla-mini {
+        font-size: 8px;
+    }
+
+        .tabla-mini th,
+        .tabla-mini td {
+            padding: 0.35rem 0.5rem;
+            vertical-align: middle;
+        }
+
+        .tabla-mini .badge {
+            font-size: 8px;
+            padding: 0.25em 0.6em;
+        }
+
+        .tabla-mini th {
+            white-space: nowrap;
+        }
+
+        .tabla-mini td {
+            white-space: nowrap;
+        }
+</style>
+
+
+
+
+        <!--TABLAS-->
+@*         CREATE TABLE Alojamiento_DestinoXContenedor (
+    Tipo_Contenedor INT NULL,
+    Id_idioma NVARCHAR(10) NULL,
+    Tipo_Servicio NVARCHAR(100) NULL,
+    Campanya INT NULL,
+    Moneda NVARCHAR(50) NULL,
+    Pais_Origen NVARCHAR(100) NULL,
+    Origen NVARCHAR(MAX) NULL,
+    Pais_Destino NVARCHAR(100) NULL,
+    Destino NVARCHAR(MAX) NULL
+);
+
+CREATE TABLE Actualizar_InicioXContenedor (
+    Tipo_Contenedor INT NULL,
+    Tipo_Servicio NVARCHAR(100) NULL,
+    Campanya INT NULL,
+    Destino NVARCHAR(MAX) NULL,
+    Idioma NVARCHAR(10) NULL,
+    Moneda NVARCHAR(50) NULL,
+    Origen NVARCHAR(MAX) NULL,
+    Pais_Origen NVARCHAR(MAX) NULL
+);
+ *@

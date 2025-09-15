@@ -1,0 +1,42 @@
+﻿@model TITan.Models.Alojamiento_HabitacionViewModel
+
+<div class="css-form-container">
+    <h2>Eliminar Habitación de Alojamiento</h2>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Id Alojamiento</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Id_Alojamiento)</dd>
+
+        <dt class="col-sm-2">Id Habitación</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Id_Habitacion)</dd>
+
+        <dt class="col-sm-2">Idioma</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Id_Idioma)</dd>
+
+        <dt class="col-sm-2">Tipo Habitación</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Id_Tipo_Habitacion)</dd>
+
+        <dt class="col-sm-2">Código</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Codigo)</dd>
+
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Nombre)</dd>
+
+        <dt class="col-sm-2">Grupo</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Grupo)</dd>
+
+        <dt class="col-sm-2">Nota</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Nota)</dd>
+    </dl>
+
+    <form asp-action="EliminarAlojamiento_HabitacionConfirmado" method="post">
+        <input type="hidden" asp-for="Id_Alojamiento" />
+        <input type="hidden" asp-for="Id_Habitacion" />
+        <input type="hidden" asp-for="Id_Idioma" />
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

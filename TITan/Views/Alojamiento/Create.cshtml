@@ -1,0 +1,133 @@
+﻿@model TITan.Models.AlojamientoViewModel
+@{
+    ViewData["Title"] = "Crear Alojamiento";
+}
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br/>
+        <h2>Gestión de Hoteles </h2>
+        <form asp-action="Create" method="post">
+            <div>
+                <button type="submit" class="btn btn-success action-button">Carga Automática de Alojamientos</button><br /><br />
+                <button type="submit" class="btn btn-success action-button">Complemento de Alojamientos</button><br /><br />
+                <button type="submit" class="btn btn-success action-button">Creación Automática de Destinos</button><br /><br />
+                <button type="submit" class="btn btn-success action-button">Verificar Paises</button><br /><br />
+                <button type="submit" class="btn btn-success action-button">Imprimir Códigos</button><br /><br />
+                <button type="submit" class="btn btn-success action-button">Crear</button><br /><br />
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a><br /><br />
+            </div>
+            <div id="message" style="display: none;
+                          margin-top: 20px;
+                          padding: 20px;
+                          background-color: #54dd50;
+                          color: white;
+                          font-size: 24px;
+                          font-weight: bold;
+                          text-align: center;
+                          border-radius: 10px;">
+                Alojamientos cargados con éxito
+            </div>
+            <div class="form-row">
+
+
+
+                @*                 @if (!string.IsNullOrEmpty(ViewBag.Message))
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Message
+                    </div>
+                }
+                @if (ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+               
+                @if (ViewBag.ErrorDetails != null)
+                {
+                    <div class="alert alert-danger">
+                        <strong>Detalles del error:</strong>
+                        <pre>@ViewBag.ErrorDetails</pre>  <!-- Mostrar la excepción completa -->
+                    </div>
+                } *@
+                <!-- Alojamiento 2 -->
+                @*                 <form asp-action="AutocompletarAlojamientos" asp-controller="Alojamiento" method="post">
+                    <button type="submit" class="btn btn-primary">Autocompletar Alojamientos 2</button>
+                </form> *@
+                <!-- Alojamiento 1 -->
+                @*                 <div class="d-flex">
+                    <form asp-action="AutocompletarAlojamientos" asp-controller="Alojamiento" method="post">
+                        <button type="submit" class="btn btn-primary">Autocompletar Alojamientos 1</button>
+                    </form> *@
+                @*  <button type="submit" class="btn btn-success">Crear</button> *@
+                @*                     <a asp-action="Index" class="btn btn-primary">Regresar</a>
+                </div> *@
+                <!-- Destino -->
+                @*                 <form asp-action="AutocompletarDestinos" method="post">
+                    <button type="submit" class="btn btn-primary">Crear Destinos</button>
+                </form> *@
+                @*                 <button type="submit" onclick="location.href='@Url.Action("CrearPais", "Alojamiento")'">
+                    Crear País
+                </button> *@
+
+                <!-- Verificar Paises -->
+                @*                 <form asp-action="VerificarPaises" method="post">
+                    <button type="submit" class="btn btn-primary">Verificar Paises</button>
+                </form> *@
+                @*                 <form asp-action="ImprimirCodigosBarcelo" method="post">
+                    <button type="submit" class="btn btn-primary">Imprimir Códigos</button>
+                </form> *@
+                @*                 @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Message"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                } *@
+
+                <!-- Imprimir codigos -->
+                @*                 <form asp-action="ImprimirCodigosBarcelo" method="post">
+                    <button type="submit" class="btn btn-primary">Imprimir Códigos</button>
+                </form> *@
+                @* 
+                @if (ViewBag.Codigos != null)
+                {
+                    <h3>Lista de Códigos:</h3>
+                    <ul>
+                        @foreach (var codigo in ViewBag.Codigos)
+                        {
+                            <li>@codigo</li>
+                        }
+                    </ul>
+                } *@
+            
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<script>
+    document.querySelectorAll('.action-button').forEach(button => {
+        button.addEventListener('click', function () {
+            setTimeout(() => {
+                document.getElementById('message').style.display = 'block';
+            }, 10000); // 10 segundos
+        });
+    });
+</script>

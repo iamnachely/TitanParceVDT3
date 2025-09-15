@@ -1,0 +1,128 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.RegimenViewModel>
+
+@{
+    ViewData["Title"] = "Regímenes";
+}
+
+<div class="titulo">
+    <center>
+        <h1>Regímen</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div>
+        <form class="form-inline" asp-action="Index">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" id="search" />
+                <span class="search-icon" onclick="this.closest('form').submit();">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Idioma</th>
+            <th>Descripción</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Regimen</td>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Descripcion</td>
+                <td>
+                    <a asp-action="EditarRegimen"
+                       asp-route-id_regimen="@item.Id_Regimen"
+                       asp-route-id_idioma="@item.Id_Idioma"
+                       asp-controller="Regimen" class="btn btn-outline-info">Editar</a>
+                    <button class="btn-eliminar btn btn-outline-danger"
+                            data-id="@item.Id_Regimen"
+                            data-idioma="@item.Id_Idioma">
+                        Eliminar
+                    </button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // 🔔 Mostrar alerta de éxito o error desde TempData
+    @if (TempData["Success"] != null || TempData["Error"] != null)
+    {
+        var tipo = TempData["Success"] != null ? "success" : "error";
+        var mensaje = TempData["Success"] ?? TempData["Error"];
+
+        <text>
+                Swal.fire({
+                    icon: '@(TempData["Success"] != null ? "success" : "error")',
+                    title: '@(TempData["Success"] != null ? "Éxito" : "Error")',
+                    text: @Html.Raw(Json.Serialize(mensaje)),
+                    confirmButtonColor: '#3b82f6'
+                });
+        </text>
+    }
+
+    // 🗑️ Confirmación SweetAlert para eliminar
+    document.querySelectorAll('.btn-eliminar').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const id = this.getAttribute('data-id');
+            const idioma = this.getAttribute('data-idioma');
+
+            Swal.fire({
+                title: '¿Estás segura/o?',
+                text: 'Esto eliminará el régimen seleccionado.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = `/Regimen/EliminarRegimen?id_regimen=${id}&id_idioma=${idioma}`;
+                }
+            });
+        });
+    });
+
+    @if (TempData["Success"] != null || TempData["Error"] != null)
+    {
+        var tipo = TempData["Success"] != null ? "success" : "error";
+        var mensaje = TempData["Success"] ?? TempData["Error"];
+
+        <text>
+                Swal.fire({
+                    icon: '@(TempData["Success"] != null ? "success" : "error")',
+                    title: '@(TempData["Success"] != null ? "Éxito" : "Error")',
+                    text: @Html.Raw(Json.Serialize(mensaje)),
+                    confirmButtonColor: '#3b82f6'
+                });
+        </text>
+    }
+</script>
+

@@ -1,0 +1,56 @@
+﻿@model TITan.Models.ContinenteViewModel
+@{
+    ViewData["Title"] = "Registrar Continente en 7 Idiomas";
+}
+
+<div class="cssGeneral2">
+    <h4 class="text-center mb-4 font-weight-bold">🌍 Registrar Continente en 7 Idiomas</h4>
+
+    <form asp-action="CreateManual" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+
+        @* Mensaje de validación de modelo *@
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group col-md-6">
+            <label asp-for="Nombre_Continente" class="form-label">Nombre del Continente</label>
+            <input asp-for="Nombre_Continente" class="form-control" oninput="uppcaseInput(this)" />
+            <span asp-validation-for="Nombre_Continente" class="text-danger"></span>
+        </div>
+
+        <div class="form-group col-md-12 text-end mt-4">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-globe2"></i> Crear en 7 Idiomas
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-square"></i> Regresar
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Mostrar alerta flotante si hay mensaje en TempData
+        document.addEventListener("DOMContentLoaded", function () {
+            const tipo = '@TempData["AlertaTipo"]';
+            const mensaje = @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]));
+            if (tipo && mensaje) {
+                Swal.fire({
+                    icon: tipo,
+                    title: tipo === "success" ? "Éxito" : tipo === "warning" ? "Atención" : "Error",
+                    text: mensaje,
+                    confirmButtonColor: "#3b82f6"
+                });
+            }
+        });
+
+        // Convertir a mayúsculas
+        function uppcaseInput(input) {
+            input.value = input.value.toUpperCase();
+        }
+    </script>
+}

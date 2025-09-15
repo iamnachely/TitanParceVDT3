@@ -1,0 +1,118 @@
+﻿@* @model TITan.Models.MonedaViewModel
+@{
+    ViewData["Title"] = "Crear Moneda";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Subir archivo CSV</h2>
+
+
+        <form asp-action="UploadCsv" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="CsvFile">Subir archivo CSV:</label>
+                <input type="file" asp-for="CsvFile" class="form-control" />
+                <span asp-validation-for="CsvFile" class="text-danger"></span>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+            <!-- Contenedor para centrar el botón -->
+            <div class="boton-pre-container">
+                <button type="submit" class="boton-pre">Previsualización</button>
+            </div>
+
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Subir y Cargar CSV</button>
+                <a asp-action="Create" class="btn btn-secondary">Ir a Crear Moneda</a>
+            </div>
+
+        </form>
+
+
+
+
+    </div>
+</div>
+
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style> 
+                    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+    /* Estilo de los botones */
+    .boton-pre {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 10px 60px; /* Reducir padding para hacerlo más compacto */
+        background-color: white;
+        border: 2px solid #00bfff; /* Borde azul */
+        border-radius: 5px; /* Borde redondeado */
+        color: #00bfff; /* Color azul para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 150px; /* Establecer un ancho mínimo */
+        margin-bottom: 20px; /* Agregar margen inferior */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-pre.active {
+            background-color: #00bfff; /* Fondo azul cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-pre:hover {
+            background-color: #00bfff; /* Fondo azul en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+
+    /* Asegúrate de que el formulario esté centrado */
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+</style> *@

@@ -1,0 +1,118 @@
+﻿@{
+    Layout = null; // Para que sea una vista parcial
+}
+
+<!-- Modal Bootstrap (Sólo para eliminar) -->
+<div class="modal fade" id="modalEliminarCombinados" tabindex="-1" aria-labelledby="modalEliminarCombinadosLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-eliminar-dialog">
+        <div class="modal-content modal-eliminar-content text-center">
+            <div class="modal-body modal-eliminar-body">
+                <!-- Icono de advertencia -->
+                <div class="modal-eliminar-icon">
+                    <i class="bi bi-exclamation-circle"></i>
+                </div>
+
+                <!-- Título -->
+                <h4 class="modal-eliminar-title mt-3">¿Está seguro?</h4>
+
+                <!-- Texto descriptivo -->
+                <p>De eliminar todos los registros</p>
+            </div>
+
+            <!-- Footer con botones -->
+            <div class="modal-footer modal-eliminar-footer">
+                <button type="button" class="btn modal-eliminar-btn-danger" id="confirmarEliminarCombinados">
+                    <i class="bi bi-trash"></i> Sí, Eliminar
+                </button>
+                <button type="button" class="btn modal-eliminar-btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-door-closed"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal {
+        z-index: 1050 !important;
+    }
+
+    .modal-backdrop {
+        z-index: 1040 !important; /* Asegura que el fondo del modal no bloquee la interacción */
+        opacity: 0.5 !important; /* Ajusta la opacidad si es necesario */
+    }
+
+    /* 📌 Modal de Eliminación (Sólo para este modal) */
+    .modal-eliminar-dialog {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 📌 Asegurar que el modal tenga fondo blanco */
+    .modal-eliminar-content {
+        background-color: white !important;
+        border-radius: 10px; /* Bordes redondeados */
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2); /* Sombra */
+        padding: 20px;
+        max-width: 400px; /* Reduce el ancho del modal */
+        width: 90%; /* Ajuste responsivo */
+    }
+
+    /* 📌 Fondo oscuro para el modal */
+    #modalEliminar {
+        background: rgba(0, 0, 0, 0.5) !important;
+        z-index: 1050 !important;
+    }
+
+    /* 📌 Icono de advertencia */
+    .modal-eliminar-icon {
+        font-size: 60px;
+        color: #84cbe7; /* Amarillo de advertencia */
+    }
+
+    /* 📌 Título del modal */
+    .modal-eliminar-title {
+        font-weight: bold;
+        color: #333;
+    }
+
+    /* 📌 Footer del modal */
+    .modal-eliminar-footer {
+        display: flex;
+        justify-content: center;
+        gap: 10px; /* Espaciado entre botones */
+    }
+
+    /* 📌 Botón "Sí, Eliminar" */
+    .modal-eliminar-btn-danger {
+        background-color: white !important;
+        border: 2px solid #d3100d !important;
+        color: #d3100d !important;
+        transition: all 0.3s ease-in-out;
+        padding: 10px 20px;
+        font-size: 16px;
+        flex: 1; /* Ocupar la mitad del ancho */
+    }
+
+        .modal-eliminar-btn-danger:hover {
+            background-color: #d3100d !important;
+            color: white !important;
+        }
+
+    /* 📌 Botón "Cerrar" */
+    .modal-eliminar-btn-secondary {
+        background-color: white !important;
+        border: 2px solid #b0b0b0 !important;
+        color: #808080 !important;
+        transition: all 0.3s ease-in-out;
+        padding: 10px 20px;
+        font-size: 16px;
+        flex: 1; /* Ocupar la mitad del ancho */
+    }
+
+        .modal-eliminar-btn-secondary:hover {
+            background-color: #b0b0b0 !important;
+            color: white !important;
+        }
+</style>

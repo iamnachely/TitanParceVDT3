@@ -1,0 +1,65 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.FiltroViewModel>
+
+@{
+    ViewData["Title"] = "Filtros";
+}
+@* 
+<h1>Filtros</h1> *@
+
+<div class="titulo">
+    <center>
+        <h1>Filtros</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div>
+        <form class="form-inline" asp-action="Index">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" id="search" />
+                <span class="search-icon" onclick="this.closest('form').submit();">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID Idioma</th>
+            <th>Nombre Filtro</th>
+            <th>Tipo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Nombre_Filtro</td>
+                <td>@item.Tipo</td>
+                <td>
+                    <a asp-action="EditarFiltro"
+                       asp-route-id_idioma="@item.Id_Idioma"
+                       asp-route-nombre_filtro="@item.Nombre_Filtro"
+                       asp-controller="Filtro" class="btn btn-outline-info">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

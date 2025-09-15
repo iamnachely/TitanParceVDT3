@@ -1,0 +1,145 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.ContinenteViewModel>
+
+
+
+<div class="titulo">
+    <center>
+        <h1>Continentes</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <div class="botones-alo">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+@*     <a asp-action="CreateManual" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear en Idiomas disponibles
+    </a> *@
+    </div>
+    <div >
+        <form class="form-inline" asp-action="Index">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" id="search" />
+                <span class="search-icon" onclick="this.closest('form').submit();">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Idioma</th>
+            <th>Nombre del Continente</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Nombre_Continente</td>
+
+                <td>
+                    <a asp-action="EditarContinente"
+                       asp-route-id_idioma="@item.Id_Idioma"
+                       asp-route-nombre_continente="@item.Nombre_Continente"
+                       asp-controller="Continente" class="action-buttonA"><i class="bi bi-pencil-square"></i></a>
+                    <button type="button" class="btn-borde-rojoA"
+                            onclick="confirmarEliminarContinente('@item.Id_Idioma', '@item.Nombre_Continente')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+                   </td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    async function confirmarEliminarContinente(idIdioma, nombreContinente) {
+        const confirmacion = await Swal.fire({
+            title: '¿Estás seguro?',
+            text: 'Esta acción eliminará el continente.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3b82f6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        });
+
+        if (confirmacion.isConfirmed) {
+            try {
+                const response = await fetch('/Continente/Eliminar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        Id_Idioma: idIdioma,
+                        Nombre_Continente: nombreContinente
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Éxito!',
+                        text: result.message,
+                        confirmButtonColor: '#3b82f6',
+                        timer: 2000,
+                        timerProgressBar: true
+                    }).then(() => window.location.reload());
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: result.message || 'No se pudo eliminar.',
+                        confirmButtonColor: '#d33'
+                    });
+                }
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Ocurrió un error al intentar eliminar.',
+                    confirmButtonColor: '#d33'
+                });
+                console.error('Error al eliminar continente:', error);
+            }
+        }
+    }
+
+
+    //Alerta al editar
+        document.addEventListener('DOMContentLoaded', function () {
+        const alertaTipo = '@TempData["AlertaTipo"]';
+        const alertaMensaje = '@TempData["AlertaMensaje"]';
+
+        if (alertaTipo && alertaMensaje) {
+            Swal.fire({
+                icon: alertaTipo,
+                title: alertaTipo === 'success' ? '¡Éxito!' : 'Error',
+                text: alertaMensaje,
+                confirmButtonColor: alertaTipo === 'success' ? '#3b82f6' : '#d33',
+
+            });
+        }
+    });
+</script>

@@ -1,0 +1,328 @@
+﻿@model TITan.Models.DestinoViewModel
+@{
+    ViewData["Title"] = "Editar Destino";
+}
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <form asp-action="Edictar" method="post" enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+           
+
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Editar Destino 🌍 </h4>
+                </div>
+                <br />
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label>Id</label>
+                    <div class="d-flex align-items-center">
+                        <input asp-for="Id" class="form-control me-2" id="inputId" />
+                        <div class="form-group col-md-6">
+                        <button type="button" class="btn btn-azul-claro " onclick="generarNuevoId()"><i class="bi bi-repeat m-2"></i>Generar nuevo ID </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <br/>
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label>ID Idioma</label>
+                    <input asp-for="Id_Idioma" class="form-control input-readonly" readonly />
+                </div>
+                <div class="form-group form-col">
+                    <label>ID Destino</label>
+                    <input asp-for="Id_Destino" class="form-control input-readonly" readonly />
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="Id_Pais">País</label>
+                    @Html.DropDownListFor(model => model.Id_Pais, Model.Paises, "Seleccione un país", new { @class = "form-control tom-select", id = "Id_Pais" })
+                </div>
+
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Latitud">Latitud</label>
+                    <input asp-for="Latitud" id="Latitude" class="form-control" />
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="Longitud">Longitud</label>
+                    <input asp-for="Longitud" id="Longitude" class="form-control" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                <button type="button" class="btn btn-azul-claro" data-bs-toggle="modal" data-bs-target="#ModalMap">
+                    <i class="fa fa-map-marker-alt"></i> Seleccionar Ubicación
+                </button>
+            </div>
+
+           
+
+            <br /><br />  <br />
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Información por Idioma 📚 </h4>
+                </div>
+                <br />
+            </div>
+            <div class="form-group"><label>Información</label><textarea asp-for="Informacion" class="form-control" rows="16"></textarea></div>
+
+        
+            <br /><br />  <br />
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">📷 Subir Imagen </h4>
+                </div>
+                <br />
+            </div>
+            <div class="form-group mb-4">
+                <label class="form-label fw-bold">📷 Subir Imagen del Destino</label>
+                <div class="input-upload d-flex align-items-center gap-2">
+                    <input type="file" name="Imagen" id="inputImagen" class="form-control" accept="image/*">
+                    <button type="button" class="btn btn-azul-claro" onclick="agregarImagen()"><i class="bi bi-images m-2"></i>Agregar</button>
+                </div>
+                <input type="file" id="Imagen" name="Imagen" hidden>
+            </div>
+
+            <div id="previewContainer">
+                <div id="preview" class="preview-grid"></div>
+            </div>
+            <br /><br />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success"><i class="bi bi-floppy m-2"></i>Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left-square m-2"></i>Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal MAPA -->
+<div class="modal fade" id="ModalMap" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="ModalMapaddress">Ubicación</label>
+                    <input type="text" id="ModalMapaddress" class="form-control" placeholder="Buscar destino..." autocomplete="off" />
+                </div>
+
+                <div id="ModalMapPreview" style="width:100%; height:400px; margin:15px 0;"></div>
+
+                <div class="row">
+                    <div class="col-md-6"><label>Latitud:</label><input type="text" id="ModalMapLat" class="form-control" readonly /></div>
+                    <div class="col-md-6"><label>Longitud:</label><input type="text" id="ModalMapLon" class="form-control" readonly /></div>
+                </div>
+
+                <div class="mt-3 text-end">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCw9QfQ0wU8FWeaJD0pPXYvdjfvQD4rdVY&libraries=places&callback=initAutocompleteMap"></script>
+    <!-- Tom Select CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+  
+    <!-- Tom Select JS -->
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+
+    <script>
+        let map, marker, autocomplete;
+
+        window.initAutocompleteMap = function () {
+            const input = document.getElementById("ModalMapaddress");
+            const latInput = document.getElementById("ModalMapLat");
+            const lngInput = document.getElementById("ModalMapLon");
+            const previewMap = document.getElementById("ModalMapPreview");
+
+            autocomplete = new google.maps.places.Autocomplete(input, { types: ["(regions)"] });
+
+            map = new google.maps.Map(previewMap, {
+                center: { lat: 18.7357, lng: -70.1627 },
+                zoom: 6
+            });
+
+            marker = new google.maps.Marker({
+                map: map,
+                draggable: false
+            });
+
+            autocomplete.addListener("place_changed", function () {
+                const place = autocomplete.getPlace();
+                if (!place.geometry || !place.geometry.location) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Ubicación inválida",
+                        text: "Selecciona una opción válida del menú desplegable.",
+                        confirmButtonColor: "#3b82f6"
+                    });
+                    return;
+                }
+
+                const lat = place.geometry.location.lat().toFixed(6);
+                const lng = place.geometry.location.lng().toFixed(6);
+
+                latInput.value = lat;
+                lngInput.value = lng;
+                document.getElementById("Latitude").value = lat;
+                document.getElementById("Longitude").value = lng;
+
+                map.setCenter(place.geometry.location);
+                map.setZoom(15);
+                marker.setPosition(place.geometry.location);
+            });
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("ModalMap");
+            modal.addEventListener("shown.bs.modal", function () {
+                if (!autocomplete) {
+                    window.initAutocompleteMap();
+                }
+            });
+        });
+
+        let listaImagen = [];
+        function agregarImagen() {
+            const input = document.getElementById('inputImagen');
+            const preview = document.getElementById('preview');
+            const inputFinal = document.getElementById('Imagen');
+
+            if (input.files.length === 0) {
+                Swal.fire({ icon: 'info', text: 'Selecciona una imagen antes de agregar.', confirmButtonColor: '#3b82f6' });
+                return;
+            }
+
+            const file = input.files[0];
+            listaImagen = [file];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.innerHTML = "";
+                const item = document.createElement("div");
+                item.className = "preview-item";
+
+                const img = document.createElement("img");
+                img.src = e.target.result;
+
+                const btn = document.createElement("button");
+                btn.innerHTML = "×";
+                btn.onclick = () => {
+                    item.remove();
+                    listaImagen = [];
+                    inputFinal.value = "";
+                };
+
+                item.appendChild(img);
+                item.appendChild(btn);
+                preview.appendChild(item);
+            };
+
+            reader.readAsDataURL(file);
+
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            inputFinal.files = dt.files;
+
+            input.value = "";
+        }
+
+
+
+
+
+
+
+
+
+
+                document.querySelectorAll('.tom-select').forEach(function (el) {
+            if (!el.tomselect) {
+                new TomSelect(el, {
+                    create: false,
+                    sortField: { field: "text", direction: "asc" }
+                });
+            }
+        });
+
+
+
+
+
+
+                function generarNuevoId() {
+            fetch('/Destino/ObtenerNuevoId')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("inputId").value = data;
+                });
+        }
+
+
+
+
+
+
+    </script>
+}
+
+<style>
+
+    .pac-container {
+        z-index: 2000 !important;
+        position: absolute !important;
+    }
+
+    .input-readonly {
+        background-color: #e9ecef !important;
+        cursor: not-allowed;
+    }
+
+    .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .preview-item {
+        position: relative;
+    }
+
+        .preview-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .preview-item button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            line-height: 24px;
+            padding: 0;
+        }
+</style>

@@ -1,0 +1,122 @@
+﻿@model TITan.Models.Servicio_DetalleViewModel
+@{
+    ViewData["Title"] = "Crear Servicio";
+}
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear servicio detalles </h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Oferta del Hotel</h4>
+
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Id_Servicio"> Servicios</label>
+                    <select asp-for="Id_Servicio" class="form-control" asp-items="Model.Servicios">
+                        <option value="">Seleccione un Servicio</option>
+                    </select>
+                    <span asp-validation-for="Id_Servicio" class="text-danger"></span>
+                </div>
+@*                 <div class="form-group form-col">
+                    <label asp-for="Secuencia"></label>
+                    <input asp-for="Secuencia" class="form-control"/>
+                    <span asp-validation-for="Secuencia" class="text-danger"></span>
+                </div> *@
+                <div class="form-group form-col">
+                    <label asp-for="Id_Alojamiento">Alojamientos</label>
+                    <select asp-for="Id_Alojamiento" class="form-control" asp-items="Model.Alojamientos">
+                        <option value="">Seleccione un Alojamiento</option>
+                    </select>
+                    <span asp-validation-for="Id_Alojamiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Id_Idioma">Idiomas</label>
+                    <select asp-for="Id_Idioma" class="form-control" asp-items="Model.Idiomas">
+                        <option value="">Seleccione un Idioma</option>
+                    </select>
+                    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Id_Regimen">Regimén</label>
+                    <select asp-for="Id_Regimen" class="form-control" asp-items="Model.Regimenes">
+                        <option value="">Seleccione un Régimen</option>
+                    </select>
+                    <span asp-validation-for="Id_Regimen" class="text-danger"></span>
+                </div>
+                <div class="form-group w-50">
+                    <label asp-for="Noches"></label>
+                    <input asp-for="Noches" class="form-control" />
+                    <span asp-validation-for="Noches" class="text-danger"></span>
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Fechas y Horas</h4>
+
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Desde">Fecha Desde</label>
+                    <input asp-for="Desde" class="form-control" type="date" />
+                    <span asp-validation-for="Desde" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Hora_Desde"> Hora desde (formato de 24 horas)</label>
+                    <input asp-for="Hora_Desde" class="form-control" type="time" placeholder="HH:mm" />
+                    <span asp-validation-for="Hora_Desde" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Hasta">Fecha Hasta</label>
+                    <input asp-for="Hasta" class="form-control" type="date" />
+                    <span asp-validation-for="Hasta" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Hora_Hasta"> Hora hasta (formato de 24 horas)</label>
+                    <input asp-for="Hora_Hasta" class="form-control" type="time" placeholder="HH:mm" />
+                    <span asp-validation-for="Hora_Hasta" class="text-danger"></span>
+                </div>
+
+
+            </div>
+
+            <br />
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+            <br />
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+

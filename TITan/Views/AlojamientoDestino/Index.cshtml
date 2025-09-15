@@ -1,0 +1,644 @@
+﻿@using X.PagedList
+@using Newtonsoft.Json
+@model IPagedList<Titan.Models.Alojamiento_Destino>
+
+<script>
+    const registros = @Html.Raw(JsonConvert.SerializeObject(Model));
+</script>
+
+@{
+    ViewData["Title"] = "Mantenimiento Alojamiento Destino";
+}
+<div class="barra-titulo-gradient text-center mb-4">
+    <span> Mantenimiento Alojamiento Destino </span>
+</div>
+<div class="log-container">
+@*     <div class="barra-titulo-gradient text-center">
+        <span>🛏️ Mantenimiento Alojamiento Destino</span>
+    </div> *@
+
+    <br/> <br/>
+    <div class="d-flex justify-content-center gap-4 flex-wrap mb-4">
+        <div class="info-card bg-light-blue">
+            <div class="info-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="info-content">
+                <h6>Alojamientos sin coordenadas</h6>
+                <p>@ViewBag.SinCoordenadas</p>
+                <button type="button" class="btn-modern btn-azul" data-bs-toggle="modal" data-bs-target="#modalSinCoordenadas">
+                    Ver detalles
+                </button>
+            </div>
+        </div>
+
+        <div class="info-card bg-light-green">
+            <div class="info-icon">
+                <i class="bi bi-type"></i>
+            </div>
+            <div class="info-content">
+                <h6>Categorías en letras</h6>
+                <p>@ViewBag.CategoriasLetras</p>
+                <button type="button" class="btn-modern btn-verde" data-bs-toggle="modal" data-bs-target="#modalCategoriasLetra">
+                    Ver detalles
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <br/> <br/>
+
+    <form method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-2">
+                <input type="text" name="idServicio" value="@ViewBag.IdServicio" class="form-control form-control-sm" placeholder="ID Servicio" />
+            </div>
+            <div class="col-md-1">
+                <input type="text" name="idIdioma" value="@ViewBag.IdIdioma" class="form-control form-control-sm" placeholder="Idioma" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idTipoServicio" value="@ViewBag.IdTipoServicio" class="form-control form-control-sm" placeholder="Tipo Servicio" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idCampanya" value="@ViewBag.IdCampanya" class="form-control form-control-sm" placeholder="Campaña" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idPaisOrigen" value="@ViewBag.IdPaisOrigen" class="form-control form-control-sm" placeholder="País Origen" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idOrigen" value="@ViewBag.IdOrigen" class="form-control form-control-sm" placeholder="Origen" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" name="idPaisDestino" value="@ViewBag.IdPaisDestino" class="form-control form-control-sm" placeholder="País Destino" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idDestino" value="@ViewBag.IdDestino" class="form-control form-control-sm" placeholder="Destino" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="idAlojamiento" value="@ViewBag.IdAlojamiento" class="form-control form-control-sm" placeholder="ID Alojamiento" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="nombreAlojamiento" value="@ViewBag.NombreAlojamiento" class="form-control form-control-sm" placeholder="Nombre Alojamiento" />
+            </div>
+            <div class="col-md-1">
+                <input type="text" name="categoria" value="@ViewBag.Categoria" class="form-control form-control-sm" placeholder="Categoría" />
+            </div>
+            <div class="col-md-1">
+                <input type="text" name="idHabitacion" value="@ViewBag.IdHabitacion" class="form-control form-control-sm" placeholder="Habitación" />
+            </div>
+            <div class="col-md-1">
+                <input type="text" name="precioWeb" value="@ViewBag.PrecioWeb" class="form-control form-control-sm" placeholder="Precio" />
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 flex-wrap mb-4">
+
+
+
+                <button type="submit" class="btn btn-gradient rounded-pill fw-semibold shadow-sm">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+            </div>
+          
+        </div>
+    </form>
+
+
+
+
+    <div class="table-responsive">
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>ID Servicio</th>
+                <th>Idioma</th>
+                <th>Tipo Servicio</th>
+                <th>Campaña</th>
+                <th>Moneda</th>
+                <th>Pais Origen</th>
+                <th>Origen</th>
+                <th>Pais Destino</th>
+                <th>Destino</th>
+                <th>ID Alojamiento</th>
+                <th>Nombre Alojamiento</th>
+                <th>Descripción Régimen</th>
+                <th>Grupo</th>
+                <th>Categoría</th>
+                <th>Latitud</th>
+                <th>Longitud</th>
+                <th>Desde</th>
+                <th>Noches</th>
+                <th>ID Habitación</th>
+                <th>Precio Web</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id_Servicio</td>
+                    <td>@item.Id_Idioma</td>
+                    <td>@item.Id_Tipo_Servicio</td>
+                    <td>@item.Id_Campanya</td>
+                    <td>@item.Id_Moneda</td>
+                    <td>@item.Id_Pais_Origen</td>
+                    <td>@item.Id_Origen</td>
+                    <td>@item.Id_Pais_Destino</td>
+                    <td>@item.Id_Destino</td>
+                    <td>@item.Id_Alojamiento</td>
+                    <td>@item.Nombre_Alojamiento</td>
+                    <td>@item.Descripcion_Regimen</td>
+                    <td>@item.Grupo</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.Latitude</td>
+                    <td>@item.Longitude</td>
+                    <td>@item.Desde</td>
+                    <td>@item.Noches</td>
+                    <td>@item.Id_Habitacion</td>
+                    <td>@item.Precio_Web.ToString("C")</td>
+                    <td class="text-center">
+                        <button type="button"
+                                class="btn btn-outline-primary btn-sm ver-detalle"
+                                data-id="@item.Id_Servicio"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalDetalle">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+
+</div>
+
+<div class="pagination-container mt-4">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+<!-- Modal de Detalles -->
+<div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="modalDetalleLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalDetalleLabel">🔍 Detalles del Registro</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3" id="detalleContenido">
+                    <div class="text-muted">Cargando...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal sin coordenadas -->
+<div class="modal fade" id="modalSinCoordenadas" tabindex="-1" aria-labelledby="modalSinCoordenadasLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">📍 Alojamientos sin coordenadas</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body table-responsive">
+                <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Idioma</th>
+                            <th>Destino</th>
+                            <th>Alojamiento</th>
+                            <th>Nombre</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in (List<Titan.Models.Alojamiento_Destino>)ViewBag.ListaSinCoordenadas)
+                        {
+                            <tr>
+                                <td>@item.Id_Servicio</td>
+                                <td>@item.Id_Idioma</td>
+                                <td>@item.Id_Destino</td>
+                                <td>@item.Id_Alojamiento</td>
+                                <td>@item.Nombre_Alojamiento</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modalcategoria en letras -->
+<div class="modal fade" id="modalCategoriasLetra" tabindex="-1" aria-labelledby="modalCategoriasLetraLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-verde">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">🔤 Alojamientos con categoría en letras</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body table-responsive">
+                    <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Idioma</th>
+                            <th>Destino</th>
+                            <th>Alojamiento</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in (List<Titan.Models.Alojamiento_Destino>)ViewBag.ListaCategoriasLetras)
+                        {
+                            <tr>
+                                <td>@item.Id_Servicio</td>
+                                <td>@item.Id_Idioma</td>
+                                <td>@item.Id_Destino</td>
+                                <td>@item.Id_Alojamiento</td>
+                                <td>@item.Nombre_Alojamiento</td>
+                                <td>@item.Categoria</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".ver-detalle").forEach(boton => {
+            boton.addEventListener("click", function () {
+                const id = parseInt(this.getAttribute("data-id"));
+                const registro = registros.find(x => x.Id_Servicio === id);
+
+                if (!registro) return;
+
+                const contenedor = document.getElementById("detalleContenido");
+                contenedor.innerHTML = `
+                    <div class="col-md-6 detalle-item"><strong>Idioma:</strong> ${registro.Id_Idioma}</div>
+                    <div class="col-md-6 detalle-item"><strong>Destino:</strong> ${registro.Id_Destino}</div>
+                    <div class="col-md-6 detalle-item"><strong>Alojamiento:</strong> ${registro.Id_Alojamiento}</div>
+                    <div class="col-md-6 detalle-item"><strong>Nombre:</strong> ${registro.Nombre_Alojamiento}</div>
+                    <div class="col-md-6 detalle-item"><strong>Tipo Servicio:</strong> ${registro.Id_Tipo_Servicio}</div>
+                    <div class="col-md-6 detalle-item"><strong>Campaña:</strong> ${registro.Id_Campanya}</div>
+                    <div class="col-md-6 detalle-item"><strong>Moneda:</strong> ${registro.Id_Moneda}</div>
+                    <div class="col-md-6 detalle-item"><strong>Grupo:</strong> ${registro.Grupo}</div>
+                    <div class="col-md-6 detalle-item"><strong>Categoría:</strong> ${registro.Categoria}</div>
+                    <div class="col-md-6 detalle-item"><strong>Precio Web:</strong> ${registro.Precio_Web}</div>
+                    <div class="col-md-6 detalle-item"><strong>Desde:</strong> ${registro.Desde}</div>
+                    <div class="col-md-6 detalle-item"><strong>Noches:</strong> ${registro.Noches}</div>
+                    <div class="col-md-6 detalle-item"><strong>Latitud:</strong> ${registro.Latitude}</div>
+                    <div class="col-md-6 detalle-item"><strong>Longitud:</strong> ${registro.Longitude}</div>
+                    <div class="col-md-6 detalle-item"><strong>Descripción Regimen:</strong> ${registro.Descripcion_Regimen}</div>
+                `;
+            });
+        });
+    });
+</script>
+
+
+<style>
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        font-size: 0.75rem; /* más pequeño */
+    }
+
+        .modern-table thead th {
+            background: linear-gradient(135deg, #00b3ff, #73bbfa);
+            color: white;
+            font-weight: 600;
+            padding: 8px 10px;
+            text-align: center;
+            font-size: 0.75rem; /* más pequeño */
+        }
+
+        .modern-table tbody tr {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(0, 179, 255, 0.05);
+                transform: scale(1.01);
+            }
+
+        .modern-table td {
+            padding: 8px 10px;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.70rem; /* aún más pequeño */
+        }
+
+    #detalleContenido {
+        font-size: 0.80rem; /* más pequeño */
+        color: #1e293b;
+        padding: 10px 5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        #detalleContenido .detalle-item {
+            flex: 1 1 calc(50% - 12px);
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            min-width: 260px;
+            font-size: 0.80rem;
+        }
+
+            #detalleContenido .detalle-item:hover {
+                transform: scale(1.02);
+                box-shadow: 0 4px 16px rgba(59, 130, 246, 0.12);
+            }
+
+        #detalleContenido strong {
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+    .table-responsive {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 1rem;
+        background-color: #ffffff;
+        margin-bottom: 1.5rem;
+        max-height: 800px;
+        overflow-y: auto;
+    }
+
+    .modal-title {
+        font-size: 1rem; /* título modal más pequeño */
+    }
+
+    .barra-titulo-gradient {
+        font-size: 1rem; /* título principal más pequeño */
+        font-weight: 600;
+        background: linear-gradient(135deg, #00b3ff, #73bbfa);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        display: inline-block;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .info-card {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        background: #f9fafb;
+        transition: all 0.3s ease-in-out;
+        gap: 15px;
+    }
+
+        .info-card:hover {
+            transform: scale(1.02);
+        }
+
+    .info-icon {
+        font-size: 2.2rem;
+        color: #2563eb;
+    }
+
+    .bg-light-blue .info-icon {
+        color: #0ea5e9;
+    }
+
+    .bg-light-green .info-icon {
+        color: #10b981;
+    }
+
+    .info-content h6 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1e293b;
+    }
+
+    .info-content p {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+
+
+
+
+
+
+
+    .borde-azul {
+        border-top: 4px solid #0ea5e9;
+    }
+
+    .borde-verde {
+        border-top: 4px solid #10b981;
+    }
+
+
+
+
+
+
+
+
+
+    .info-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 24px;
+        border-radius: 18px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        background: #ffffff;
+        transition: all 0.3s ease-in-out;
+        min-width: 320px;
+        max-width: 420px;
+        flex: 1 1 auto;
+    }
+
+        .info-card:hover {
+            transform: scale(1.015);
+        }
+
+    .info-icon {
+        font-size: 2.4rem;
+    }
+
+    .bg-light-blue .info-icon {
+        color: #0ea5e9;
+    }
+
+    .bg-light-green .info-icon {
+        color: #10b981;
+    }
+
+    .info-content h6 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #1e293b;
+    }
+
+    .info-content p {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+    .btn-modern {
+        margin-top: 10px;
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+        border: none;
+        transition: background 0.25s ease;
+    }
+
+    .btn-azul {
+        background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+        color: white;
+    }
+
+        .btn-azul:hover {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+        }
+
+    .btn-verde {
+        background: linear-gradient(135deg, #10b981, #34d399);
+        color: white;
+    }
+
+        .btn-verde:hover {
+            background: linear-gradient(135deg, #059669, #22c55e);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Tabla elegante y compacta dentro de modales */
+    .modal-body table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.72rem; /* letra más pequeña */
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.04);
+        background-color: #ffffff;
+    }
+
+    /* Encabezado de la tabla */
+    .modal-body thead {
+        background: linear-gradient(135deg, #00b3ff, #3b82f6);
+        color: white;
+    }
+
+        .modal-body thead th {
+            padding: 6px 10px; /* padding reducido */
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.72rem;
+            border: none;
+        }
+
+    /* Cuerpo de la tabla */
+    .modal-body tbody tr {
+        transition: background 0.15s ease;
+    }
+
+        .modal-body tbody tr:hover {
+            background-color: #f0f4f8;
+        }
+
+    .modal-body td {
+        padding: 5px 10px; /* padding compacto */
+        text-align: center;
+        border-top: 1px solid #e5e7eb;
+        color: #1e293b;
+        font-size: 0.70rem; /* letras aún más pequeñas */
+    }
+
+    /* Ajustes estéticos del modal */
+    .modal-content {
+        border-radius: 16px;
+        border: none;
+    }
+
+    .borde-azul {
+        border-top: 4px solid #0ea5e9;
+    }
+
+    .borde-verde {
+        border-top: 4px solid #10b981;
+    }
+
+    /* Botón de cierre */
+    .modal-header .btn-close {
+        filter: brightness(0) invert(1);
+    }
+
+
+    .btn-gradient {
+        background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+
+</style>

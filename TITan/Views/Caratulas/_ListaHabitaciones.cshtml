@@ -1,0 +1,13 @@
+﻿@model TITan.Models.CaratulasModel
+
+
+<h3>Habitaciones del Alojamiento @Model.IdAlojamiento</h3>
+
+@foreach (var habitacion in Model.Habitaciones)
+{
+    <div>
+        <button type="button" onclick="obtenerHabitaciones()">Buscar Habitaciones</button>
+
+    </div>
+}
+

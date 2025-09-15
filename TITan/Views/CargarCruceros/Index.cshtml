@@ -1,0 +1,1197 @@
+﻿@model TITan.Models.CargarCrucerosViewModel
+
+
+<div class="titulo">
+    <center><h1>Cargar Crucero</h1></center>
+</div>
+
+
+
+<div class="cssGeneral2">
+    <br />
+    <!-- 3 Botones-->
+    <div class="button-group">
+        <button id="btnFormulario" class="btn-switch active" onclick="mostrarFormulario('Inicio')">
+            <i class="bi bi-book-half m-2"></i>INFORMACIÓN
+        </button>
+        <button id="btnCsv" class="btn-switch" onclick="mostrarFormulario('vuelos2')">
+            <i class="bi bi-bag-heart m-2"></i>SUPLEMENTOS
+        </button>
+        <button id="btnMult" class="btn-switch" onclick="mostrarFormulario('calendario2')">
+            <i class="bi bi-alarm m-2"></i>ORGANIZACIÓN
+        </button>
+    </div>
+
+    <!-- Formulario 1 ->
+        <!-- INICIO................................................................................................ -->
+    <div id="Inicio" class="form-container">
+        <div id="tituloFormulario"> </div>
+
+        <form asp-action="CargarCruceros" method="post" id="formCreate">
+
+            <!-- Contenedor del título que cambiará dinámicamente -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador3 w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Información</h4>
+                </div>
+                <br />
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+            <div class="form-row">
+         
+               
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Id Oferta</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">INro. Crucero Oferta</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Nombre Crucero</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Noches</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Puerto</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Regimén</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Tours Operados</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Origen</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Campañas</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <br /><br />
+
+
+            <!-- Contenedor del título que cambiará dinámicamente -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador3 w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Especificaciones Comerciales</h4>
+                </div>
+                <br />
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Descuento</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Código Oferta</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <!-- Fecha de Baja -->
+                <div class="form-group form-col">
+                    <label for="Fecha_Baja">Fecha de Baja</label>
+                    <input type="date" id="Fecha_Baja" name="Fecha_Baja" class="form-control datepicker" placeholder="Seleccione la fecha de baja" />
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Precio Original</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">Divisa</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="CodigoServicio">+/- Sup</label>
+                    <input class="form-control" name="CodigoServicio" id="CodigoServicio" />
+                    <span class="text-danger"></span>
+                </div>
+                    <br /><br />
+                </div>
+
+           
+ <br /><br />
+        </form>
+
+    </div>
+
+    <!-- Formulario 2->
+        <!-- VUELOS................................................................................................... -->
+    <div id="vuelos2" class="form-container" style="display:none;">
+        <div id="tituloVuelos2" style="display:none;">
+        </div>
+        <form asp-action="CargarCruceros" method="post" id="formVuelos">
+
+            <div class="form-group w-100 ">
+                <div class="separador3 w-100">
+                    <h4 class="text-center font-weight-bold">Suplementos</h4>
+                </div> <br />
+            </div>
+
+            <div class="form-group w-100">
+                <div class="separador2-wrapper">
+                    <div class="separador2">
+                        <h4 class="text-center font-weight-bold">Origen</h4>
+                    </div>
+                </div>
+
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Aerolinea">Aerolínea</label>
+                    <select name="Aerolinea" id="Aerolinea" class="form-control">
+                        <option value="">Seleccione una Aerolínea</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group w-100">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                           
+                            <tr style="background-color: #ADD8E6; color: black;">
+                                <th>MAD</th>
+                                <th>BCN</th>
+                                <th>OTR</th>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="form-control" value="0"></td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Clase Superior</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Carburante</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Clase Gran Clase</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Cena Noche Nueva</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Cena Noche Vieja</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Ampliación Estancia</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br /><br /><br />
+            <div class="form-group w-100">
+                <div class="separador2-wrapper">
+                    <div class="separador2">
+                        <h4 class="text-center font-weight-bold">Tasas</h4>
+                    </div>
+                </div>
+               
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+            <div class="form-group w-100">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr style="background-color: #ADD8E6; color: black;">
+                                <th>MAD</th>
+                                <th>BCN</th>
+                                <th>OTR</th>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="form-control" value="0"></td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cargo Barco</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Visado</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Suplemento Salida</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Sup. AFIP</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Tasa Salida</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                            <tr>
+                                <td>Tasa Entrada</td>
+                                <td><input type="text" class="form-control" value="0"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br /><br /><br />
+            <div class="form-group w-100 ">
+                <div class="separador3 w-100">
+                    <h4 class="text-center font-weight-bold">Suplementos de Hotel</h4>
+                </div> 
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+            <br />
+            <div class="section-container">
+              
+                <div class="form-group-row">
+                    <label for="vista">Vista</label>
+                    <input type="text" id="vista" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="nocheExtra">Noche Extra</label>
+                    <input type="text" id="nocheExtra" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="habIndividual">Hab. Individual</label>
+                    <input type="text" id="habIndividual" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="juniorSuite">Junior Suite</label>
+                    <input type="text" id="juniorSuite" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="suite">Suite</label>
+                    <input type="text" id="suite" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="traslado">Traslado</label>
+                    <input type="text" id="traslado" class="form-control" value="0">
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <br /><br /><br />
+            <div class="form-group w-100">
+                <div class="separador2-wrapper">
+                    <div class="separador2">
+                        <h4 class="text-center font-weight-bold">Descuentos</h4>
+                    </div>
+                </div>
+
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+
+            <!-- Sección: Descuentos -->
+            <div class="section-container">
+                
+                <div class="form-group-row">
+                    <label for="habTriple">Hab. Triple</label>
+                    <input type="text" id="habTriple" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="habCuadruple">Hab. Cuádruple</label>
+                    <input type="text" id="habCuadruple" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="descGeneral">Desc General</label>
+                    <input type="text" id="descGeneral" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="ninoGratis">Niño Gratis</label>
+                    <input type="text" id="ninoGratis" class="form-control" value="0">
+                </div>
+                <div class="form-group-row">
+                    <label for="bebe">Bebé</label>
+                    <input type="text" id="bebe" class="form-control" value="0">
+                </div>
+            </div>
+
+            <br /><br /><br />
+            <div class="form-group w-100">
+                <div class="separador2-wrapper">
+                    <div class="separador2">
+                        <h4 class="text-center font-weight-bold">Otros</h4>
+                    </div>
+                </div>
+
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+
+            <br />
+
+            <!-- Sección: Otros -->
+            <div class="section-container">
+             
+                <div class="checkbox-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="incluyeTraslados" checked>
+                        <label class="form-check-label" for="incluyeTraslados">Incluye traslados</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="incluyeExcursiones">
+                        <label class="form-check-label" for="incluyeExcursiones">Incluye excursiones</label>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+ 
+        </form>
+    </div>
+
+    <!-- Formulario 3->
+        <!-- CALENDARIO........................................................................................... -->
+    <div id="calendario2" class="form-container">
+        <div id="tituloMult">
+            @* <h4>Crear múltiple moneda manualmente</h4> *@
+        </div>
+
+        <form asp-action="CargarCruceros" method="post" id="formCalendario">
+
+            <div class="form-group w-100 ">
+                <div class="separador3 w-100">
+                    <h4 class="text-center font-weight-bold">Tabla de Cruceros</h4>
+                </div> <br />
+            </div>
+            <div class="crucero-container">
+
+                <hr>
+                <div class="crucero-row">
+                    <div class="crucero-item"><i class="fas fa-hotel icon"></i> Crucero</div>
+                    <div class="crucero-item"><i class="fas fa-ship icon"></i> Barco</div>
+                    <div class="crucero-item"><i class="fas fa-th-large icon"></i> Cabina</div>
+                    <div class="crucero-item"><i class="fas fa-trash icon"></i> Eliminar</div>
+                    <div class="crucero-item">
+                        <button type="button" class="crucero-button" onclick="agregarFila()">
+                            <i class="fas fa-plus icon"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor de Tabla -->
+            <div id="tablaContainer"></div>
+
+        </form>
+
+    </div>
+
+    
+
+
+    <center>
+        <button type="button" class="btn btn-success" id="btn-crear">
+            <i class="bi bi-floppy m-2"></i> Guardar Datos
+        </button>
+    </center>
+
+
+    <!-- Pantalla de carga (se oculta por defecto) -->
+    <div id="pantallaCarga" style="display: none;">
+        <div class="loader-container">
+            <h2 id="textoCargando">✈ Cargando<span class="punto">.</span><span class="punto">.</span><span class="punto">.</span></h2>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+//Inicio...................................................................
+             function agregarFila() {
+            let container = document.getElementById("tablaContainer");
+
+            let tableRow = document.createElement("div");
+            tableRow.classList.add("table-container");
+
+            tableRow.innerHTML = `
+                <div class="table-column">
+                    <input type="text" class="form-control" placeholder="Crucero">
+                </div>
+                <div class="table-column">
+                    <select class="form-control">
+                        <option value="">Seleccione Barco</option>
+                        <option value="Barco A">Barco A</option>
+                        <option value="Barco B">Barco B</option>
+                    </select>
+                </div>
+                <div class="table-column" style="flex-direction: column;">
+                    <button type="button" class="crucero-button" onclick="agregarCabina(this)">
+                        <i class="fas fa-plus icon"></i> Agregar Cabinas
+                    </button>
+                    <div class="cabina-container">
+                        <div class="cabina-header">
+                            <div>Cabina</div>
+                            <div>Precio</div>
+                            <div><i class="fas fa-trash"></i> Eliminar</div>
+                        </div>
+                        <div class="cabina-rows"></div>
+                    </div>
+                </div>
+                <div class="table-column">
+                    <button type="button" class="delete-button" onclick="eliminarFila(this)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(tableRow);
+        }
+
+        function agregarCabina(button) {
+            let cabinaContainer = button.parentElement.querySelector(".cabina-rows");
+
+            let cabinaRow = document.createElement("div");
+            cabinaRow.classList.add("cabina-row");
+            cabinaRow.innerHTML = `
+                <select class="form-control">
+                    <option value="">Seleccione</option>
+                    <option value="Suite">Suite</option>
+                    <option value="Interior">Interior</option>
+                    <option value="Balcón">Balcón</option>
+                </select>
+                <input type="text" class="form-control" placeholder="Precio">
+                <button type="button" class="delete-button" onclick="eliminarFila(this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+
+            cabinaContainer.appendChild(cabinaRow);
+        }
+
+        function eliminarFila(button) {
+            button.parentElement.parentElement.remove();
+        }
+//Fin......................................................................
+
+
+
+
+
+
+
+
+
+
+    //Inicio...........................................................................
+        function mostrarFormulario(formulario) {
+        document.getElementById('Inicio').style.display = (formulario === 'Inicio') ? 'block' : 'none';
+        document.getElementById('vuelos2').style.display = (formulario === 'vuelos2') ? 'block' : 'none';
+        document.getElementById('calendario2').style.display = (formulario === 'calendario2') ? 'block' : 'none';
+        document.getElementById('tituloFormulario').style.display = (formulario === 'Inicio') ? 'block' : 'none';
+        document.getElementById('tituloVuelos2').style.display = (formulario === 'vuelos2') ? 'block' : 'none';
+        document.getElementById('tituloMult').style.display = (formulario === 'calendario2') ? 'block' : 'none';
+        // document.getElementById('Excel').style.display = (formulario === 'Excel') ? 'block' : 'none';
+        // document.getElementById('tituloExcel').style.display = (formulario === 'Excel') ? 'block' : 'none';
+
+        // Cambiar estilo de los botones para resaltar el formulario activo
+        document.getElementById('btnFormulario').classList.toggle('active', formulario === 'Inicio');
+        document.getElementById('btnCsv').classList.toggle('active', formulario === 'vuelos2');
+        document.getElementById('btnMult').classList.toggle('active', formulario === 'calendario2');
+        // document.getElementById('btnExcel').classList.toggle('active', formulario === 'Excel');
+
+    }
+
+    // Mostrar el formulario de Crear Moneda por defecto
+    document.addEventListener('DOMContentLoaded', function () {
+        mostrarFormulario('Inicio');
+    });
+
+    // Mostrar el formulario de Crear Moneda por defecto
+    document.addEventListener('DOMContentLoaded', function () {
+        mostrarFormulario('Inicio');
+    });
+    //Fin..............................................................................
+
+
+    //Inicio.....................................................................
+        document.addEventListener("DOMContentLoaded", function () {
+            const btnCrear = document.getElementById("btn-crear");
+            const pantallaCarga = document.getElementById("pantallaCarga");
+            const textoCargando = document.getElementById("textoCargando");
+            const tipoServicioSelect = document.getElementById("Id_Tipo_Servicio");
+
+            btnCrear.addEventListener("click", function () {
+                // Obtener el valor seleccionado en Tipo Servicio
+                const tipoServicio = tipoServicioSelect.value.trim();
+
+                // Cambiar el texto según la opción seleccionada
+                switch (tipoServicio) {
+                    case "Circuito":
+                        textoCargando.innerHTML = "✈ Cargando Circuitos<span class='punto'>.</span><span class='punto'>.</span><span class='punto'>.</span>";
+                        break;
+                    case "Combinado":
+                        textoCargando.innerHTML = "✈ Cargando Combinados<span class='punto'>.</span><span class='punto'>.</span><span class='punto'>.</span>";
+                        break;
+                    case "Oferta":
+                        textoCargando.innerHTML = "✈ Cargando Oferta Manual<span class='punto'>.</span><span class='punto'>.</span><span class='punto'>.</span>";
+                        break;
+                    default:
+                        textoCargando.innerHTML = "✈ Cargando<span class='punto'>.</span><span class='punto'>.</span><span class='punto'>.</span>";
+                        break;
+                }
+
+                // Mostrar la pantalla de carga al presionar el botón
+                pantallaCarga.style.display = "flex";
+
+                // Ocultar la pantalla de carga y redirigir a otra página después de 5 segundos
+                setTimeout(() => {
+                    pantallaCarga.style.display = "none";
+                           window.location.href = "/CargarOferta/FinalizarCarga"; // Redirige a la nueva página
+                }, 10000);//Cambiar 60000
+            });
+        });
+
+
+
+    //Fin........................................................................
+</script>
+
+
+<style>
+    .crucero-container {
+        margin-top: 20px;
+    }
+
+    .crucero-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .crucero-row {
+        display: flex;
+        align-items: center;
+        background-color: #91e8ff;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .crucero-item {
+        flex: 1;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .crucero-button {
+        background-color: #007bff;
+        border: none;
+        padding: 5px 10px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+        .crucero-button:hover {
+            background-color: #0056b3;
+        }
+
+    .icon {
+        font-size: 16px;
+    }
+
+    .table-container {
+        display: flex;
+        width: 100%;
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    .table-column {
+        flex: 1;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .table-column input,
+        .table-column select {
+            width: 90%;
+            padding: 5px;
+        }
+
+    .cabina-container {
+        background-color: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .cabina-header {
+        display: flex;
+        background-color: #98ddf7;
+        padding: 8px;
+        font-weight: bold;
+        color: black;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+        .cabina-header div {
+            flex: 1;
+        }
+
+    .cabina-rows {
+        max-width: 100%;
+    }
+
+    .cabina-row {
+        display: flex;
+        padding: 8px;
+        background-color: white;
+        align-items: center;
+        border-radius: 5px;
+        margin-top: 5px;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+        .cabina-row select, .cabina-row input {
+            flex: 1;
+            padding: 5px;
+            margin: 0 5px;
+        }
+
+    .delete-button {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 8px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        .delete-button:hover {
+            background-color: #b52a38;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .section-container {
+        background: linear-gradient(to right, #98ddf7, #c2e9fb);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: white;
+        font-weight: bold;
+
+    }
+
+    .section-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .form-group-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .form-group-row label {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .form-group-row input {
+            flex: 1;
+        }
+
+    .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+    }
+
+
+
+
+
+
+
+
+
+    /* Contenedor de los botones, centrado */
+    #botonesCircuitoContainer {
+        display: none;
+        margin-bottom: 15px;
+        text-align: center; /* Centra los botones horizontalmente */
+    }
+
+    .boton-f {
+        font-size: 18px; /* Texto grande */
+        padding: 12px 24px; /* Espaciado interno grande */
+        background-color: transparent; /* Fondo transparente */
+        border: 2px solid #88b8ca; /* Borde gris claro */
+        color: #88b8ca; /* Color del texto */
+        border-radius: 12px; /* Bordes redondeados */
+        cursor: pointer; /* Cursor de mano */
+        transition: all 0.3s ease-in-out; /* Transición suave */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; /* Espacio entre el icono y el texto */
+    }
+
+        /* Efecto al pasar el mouse */
+        .boton-f:hover {
+            background-color: #88b8ca; /* Color para el botón de previsualización */
+            color: #fff;
+        }
+
+        /* Efecto al presionar el botón */
+        .boton-f:active {
+            transform: scale(0.10); /* Pequeña reducción al hacer clic */
+        }
+
+
+
+
+    <!-- Estilo para botones de Excel-- >
+    .contenedor-boton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* Ajusta según el tamaño deseado */
+    }
+
+    <!-- Fin -->
+    <!-- Estilos para hacer los botones del mismo tamaño -->
+    .boton-container {
+        display: flex;
+        gap: 10px; /* Espacio entre botones */
+        align-items: center;
+        justify-content: center; /* Centrado horizontal */
+    }
+
+    .btn-custom {
+        flex: 1; /* Hace que ambos botones tengan el mismo tamaño */
+        padding: 10px 20px; /* Ajusta el tamaño */
+        font-size: 16px; /* Ajusta el tamaño del texto */
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+        /* Colores específicos para cada botón */
+        .btn-custom:first-child {
+            background-color: #f8b400; /* Color para el botón de previsualización */
+            color: #fff;
+        }
+
+        .btn-custom:last-child {
+            background-color: #28a745; /* Color verde de Bootstrap */
+            color: #fff;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.8;
+        }
+
+    /*Botones de añadir y eliminar*/
+    #btnAgregarSegmento, #btnEliminarSegmento {
+        background-color: white; /* Fondo blanco */
+        color: #808080; /* Texto gris */
+        border: 2px solid #808080; /* Borde gris */
+        border-radius: 10px; /* Bordes redondeados */
+        padding: 12px 24px; /* Espaciado interno */
+        font-size: 16px; /* Tamaño de letra */
+
+        cursor: pointer; /* Cambio de cursor */
+        transition: 0.3s ease-in-out; /* Animación suave */
+        width: 250px; /* Ancho de los botones */
+        text-align: center; /* Texto centrado */
+        display: inline-block; /* Asegura alineación */
+    }
+
+        #btnAgregarSegmento:hover, #btnEliminarSegmento:hover {
+            background-color: #f0f0f0; /* Cambio leve en hover */
+            border-color: #606060; /* Borde más oscuro al pasar el mouse */
+            color: #606060; /* Texto más oscuro al pasar el mouse */
+        }
+
+    .botones-container {
+        display: flex;
+        justify-content: center; /* Centrar los botones */
+        gap: 20px; /* Espacio entre botones */
+        margin-top: 20px; /* Margen superior */
+    }
+
+
+    /* FIN*/
+
+
+
+
+
+
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+    /* Estilo de los botones */
+    .boton-pre {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 10px 60px; /* Reducir padding para hacerlo más compacto */
+        background-color: transparent;
+        border: 2px solid #00bfff; /* Borde azul */
+        border-radius: 5px; /* Borde redondeado */
+        color: #00bfff; /* Color azul para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 150px; /* Establecer un ancho mínimo */
+        margin-bottom: 20px; /* Agregar margen inferior */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-pre.active {
+            background-color: #00bfff; /* Fondo azul cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-pre:hover {
+            background-color: #00bfff; /* Fondo azul en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+
+
+
+
+
+    /* Estilo de los botones, centrados y con bordes redondeados */
+    .boton-descargar {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 10px 30px; /* Reducir padding para hacerlo más compacto */
+        background-color: transparent;
+        border: 2px solid #198754; /* Borde verde */
+        border-radius: 10px; /* Borde redondeado */
+        color: #198754; /* Color verde para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 150px; /* Establecer un ancho mínimo */
+        margin-bottom: 40px; /* Agregar margen inferior para separarlo de otros elementos */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-descargar.active {
+            background-color: #198754; /* Fondo verde cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-descargar:hover {
+            background-color: #198754; /* Fondo verde en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+
+
+/* CSS de los 3 botones */
+    .button-group {
+        display: flex;
+        justify-content: center;
+        border-radius: 8px;
+        overflow: hidden; /* Para que no se vean bordes entre botones */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .btn-switch {
+        flex: 1;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease-in-out;
+        background-color: #cce5ff; /* Azul muy claro */
+        color: white; /* Azul oscuro para el texto */
+    }
+
+        .btn-switch:not(:last-child) {
+            border-right: 2px solid white;
+        }
+
+        .btn-switch:hover {
+            background-color: #99ccff; /* Azul más intenso en hover */
+            color: white;
+        }
+
+        .btn-switch.active {
+            background-color: #2ea9d9; /* Azul más fuerte para el botón activo */
+            color: white;
+        }
+
+        .btn-switch:focus {
+            outline: none;
+        }
+/*Fin*/
+
+
+   
+    /* Estilo del contenedor del formulario */
+
+
+
+
+
+
+
+
+    /* Espaciado entre botones */
+    .btn {
+        margin-right: 10px;
+    }
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-a-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+        /* Espaciado entre los botones */
+        .boton-a-container button {
+            margin: 10px; /* Añade un margen de 10px entre los botones */
+        }
+
+    /* Estilo de los botones */
+    .boton-a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 1px 10px;
+        background-color: transparent;
+        border: 2px solid #56c3ec;
+        border-radius: 5px;
+        color: #56c3ec;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto;
+        min-width: 50px;
+        margin-bottom: 20px;
+        margin-right: 5px;
+    }
+
+        .boton-a.active {
+            background-color: #56c3ec;
+            color: white;
+        }
+
+        .boton-a:hover {
+            background-color: #56c3ec;
+            color: white;
+        }
+
+    .boton-e {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 1px 10px;
+        background-color: transparent;
+        border: 2px solid #798e95;
+        border-radius: 5px;
+        color: #798e95;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto;
+        min-width: 50px;
+        margin-bottom: 20px;
+    }
+
+        .boton-e.active {
+            background-color: #798e95;
+            color: white;
+        }
+
+        .boton-e:hover {
+            background-color: #798e95;
+            color: white;
+        }
+    /*  Boton chiquito*/
+    /* Estilo para el contenedor de los botones */
+    .boton-extra-container {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-top: 1px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+    /* Estilo de los botones */
+    .boton-extra {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 1px 10px; /* Reducir padding para hacerlo más compacto */
+        background-color: transparent;
+        border: 2px solid #88b8ca; /* Borde azul */
+        border-radius: 10px; /* Borde redondeado */
+        color: #88b8ca; /* Color azul para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 10px; /* Establecer un ancho mínimo */
+        margin-bottom: 1px; /* Agregar margen inferior */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-extra.active {
+            background-color: #88b8ca; /* Fondo azul cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-extra:hover {
+            background-color: #88b8ca; /* Fondo azul en hover */
+            color: white; /* Texto blanco en hover */
+        }
+    /*Linea que separa en los Formularios*/
+    .separador3 {
+        border-radius: 10px;
+        background: linear-gradient(to right, #bdbdbd, #e0e0e0);
+        padding: 10px;
+        color: white;
+    }
+</style>
+

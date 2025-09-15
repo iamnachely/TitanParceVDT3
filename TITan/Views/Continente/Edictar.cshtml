@@ -1,0 +1,26 @@
+﻿@model TITan.Models.ContinenteViewModel
+<div class="cssGeneral2">
+<h2>Editar Continente</h2>
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+    <form asp-action="Editar" class="row">
+        <!-- Campo oculto para el nombre original -->
+        <input type="hidden" asp-for="Nombre_Continente_Original" />
+
+        <!-- Tu vista parcial que muestra los demás campos -->
+        <partial name="_continenteView" model="Model" />
+
+        <div class="form-group mt-5">
+            <input type="submit" value="Editar" class="btn btn-success" />
+            <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+        </div>
+    </form>
+
+    </div>
+

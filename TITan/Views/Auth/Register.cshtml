@@ -1,0 +1,58 @@
+﻿@model Common.Data.Entities.Usuario;
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<h1 class="mb-3 display-4 text-center">Registro</h1>
+
+<div class="row justify-content-center">
+    <form action="Register" method="post" class="col-10 col-md-7">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row">
+          
+            <div class="mb-3 col-md-3">
+                <label  class="form-label">Roles</label>
+                <select asp-for="Rol" class="form-select" asp-items="ViewBag.roles"></select>
+                <span asp-validation-for="Rol" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 col-md-3">
+                <label asp-for="Nombre" class="form-label">Nombre</label>
+                <input asp-for="Nombre" type="text" class="form-control" placeholder="Nombre" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="mb-3 col-md-3">
+                <label  class="form-label">Apellido</label>
+                <input asp-for="Apellido" type="text" class="form-control" placeholder="Apellidos" />
+                <span asp-validation-for="Apellido" class="text-danger"></span>
+            </div>
+            <div class="mb-3 col-md-3">
+                <label class="form-label">Teléfono</label>
+                <input asp-for="Telefono" type="text" class="form-control" placeholder="Teléfono" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+            <div class="mb-3 col-md-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" type="text" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3 col-md-3">
+                <label  class="form-label">Password</label>
+                <input asp-for="Clave" type="password" class="form-control" placeholder="**********" />
+                <span asp-validation-for="Clave" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mx-3">
+                <input asp-for="Auth2FAValidator" class="form-check-input col-3" type="checkbox" id="Auth2FAValidator">
+                <label class="form-check-label" for="Auth2FAValidator">
+                    Habilitar Autenticación Doble Factor
+                </label>
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="col-5 btn primary mb-2">Registrar</button>
+        </div>
+    </form>
+</div>
+

@@ -1,0 +1,20 @@
+﻿@model TITan.Models.PaisViewModel
+
+<h1>Editar País</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<form asp-action="EditarPais">
+    <partial name="_paisView" model="Model" />
+    <div class="form-group mt-5">
+        <input type="submit" value="Editar" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </div>
+</form>
+
+

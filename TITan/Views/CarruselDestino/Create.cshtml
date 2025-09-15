@@ -1,0 +1,389 @@
+﻿@model TITan.Models.CarruselDestinoViewModel
+
+@{
+    ViewData["Title"] = "Detalles del carrusel";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+
+        <form method="post" enctype="multipart/form-data" id="formCrearDetalle">
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Completar detalles del carrusel</h4>
+                </div>
+                <br />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label class="control-label">ID Carrusel</label>
+                    <select class="form-control" id="crearIdCarruselDetalle" multiple required></select>
+
+
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Origen</label>
+                    <select class="form-control" id="crearOrigen" required></select>
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">Destino</label>
+                    <select class="form-control" id="crearDestino" required></select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label class="control-label">Precio</label>
+                    <input type="number" lang="en" step="0.01"  class="form-control" id="crearPrecio" required />
+                </div>
+
+                <div class="form-group form-col">
+                    <label class="control-label">ID Campaña</label>
+                    <select class="form-control" id="crearCampanya" required></select>
+                </div>
+            </div>
+
+            <br /><br />
+            <div class="d-flex mt-3">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a href="/CarruselDestino/Index" class="btn btn-secondary ml-2">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            cargarCarruseles();
+
+            await cargarDestinos();
+            await cargarCampanyas();
+
+            // 👉 Listeners para ejecutar automáticamente la búsqueda del precio mínimo
+            document.getElementById('crearOrigen').addEventListener('change', obtenerPrecioMinimo);
+            document.getElementById('crearDestino').addEventListener('change', obtenerPrecioMinimo);
+            document.getElementById('crearCampanya').addEventListener('change', obtenerPrecioMinimo);
+        });
+
+        function cargarCarruseles() {
+            fetch('/CarruselDestino/GetCarruseles')
+                .then(r => r.json())
+                .then(data => {
+                    const select = document.getElementById('crearIdCarruselDetalle');
+                    select.innerHTML = ''; // Limpiar primero
+
+                    data.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id_carrusel;
+                        opt.text = `${c.id_carrusel} - ${c.ruta}`;
+                        select.appendChild(opt);
+                    });
+
+                    // ✅ Aquí va TomSelect en modo múltiple
+                    new TomSelect('#crearIdCarruselDetalle', {
+                        plugins: ['remove_button'],
+                        placeholder: 'Seleccionar uno o varios carruseles',
+                        persist: false,
+                        create: false
+                    });
+                });
+        }
+
+        // Cargar Destino
+        async function cargarDestinos() {
+            const r = await fetch('/CarruselDestino/GetDestinos');
+            const data = await r.json();
+            const origen = document.getElementById('crearOrigen');
+            const destino = document.getElementById('crearDestino');
+
+            origen.innerHTML = '<option value="">Seleccione origen</option>';
+            destino.innerHTML = '<option value="">Seleccione destino</option>';
+
+            data.forEach(d => {
+                const valor = d.id_destino;
+
+                const opt1 = document.createElement('option');
+                opt1.value = valor;
+                opt1.text = valor;
+
+                const opt2 = document.createElement('option');
+                opt2.value = valor;
+                opt2.text = valor;
+
+                origen.appendChild(opt1);
+                destino.appendChild(opt2);
+            });
+
+            // Activar TomSelect en Origen
+            new TomSelect('#crearOrigen', {
+                placeholder: 'Seleccione origen',
+                allowEmptyOption: true,
+                onFocus: function () {
+                    this.control_input.placeholder = '';
+                },
+                onType: function () {
+                    this.control_input.placeholder = '';
+                },
+                onBlur: function () {
+                    if (this.getValue() === "") {
+                        this.control_input.placeholder = 'Seleccione origen';
+                    }
+                }
+            });
+
+            // Activar TomSelect en Destino
+            new TomSelect('#crearDestino', {
+                placeholder: 'Seleccione destino',
+                allowEmptyOption: true,
+                onFocus: function () {
+                    this.control_input.placeholder = '';
+                },
+                onType: function () {
+                    this.control_input.placeholder = '';
+                },
+                onBlur: function () {
+                    if (this.getValue() === "") {
+                        this.control_input.placeholder = 'Seleccione destino';
+                    }
+                }
+            });
+        }
+
+
+
+        //Precio Minimo
+                async function obtenerPrecioMinimo() {
+            const tipoServicio = 'oferta';
+            const idCampanya = document.getElementById('crearCampanya').value;
+            const idIdioma = 'es';
+            const idMoneda = 'eur';
+            const origen = document.getElementById('crearOrigen').value?.toLowerCase().trim();
+            const destino = document.getElementById('crearDestino').value?.toLowerCase().trim();
+            const idPaisOrigen = 'es';
+            const idPaisDestino = 'do';
+
+            if (!origen || !destino || !idCampanya) {
+                console.log("Faltan datos:", { origen, destino, idCampanya });
+                return;
+            }
+
+            // Paso 1: Ejecutar el procedimiento que inserta en 'inicio'
+            await fetch('/CarruselDestino/EjecutarSpActualizaInicio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tipoServicio,
+                    idCampanya,
+                    destino,
+                    idIdioma,
+                    idMoneda,
+                    origen,
+                    idPaisOrigen
+                })
+            });
+
+            // Paso 2: Buscar el precio insertado
+            const response = await fetch(`/CarruselDestino/ObtenerPrecioMinimo?tipoServicio=${tipoServicio}&idCampanya=${idCampanya}&idIdioma=${idIdioma}&idMoneda=${idMoneda}&origen=${origen}&idPaisOrigen=${idPaisOrigen}&destino=${destino}&idPaisDestino=${idPaisDestino}`);
+            const data = await response.json();
+
+            if (data && data.precioWeb) {
+                document.getElementById('crearPrecio').value = parseFloat(data.precioWeb).toFixed(2);
+                actualizarContenedor();
+            } else {
+                document.getElementById('crearPrecio').value = "";
+                actualizarContenedor();
+                alert('No se encontró un precio mínimo con esos datos.');
+            }
+        }
+
+
+
+
+        async function cargarCampanyas() {
+            const r = await fetch('/CarruselDestino/GetCampanyas');
+            const data = await r.json();
+            const select = document.getElementById('crearCampanya');
+            select.innerHTML = '<option value="">Seleccione campaña</option>';
+            data.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id_campanya;
+                opt.text = `${c.id_campanya} - ${c.nombre}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function cambiarColor() {
+            const color = document.getElementById('colorFondo').value;
+            document.getElementById('contenedor-dinamico').style.backgroundColor = color;
+        }
+
+        function actualizarContenedor() {
+            const destino = document.getElementById('crearDestino').value;
+            const precio = document.getElementById('crearPrecio').value;
+            document.getElementById('contenedor-destino').innerText = destino || 'Colocar Destino';
+            document.getElementById('contenedor-precio').innerText = precio ? `${precio} €` : '--- €';
+        }
+
+         document.getElementById('formCrearDetalle').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const carruseles = Array.from(document.getElementById('crearIdCarruselDetalle').selectedOptions).map(opt => parseInt(opt.value));
+            const origen = document.getElementById('crearOrigen').value;
+            const destino = document.getElementById('crearDestino').value;
+            const precio = parseFloat(document.getElementById('crearPrecio').value);
+            const campanya = parseInt(document.getElementById('crearCampanya').value);
+
+            if (carruseles.length === 0) {
+                Swal.fire("Faltan datos", "Debes seleccionar al menos un carrusel.", "warning");
+                return;
+            }
+
+            const datos = carruseles.map(id => ({
+                id_carrusel: id,
+                origen: origen,
+                destino: destino,
+                precio: precio,
+                id_campanya: campanya
+            }));
+
+            fetch('/CarruselDestino/CrearVariosDetalles', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            })
+            .then(r => r.json())
+            .then(result => {
+                if (result.success) {
+                    Swal.fire("✅ Guardado", "Los detalles fueron registrados correctamente.", "success")
+                        .then(() => window.location.href = '/CarruselDestino/Index');
+                } else {
+                    Swal.fire("Error", result.message || "No se pudo guardar.", "error");
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                Swal.fire("Error de red", "❌ No se pudo conectar con el servidor.", "error");
+            });
+        });
+
+
+        async function obtenerPrecioMinimo() {
+            const tipoServicio = 'oferta';
+            const idCampanya = document.getElementById('crearCampanya').value;
+            const idIdioma = 'es';
+            const idMoneda = 'eur';
+            const origen = document.getElementById('crearOrigen').value;
+            const destino = document.getElementById('crearDestino').value;
+            const idPaisOrigen = 'es';
+            const idPaisDestino = 'do';
+
+            if (!origen || !destino || !idCampanya) return;
+
+            // DEBUG opcional:
+            console.log({ origen, destino, idCampanya });
+
+            await fetch('/CarruselDestino/EjecutarSpActualizaInicio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tipoServicio,
+                    idCampanya,
+                    destino,
+                    idIdioma,
+                    idMoneda,
+                    origen,
+                    idPaisOrigen
+                })
+            });
+
+            const response = await fetch(`/CarruselDestino/ObtenerPrecioMinimo?tipoServicio=${tipoServicio}&idCampanya=${idCampanya}&idIdioma=${idIdioma}&idMoneda=${idMoneda}&origen=${origen}&idPaisOrigen=${idPaisOrigen}&destino=${destino}&idPaisDestino=${idPaisDestino}`);
+            const data = await response.json();
+
+            if (data && data.precioWeb) {
+                document.getElementById('crearPrecio').value = parseFloat(data.precioWeb).toFixed(2);
+                actualizarContenedor();
+            } else {
+                alert('No se encontró un precio mínimo.');
+            }
+        }
+
+
+
+
+    </script>
+}
+
+
+
+
+<style>
+    /*Select*/
+    .ts-control {
+        border-radius: 8px !important;
+        border: 1px solid #ced4da !important;
+        min-height: 38px;
+    }
+
+    .ts-dropdown {
+        max-height: 250px;
+        overflow-y: auto;
+        z-index: 9999;
+    }
+
+    .ts-control input::placeholder {
+        color: transparent;
+    }
+
+
+
+
+    .file-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed #007bff;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+
+        .file-upload:hover {
+            background-color: #e9ecef;
+            border-color: #0056b3;
+        }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-label {
+        font-size: 16px;
+        color: #007bff;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .preview-container {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .image-preview {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>

@@ -1,0 +1,77 @@
+﻿@model TITan.Models.Servicio_TasaViewModel
+@{
+    ViewData["Title"] = "Crear Tasa de Servicio";
+}
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear Tasa de Servicio</h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <!-- Selección de Id Servicio -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Servicio">Servicio</label>
+                    <select asp-for="Id_Servicio" class="form-control" asp-items="Model.Servicios">
+                        <option value="">Seleccione un Servicio</option>
+                    </select>
+                    <span asp-validation-for="Id_Servicio" class="text-danger"></span>
+                </div>
+
+                <!-- Selección de Id Tasa (filtrado por idioma ES) -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Tasa">Tasa</label>
+                    <select asp-for="Id_Tasa" class="form-control" asp-items="Model.Tasas">
+                        <option value="">Seleccione una Tasa</option>
+                    </select>
+                    <span asp-validation-for="Id_Tasa" class="text-danger"></span>
+                </div>
+
+                <!-- Selección de Idioma -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Idioma">Idioma</label>
+                    <select asp-for="Id_Idioma" class="form-control" asp-items="Model.Idiomas">
+                        <option value="">Seleccione un Idioma</option>
+                    </select>
+                    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+                </div>
+
+                <!-- Campo para Valor -->
+                <div class="form-group form-col">
+                    <label asp-for="Valor"></label>
+                    <input asp-for="Valor" class="form-control" />
+                    <span asp-validation-for="Valor" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Mensajes de error de validación -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+            <br />
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,75 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.Tipo_EstacionViewModel>
+
+@{
+    ViewData["Title"] = "Tipo Estacion";
+}
+
+<!-- Estilos CSS personalizados -->
+<style>
+</style>
+
+<!-- Contenido de la página -->
+<div class="titulo">
+    <center>
+        <h1>Tipo Estación</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div class="search-container">
+        <form class="form-inline" asp-action="Index">
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </form>
+    </div>
+</div>
+<br />
+<!-- Tabla con clase de Bootstrap para alternar colores -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Tipo Estación</th>
+
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Tipo_Estacion</td>
+
+                <td>
+                    <a asp-action="EditarTipo_Estacion"
+                       asp-route-id_tipo_estacion="@item.Id_Tipo_Estacion"
+
+                       class="btn-editar">
+                        <i class="fa fa-pencil"></i>
+                        <i class="bi bi-pencil-square"></i> &nbsp; @* Editar *@
+                    </a> &nbsp;
+
+@*                     <a asp-action="EliminarTipo_Estacion"
+                asp-route-id_alojamiento="@item.Id_Tipo_Estacion"
+
+
+                class="btn-eliminar">
+                <i class="fa fa-trash"></i>
+                <i class="bi bi-trash3"></i> &nbsp;
+                </a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

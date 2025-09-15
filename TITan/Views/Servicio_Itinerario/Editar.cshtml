@@ -1,0 +1,402 @@
+﻿@model List<TITan.Models.Servicio_Itinerario2ViewModel>
+
+@{
+    ViewData["Title"] = "Editar Itinerario";
+}
+
+<h2 class="titulo-itinerario text-center">
+    ✈️ Editar Itinerario por ID Servicio: @Model.FirstOrDefault()?.Id_Servicio
+</h2>
+
+<form asp-action="GuardarCambios" method="post" id="form-itinerarios">
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        var item = Model[i];
+        var proveedor = string.IsNullOrWhiteSpace(item.Id_Proveedor) ? "0" : item.Id_Proveedor.Trim();
+        var estOrigen = string.IsNullOrWhiteSpace(item.Id_Estacion_Origen) ? "0" : item.Id_Estacion_Origen.Trim();
+        var origen = string.IsNullOrWhiteSpace(item.Origen) ? "0" : item.Origen.Trim();
+        var idioma = string.IsNullOrWhiteSpace(item.Id_Idioma) ? "ES" : item.Id_Idioma.Trim();
+        var paisOrigen = string.IsNullOrWhiteSpace(item.Id_Pais_Origen) ? "0" : item.Id_Pais_Origen.Trim();
+        var horaSalida = string.IsNullOrWhiteSpace(item.Hora_Salida) ? "00:00" : item.Hora_Salida.Trim();
+
+        var estDestino = string.IsNullOrWhiteSpace(item.Id_Estacion_Destino) ? "0" : item.Id_Estacion_Destino.Trim();
+        var destino = string.IsNullOrWhiteSpace(item.Destino) ? "0" : item.Destino.Trim();
+        var paisDestino = string.IsNullOrWhiteSpace(item.Id_Pais_Destino) ? "0" : item.Id_Pais_Destino.Trim();
+        var horaRegreso = string.IsNullOrWhiteSpace(item.Hora_Regreso) ? "00:00" : item.Hora_Regreso.Trim();
+        var vuelo = string.IsNullOrWhiteSpace(item.Vuelo) ? "0" : item.Vuelo.Trim();
+        var clase = string.IsNullOrWhiteSpace(item.Clase) ? "Y" : item.Clase.Trim().Substring(0, 1);
+
+        <div class="segmento-card mb-4 position-relative" id="segmento-@item.Id_Servicio-@item.Segmento">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="segmento-titulo">🧭 Segmento @item.Segmento</div>
+                <form asp-action="EliminarDesdeEditar" method="post" class="d-inline">
+                    <input type="hidden" name="idServicio" value="@item.Id_Servicio" />
+                    <input type="hidden" name="segmento" value="@item.Segmento" />
+                    <button type="submit" class="btn-delete-segmento" title="Eliminar segmento">🗑️</button>
+                </form>
+
+
+            </div>
+
+            <input type="hidden" name="itinerarios[@i].Id_Servicio" value="@item.Id_Servicio" />
+            <input type="hidden" name="itinerarios[@i].Segmento" value="@item.Segmento" />
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label>Proveedor</label>
+                    <input name="itinerarios[@i].Id_Proveedor" value="@proveedor" class="form-control" />
+
+                    <label>Estación Origen</label>
+                    <input name="itinerarios[@i].Id_Estacion_Origen" value="@estOrigen" class="form-control" />
+
+                    <label>Origen</label>
+                    <input name="itinerarios[@i].Origen" value="@origen" class="form-control" />
+
+                    <label>Idioma</label>
+                    <input name="itinerarios[@i].Id_Idioma" value="@idioma" class="form-control" />
+
+                    <label>País Origen</label>
+                    <input name="itinerarios[@i].Id_Pais_Origen" value="@paisOrigen" class="form-control" />
+
+                    <label>Fecha Salida</label>
+                    <input name="itinerarios[@i].Fecha_Salida" type="date" class="form-control"
+                           value="@(item.Fecha_Salida?.ToString("yyyy-MM-dd") ?? "")" />
+
+                    <label>Hora Salida</label>
+                    <input name="itinerarios[@i].Hora_Salida" value="@horaSalida" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Estación Destino</label>
+                    <input name="itinerarios[@i].Id_Estacion_Destino" value="@estDestino" class="form-control" />
+
+                    <label>Destino</label>
+                    <input name="itinerarios[@i].Destino" value="@destino" class="form-control" />
+
+                    <label>País Destino</label>
+                    <input name="itinerarios[@i].Id_Pais_Destino" value="@paisDestino" class="form-control" />
+
+                    <label>Fecha Regreso</label>
+                    <input name="itinerarios[@i].Fecha_Regreso" type="date" class="form-control"
+                           value="@(item.Fecha_Regreso?.ToString("yyyy-MM-dd") ?? "")" />
+
+                    <label>Hora Regreso</label>
+                    <input name="itinerarios[@i].Hora_Regreso" value="@horaRegreso" class="form-control" />
+
+                    <label>Vuelo</label>
+                    <input name="itinerarios[@i].Vuelo" value="@vuelo" class="form-control" />
+
+                    <label>Clase</label>
+                    <input name="itinerarios[@i].Clase" value="@clase" maxlength="1" class="form-control" />
+
+                    <div class="form-check mt-2">
+                        <input name="itinerarios[@i].Conexion" type="checkbox" class="form-check-input"
+                               value="true" @(item.Conexion ? "checked" : "") />
+                        <label class="form-check-label">Conexión</label>
+                        <input type="hidden" name="itinerarios[@i].Conexion" value="false" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn-modern-primario">Guardar Cambios</button>
+        <a asp-action="Index" class="btn-modern-secundario">Volver</a>
+    </div>
+</form>
+
+<script>
+    function eliminarSegmento(idDiv) {
+        const div = document.getElementById(idDiv);
+        if (div) div.remove();
+    }
+</script>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const success = '@TempData["Success"]';
+            const error = '@TempData["Error"]';
+
+        if (success) {
+            Swal.fire({
+                icon: 'success',
+                title: '✅ Éxito',
+                text: success,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+
+
+            if (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: error,
+                    confirmButtonColor: '#3b82f6'
+                });
+            }
+        });
+    </script>
+}
+
+
+
+
+<style>
+    :root {
+        --azul-base: #3b82f6;
+        --azul-hover: #2563eb;
+        --gris-fondo: #f1f5f9;
+        --gris-texto: #334155;
+        --blanco: #ffffff;
+        --sombra: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+        color: var(--gris-texto);
+    }
+
+    h2 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #1e3a8a;
+        margin-bottom: 2rem;
+        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #1e293b;
+    }
+
+    .form-control {
+        border: none;
+        border-radius: 14px;
+        padding: 10px 16px;
+        font-size: 0.92rem;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.08);
+        backdrop-filter: blur(6px);
+        transition: all 0.25s ease;
+        color: #1f2937;
+    }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+    .form-check-input {
+        transform: scale(1.1);
+        accent-color: var(--azul-base);
+        margin-right: 8px;
+    }
+
+    .form-check-label {
+        font-size: 0.9rem;
+        color: #475569;
+    }
+
+    .segmento-card {
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
+        padding: 28px 24px;
+        box-shadow: var(--sombra);
+        backdrop-filter: blur(8px);
+        border-left: 6px solid var(--azul-base);
+        transition: transform 0.2s ease;
+    }
+
+        .segmento-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .segmento-titulo {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--azul-base);
+        margin-bottom: 18px;
+        border-bottom: 1px dashed #cbd5e1;
+        padding-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-primary {
+        background: var(--azul-base);
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+        .btn-primary:hover {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
+        }
+
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #1f2937;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 14px;
+        font-weight: 500;
+        font-size: 1rem;
+        margin-left: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: background 0.2s ease;
+    }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .row.g-3 > .col-md-6 {
+        padding-bottom: 1rem;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    .text-center {
+        text-align: center;
+    }
+
+    .btn-modern-primario,
+    .btn-modern-secundario {
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 12px 32px;
+        border-radius: 14px;
+        transition: all 0.25s ease-in-out;
+        border: none;
+        display: inline-block;
+        min-width: 200px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-modern-primario {
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        color: #fff;
+    }
+
+        .btn-modern-primario:hover {
+            background: linear-gradient(90deg, #2563eb, #1e40af);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+        }
+
+    .btn-modern-secundario {
+        background: linear-gradient(90deg, #e5e7eb, #cbd5e1);
+        color: #1f2937;
+        margin-left: 16px;
+    }
+
+        .btn-modern-secundario:hover {
+            background: linear-gradient(90deg, #d1d5db, #9ca3af);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+
+    .titulo-itinerario {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1e3a8a;
+        background: linear-gradient(to right, #3b82f6, #60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 2rem;
+        text-shadow: 0 2px 4px rgba(59, 130, 246, 0.15);
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+        transition: transform 0.2s ease;
+    }
+
+        .titulo-itinerario:hover {
+            transform: scale(1.01);
+        }
+
+    .text-center {
+        text-align: center;
+    }
+
+
+
+
+
+
+
+
+
+
+    .btn-delete-segmento {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+    }
+
+        .btn-delete-segmento:hover {
+            background: #fca5a5;
+            color: #7f1d1d;
+            transform: scale(1.05);
+        }
+
+</style>
+
+
+<script>
+    document.querySelectorAll('.btn-delete-segmento').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.id;
+            const segmento = btn.dataset.segmento;
+
+            if (!confirm(`¿Seguro que deseas eliminar el segmento ${segmento}?`)) return;
+
+            const response = await fetch(`/Servicio_Itinerario/Eliminar?idServicio=${id}&segmento=${segmento}`, {
+                method: 'POST'
+            });
+
+            if (response.redirected) {
+                window.location.href = response.url;
+            } else {
+                const card = document.getElementById(`segmento-${id}-${segmento}`);
+                if (card) card.remove();
+            }
+        });
+    });
+</script>
+
+

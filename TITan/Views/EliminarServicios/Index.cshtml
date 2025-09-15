@@ -1,0 +1,89 @@
+﻿@model TITan.Models.EjecutarEliminacionViewModel
+@{
+    ViewData["Title"] = "Eliminar Servicios Inactivos";
+}
+
+<style>
+    body {
+        background: #f8f9fa;
+    }
+
+    .contenedor-centrado {
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start; /* CAMBIAR ESTO */
+        justify-content: center;
+        padding-top: 1rem; /* OPCIONAL: espacio superior */
+    }
+
+
+    .card-limpieza {
+        width: 100%;
+        max-width: 900px;
+        border-radius: 1.5rem;
+        border: none;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+        background: linear-gradient(145deg, #ffffff, #f1f1f1);
+        animation: fadeIn 0.6s ease;
+    }
+
+    .header-limpieza {
+        background: linear-gradient(to right, #dc3545, #ff5f6d);
+        color: white;
+        padding: 1.25rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        border-radius: 1.5rem 1.5rem 0 0;
+        text-align: center;
+    }
+
+    .btn-limpieza {
+        background: linear-gradient(to right, #ff416c, #ff4b2b);
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: bold;
+        color: white;
+        border-radius: 0.5rem;
+        width: 50%;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-limpieza:hover {
+            transform: scale(1.03);
+            background: linear-gradient(to right, #e63946, #ff6b6b);
+        }
+
+    .alert-info {
+        border-radius: 0.5rem;
+        background: #e3f2fd;
+        color: #0d6efd;
+        border: 1px solid #b6e0fe;
+        animation: slideDown 0.3s ease-in-out;
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+</style>
+
+<div class="contenedor-centrado">
+    <div class="card card-limpieza">
+        <div class="header-limpieza">
+            🗑️ Eliminar Servicios Inactivos
+        </div>
+        <div class="card-body p-4 text-center">
+            <form asp-action="Ejecutar" method="post">
+                <p class="mb-4 fs-6 text-secondary">
+                    Este proceso eliminará <strong>permanentemente</strong> todos los servicios = 0 marcados como <strong>inactivos</strong>  y sus datos relacionados.
+                </p>
+                <button type="submit" class="btn btn-limpieza">🧹 Ejecutar Limpieza</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.MensajeResultado))
+            {
+                <div class="alert alert-info">
+                    @Model.MensajeResultado
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,225 @@
+﻿@model TITan.Models.ServicioViewModel
+
+@{
+    ViewData["Title"] = "Editar Servicio";
+}
+
+<style>
+    form {
+        max-width: 800px; /* Ajustamos el ancho */
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .form-group {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    .btn-success, .btn-secondary {
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background-color: transparent;
+        border: 2px solid;
+        transition: all 0.3s ease;
+        width: 45%;
+    }
+
+    .btn-success {
+        color: #00bfff;
+        border-color: #00bfff;
+    }
+
+    .btn-secondary {
+        color: #6c757d;
+        border-color: #6c757d;
+    }
+
+    .btn-success:hover {
+        background-color: #00bfff;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .d-flex {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+
+<h2>Editar Servicio</h2>
+<br />
+<form asp-action="EditarServicio" method="post" class="shadow p-4 bg-white rounded">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="Id_Servicio">Id Servicio</label>
+            <input type="text" class="form-control" id="Id_Servicio" value="@Model.Id_Servicio" readonly />
+            <input type="hidden" asp-for="Id_Servicio" />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Tipo_Servicio">Tipo Servicio</label>
+            <input type="text" class="form-control" asp-for="Id_Tipo_Servicio" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Idioma">Idioma</label>
+            <input type="text" class="form-control" asp-for="Id_Idioma" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Moneda">Moneda</label>
+            <input type="text" class="form-control" asp-for="Id_Moneda" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Campanya">Id Campanya</label>
+            <input type="text" class="form-control" asp-for="Id_Campanya" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="Id_Proveedor">Proveedor</label>
+            <input type="text" class="form-control" asp-for="Id_Proveedor" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="Apertura">Apertura</label>
+            <input type="text" class="form-control" asp-for="Apertura" />
+        </div>
+
+@* 
+        <div class="form-group form-col">
+            <label for="Usuario"> Usuario</label>
+            <select asp-for="Usuario" class="form-control" asp-items="Model.Usuarios">
+                <option value="">Seleccione un Usuario</option>
+            </select>
+            <span asp-validation-for="Usuario" class="text-danger"></span>
+        </div> *@
+
+
+        <div class="form-group">
+            <label for="Precio_Base">Precio Base</label>
+            <input type="text" class="form-control" asp-for="Precio_Base" />
+        </div>
+
+        <div class="form-group">
+            <label for="Descuento">Descuento</label>
+            <input type="text" class="form-control" asp-for="Descuento" />
+        </div>
+
+
+        <div class="form-group">
+            <label for="Precio_Mas_Menos">Precio Mas o Menos</label>
+            <input type="text" class="form-control" asp-for="Precio_Mas_Menos" />
+        </div>
+
+@* 
+        <div class="form-group">
+            <label for="Ajuste">Ajuste</label>
+            <input type="text" class="form-control" asp-for="Ajuste" />
+        </div> *@
+
+
+
+        <div class="form-group">
+            <label for="Nota">Nota</label>
+            <input type="text" class="form-control" asp-for="Nota" />
+        </div>
+
+
+
+        <div class="form-group">
+            <label for="Noches">Noches</label>
+            <input type="text" class="form-control" asp-for="Noches" />
+        </div>
+
+
+
+        <div class="form-group">
+            <label for="Codigo">Código</label>
+            <input type="text" class="form-control" asp-for="Codigo" />
+        </div>
+
+
+
+        <div class="form-group">
+            <label for="Baja">Baja</label>
+            <input type="text" class="form-control" asp-for="Baja" />
+        </div>
+
+
+
+        <div class="form-group">
+            <label for="Nombre">Nombre</label>
+            <input type="text" class="form-control" asp-for="Nombre" />
+        </div>
+
+
+
+        <div class="form-group form-col">
+            <label class="control-label">Activo</label>
+            <select asp-for="Activo" class="form-control">
+                <option value="true">Si Activo</option>
+                <option value="false">No Activo</option>
+            </select>
+            <span asp-validation-for="Activo" class="text-danger"></span>
+        </div>
+
+
+
+
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var state in ViewData.ModelState)
+                {
+                    foreach (var error in state.Value.Errors)
+                    {
+                        <li>Error en @state.Key: @error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between">
+        <input type="submit" value="Guardar" class="btn btn-success btn-lg px-5" />
+        <a asp-action="Index" class="btn btn-secondary btn-lg px-5">Regresar</a>
+    </div>
+</form>

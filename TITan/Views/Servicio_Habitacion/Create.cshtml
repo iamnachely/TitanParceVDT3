@@ -1,0 +1,171 @@
+﻿@model TITan.Models.Servicio_HabitacionViewModel
+@{
+    ViewData["Title"] = "Crear Servicio Habitacion";
+}
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear servicio Habitación</h2>
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <!-- Selección de Id Servicio -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Servicio">Servicio</label>
+                    <select asp-for="Id_Servicio" class="form-control" asp-items="Model.Servicios" id="Id_Servicio">
+                        <option value="">Seleccione un Servicio</option>
+                    </select>
+                    <span asp-validation-for="Id_Servicio" class="text-danger"></span>
+                </div>
+
+                <!-- Campo para Secuencia (rellenado automáticamente) -->
+                <div class="form-group form-col">
+                    <label asp-for="Secuencia">Secuencia</label>
+                    <input asp-for="Secuencia" class="form-control" id="Secuencia" />
+                    <span asp-validation-for="Secuencia" class="text-danger"></span>
+                </div>
+
+                <!-- Selección de Id Alojamiento (rellenado automáticamente) -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Alojamiento">Alojamiento</label>
+                    <select asp-for="Id_Alojamiento" class="form-control" asp-items="Model.Alojamientos" id="Id_Alojamiento">
+                        <option value="">Seleccione un Alojamiento</option>
+                    </select>
+                    <span asp-validation-for="Id_Alojamiento" class="text-danger"></span>
+                </div>
+
+                <!-- Selección de Id Idioma (rellenado automáticamente) -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Idioma">Idioma</label>
+                    <select asp-for="Id_Idioma" class="form-control" asp-items="Model.Idiomas" id="Id_Idioma">
+                        <option value="">Seleccione un Idioma</option>
+                    </select>
+                    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+                </div>
+
+                <!-- Selección de Id Habitación -->
+                <div class="form-group form-col">
+                    <label asp-for="Id_Habitacion">Habitación</label>
+                    <select asp-for="Id_Habitacion" class="form-control" asp-items="Model.Habitaciones" id="Id_Habitacion">
+                        <option value="">Seleccione una Habitación</option>
+                    </select>
+                    <span asp-validation-for="Id_Habitacion" class="text-danger"></span>
+                </div>
+
+                <!-- Campo para Precio -->
+                <div class="form-group form-col">
+                    <label asp-for="Precio">Precio</label>
+                    <input asp-for="Precio" class="form-control" id="Precio" />
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+
+                <!-- Mensajes de error de validación -->
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach (var state in ViewData.ModelState)
+                            {
+                                foreach (var error in state.Value.Errors)
+                                {
+                                    <li>Error en @state.Key: @error.ErrorMessage</li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                }
+                <br />
+                <div class="form-group form-col">
+                    <button type="submit" class="btn btn-success">Guardar </button>
+                    <a asp-action="Index" class="btn btn-secondary">Regresar                    </a>
+                </div>
+                </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Obtener secuencia, id_alojamiento e id_idioma al seleccionar un servicio
+            // Obtener secuencia, id_alojamiento e id_idioma al seleccionar un servicio
+            $('#Id_Servicio').change(function () {
+                var idServicio = $(this).val();
+
+                if (idServicio) {
+                    $.ajax({
+                        url: '@Url.Action("GetServicioDetalles", "Servicio_Habitacion")',
+                        type: 'GET',
+                        data: { id_Servicio: idServicio },
+                        success: function (data) {
+                            if (data.error) {
+                                alert(data.error); // Muestra el mensaje de error específico
+                            } else {
+                                $('#Secuencia').val(data.secuencia);
+                                $('#Id_Alojamiento').val(data.idAlojamiento).change();
+                                $('#Id_Idioma').val(data.idIdioma).change();
+                            }
+                        },
+                        error: function () {
+                            alert("Error al obtener los detalles del servicio.");
+                        }
+                    });
+                }
+            });
+
+
+
+            // Filtrar habitaciones según idAlojamiento e idIdioma
+            $('#Id_Alojamiento, #Id_Idioma').change(function () {
+                var idAlojamiento = $('#Id_Alojamiento').val();
+                var idIdioma = $('#Id_Idioma').val();
+
+                if (idAlojamiento && idIdioma) {
+                    $.ajax({
+                        url: '@Url.Action("GetHabitaciones", "Servicio_Habitacion")',
+                        type: 'GET',
+                        data: { idAlojamiento: idAlojamiento, idIdioma: idIdioma },
+                        success: function (data) {
+                            var idHabitacionSelect = $('#Id_Habitacion');
+                            idHabitacionSelect.empty();
+                            idHabitacionSelect.append('<option value="">Seleccione una Habitación</option>');
+                            $.each(data, function (index, option) {
+                                idHabitacionSelect.append('<option value="' + option.value + '">' + option.text + '</option>');
+                            });
+                        },
+                        error: function () {
+                            alert("Error al cargar las habitaciones.");
+                        }
+                    });
+                } else {
+                    $('#Id_Habitacion').empty().append('<option value="">Seleccione una Habitación</option>');
+                }
+            });
+
+            // Obtener el precio según la habitación seleccionada
+            $('#Id_Habitacion').change(function () {
+                var idHabitacion = $(this).val();
+
+                if (idHabitacion) {
+                    $.ajax({
+                        url: '@Url.Action("GetPrecioByHabitacion", "Servicio_Habitacion")',
+                        type: 'GET',
+                        data: { idHabitacion: idHabitacion },
+                        success: function (data) {
+                            $('#Precio').val(data); // Asigna el precio al campo de precio
+                        },
+                        error: function () {
+                            alert("Error al obtener el precio de la habitación.");
+                        }
+                    });
+                } else {
+                    $('#Precio').val(''); // Limpiar el precio si no hay habitación seleccionada
+                }
+            });
+        });
+    </script>
+}

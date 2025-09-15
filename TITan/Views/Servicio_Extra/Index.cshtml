@@ -1,0 +1,385 @@
+﻿@using X.PagedList
+@model IPagedList<TITan.Models.ServicioExtraAgrupadoViewModel>
+
+@{
+    ViewData["Title"] = "Servicios Extras Agrupados";
+}
+
+<div class="container mt-4">
+    <div class="barra-titulo-gradient text-center">
+        <span>Subir Imágenes de Excursiones</span>
+    </div>
+
+    <div id="contenedor-servicio-extra" class="contenedor-tabla mt-3">
+        <div class="titulo-contenedor inicio">
+            <i class="bi bi-box-seam icono-titulo"></i>
+            <span>Excursiones Agrupadas</span>
+        </div>
+
+@* <form method="get" asp-controller="Servicio_Extra" asp-action="Index" class="mb-3">
+    <div class="input-group w-50 mx-auto">
+        <input type="text" name="busqueda" class="form-control" placeholder="Buscar por nombre..." id="busquedaInput" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form> *@
+
+
+        <table class="table table-borderless modern-table text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cantidad</th>
+                    <th>Imagen</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Nombre</td>
+                            <td>@item.Cantidad</td>
+                            <td data-nombre="@item.Nombre" class="estado-imagen">
+                                @if (item.TieneImagen)
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Con imagen</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary"><i class="bi bi-x-circle"></i> Sin imagen</span>
+                                }
+                            </td>
+
+
+                            <td>
+                                <a href="#" class="btn btn-outline-primary btn-sm subir-imagen-btn"
+                                   data-nombre="@item.Nombre">
+                                    <i class="bi bi-images"></i>
+                                </a>
+
+
+
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No hay servicios agrupados.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination-container mt-4">
+        @await Html.PartialAsync("_paginacion", Model)
+    </div>
+</div>
+<!-- Modal Subir Imágenes -->
+<div class="modal fade" id="modalSubirImagenes" tabindex="-1" aria-labelledby="modalSubirImagenesLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <!-- Encabezado -->
+            <div class="modal-header rounded-top modal-header-custom">
+                <h5 class="modal-title" id="modalSubirImagenesLabel">
+                    <i class="bi bi-upload me-2"></i> Subir Imágenes de Excursión
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+
+            <!-- Cuerpo -->
+            <div class="modal-body p-4">
+                <form id="formSubirImagenes" enctype="multipart/form-data">
+                    <input type="hidden" id="nombreServicioInput" name="nombre" />
+
+                    <div class="mb-3">
+                        <label for="imagenesInput" class="form-label">Selecciona una imagen</label>
+                        <input class="form-control" type="file" id="imagenesInput" name="imagen" accept="image/*" />
+                    </div>
+
+                    <div id="previewImagenes" class="d-flex flex-wrap gap-2 mt-3"></div>
+                </form>
+
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer bg-light rounded-bottom px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary" form="formSubirImagenes">
+                    <i class="bi bi-cloud-upload me-1"></i>Subir Imagen
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    const inputImagen = document.getElementById("imagenesInput");
+    const preview = document.getElementById("previewImagenes");
+    const inputNombre = document.getElementById("nombreServicioInput");
+
+    // 1. Abrir modal: setear nombre + limpiar input
+    // 1. Abrir modal desde JS + capturar nombre
+    document.querySelectorAll('.subir-imagen-btn').forEach(boton => {
+        boton.addEventListener('click', () => {
+            const nombre = boton.getAttribute('data-nombre');
+            const inputNombre = document.getElementById('nombreServicioInput');
+            const inputImagen = document.getElementById("imagenesInput");
+            const preview = document.getElementById("previewImagenes");
+
+            inputNombre.value = nombre;
+            inputImagen.value = "";
+            preview.innerHTML = '<span class="text-muted">No hay imagen seleccionada.</span>';
+
+            // ✅ Crear nueva instancia del modal y mostrarlo
+            const modalElement = document.getElementById('modalSubirImagenes');
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        });
+    });
+
+
+    // 2. Vista previa de la imagen
+    inputImagen.addEventListener("change", function () {
+        preview.innerHTML = "";
+
+        const archivo = this.files[0];
+        if (!archivo) {
+            preview.innerHTML = '<span class="text-muted">No hay imagen seleccionada.</span>';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const contenedor = document.createElement("div");
+            contenedor.classList.add("d-flex", "flex-column", "align-items-center", "text-center");
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.className = "rounded shadow-sm border";
+            img.style.width = "120px";
+            img.style.height = "120px";
+            img.style.objectFit = "cover";
+
+            const nombreArchivo = document.createElement("small");
+            nombreArchivo.className = "text-muted mt-2";
+            nombreArchivo.textContent = archivo.name;
+
+            contenedor.appendChild(img);
+            contenedor.appendChild(nombreArchivo);
+            preview.appendChild(contenedor);
+        };
+        reader.readAsDataURL(archivo);
+    });
+
+    // 3. Subir imagen y actualizar tabla
+    document.getElementById("formSubirImagenes").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const imagen = inputImagen.files[0];
+        const nombre = inputNombre.value;
+
+        if (!imagen) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Ups...',
+                text: 'Debes seleccionar una imagen.',
+                confirmButtonColor: '#3085d6'
+            });
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("imagen", imagen);
+        formData.append("nombre", nombre);
+
+        try {
+            const response = await fetch("/Servicio_Extra/SubirImagen", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.text();
+
+       if (response.ok) {
+        // ✅ Cierra con JavaScript de forma confiable
+        const modalElement = document.getElementById('modalSubirImagenes');
+        const modal = bootstrap.Modal.getInstance(modalElement);
+        modal.hide();
+
+        // ✅ Limpia backdrop y clases
+        setTimeout(() => {
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+            document.body.classList.remove('modal-open');
+            document.body.style = '';
+        }, 400);
+
+        // ✅ Actualiza celda
+        const celda = document.querySelector(`td[data-nombre='${nombre}']`);
+        if (celda) {
+            celda.innerHTML = `<span class="badge bg-success"><i class="bi bi-check-circle"></i> Con imagen</span>`;
+        }
+
+        // ✅ Mensaje flotante
+        Swal.fire({
+            icon: 'success',
+            title: 'Imagen subida correctamente',
+            text: result,
+            confirmButtonColor: '#3085d6'
+        });
+    }
+
+
+
+
+    else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error al subir',
+                    text: result,
+                    confirmButtonColor: '#d33'
+                });
+            }
+
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error del servidor',
+                text: error.message,
+                confirmButtonColor: '#d33'
+            });
+        }
+    });
+
+    //Para el buscador
+    document.getElementById('busquedaInput').addEventListener('keyup', function () {
+        const filtro = this.value.toLowerCase().trim();
+        const filas = document.querySelectorAll('#contenedor-servicio-extra tbody tr');
+
+        filas.forEach(fila => {
+            const nombre = fila.querySelector('td')?.textContent?.toLowerCase() || "";
+            if (nombre.includes(filtro)) {
+                fila.style.display = '';
+            } else {
+                fila.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+
+<style>
+    .modal-header-custom {
+        background: linear-gradient(90deg, #4fc3f7, #1976d2) !important;
+        color: white !important;
+    }
+
+    .modal-title {
+        color: white !important;
+        font-weight: bold;
+    }
+
+    /* Centrado con leve desplazamiento hacia abajo */
+    /* Baja un poco el modal pero manteniéndolo centrado */
+    /* 💡 Centrado vertical + bajado sutil sin romper modal */
+    /* 🔄 Asegura centrado vertical y horizontal sin romper modal */
+    .modal-dialog-centered {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    .modal-content {
+        margin: auto;
+    }
+
+
+ 
+
+
+
+
+    .contenedor-tabla {
+        padding: 20px;
+    }
+
+    .titulo-contenedor {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        background: linear-gradient(135deg, #ffffff, #f9f9f9);
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+        .titulo-contenedor.inicio {
+            color: #73bbfa;
+            background: linear-gradient(135deg, #e3f2fd, #d0e7fc);
+        }
+
+    .icono-titulo {
+        font-size: 1.5rem;
+    }
+
+    .modern-table {
+        background-color: transparent;
+    }
+
+        .modern-table thead th {
+            color: #555;
+            font-weight: 600;
+            border: none !important;
+        }
+
+        .modern-table tbody tr {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(240, 240, 240, 0.8);
+                transform: scale(1.01);
+            }
+
+        .modern-table td {
+            vertical-align: middle;
+            border: none !important;
+            padding: 1rem 1.2rem;
+            font-size: 0.95rem;
+        }
+
+    #contenedor-servicio-extra .modern-table tbody tr {
+        background-color: rgba(115, 187, 250, 0.08);
+    }
+
+
+
+    /*Para el buscador*/
+    
+</style>
+

@@ -1,0 +1,109 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.Servicio_TasaViewModel>
+
+@{
+    ViewData["Title"] = "Servicio Tasa";
+}
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .top-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    .btn-outline-primary {
+        background-color: transparent;
+        border: 2px solid #007bff;
+        padding: 10px 20px;
+        color: #007bff;
+        border-radius: 5px;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-outline-primary i {
+            margin-right: 8px;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: white;
+        }
+    
+
+
+   
+</style>
+
+
+
+<div class="titulo">
+    <center>
+        <h1>Servicios Tasa</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear 
+    </a>
+        <div class="search-container">
+
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </div>
+</div>
+<br />
+
+<!-- Tabla de tasas de servicio -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Servicio</th>
+            <th>Id Tasa</th>
+            <th>Idioma</th>
+            <th>Valor</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Servicio</td>
+                <td>@item.Id_Tasa</td>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Valor.ToString("C")</td>
+                <td>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

@@ -1,0 +1,531 @@
+﻿@model TITan.Models.MonedaViewModel
+@{
+    ViewData["Title"] = "Crear Moneda";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral3">
+        <br />
+        <h2>Crear Moneda</h2>
+
+        <!-- Botones redondeados centrados -->
+        <div class="button-switch">
+            <button id="btnFormulario" class="btn-switch active" onclick="mostrarFormulario('crearMoneda')">Formulario</button>
+            <button id="btnCsv" class="btn-switch" onclick="mostrarFormulario('subirCsv')">Subir Excel</button>
+            <button id="btnMult" class="btn-switch" onclick="mostrarFormulario('crearMult')">Formulario Multiple</button>
+        </div>
+
+
+
+
+        <!-- Contenedor con fondo degradado para el título -->
+@*         <div id="tituloFormulario" class="title-gradient">
+            <h2>Crear Moneda Manualmente</h2>
+        </div> *@
+        <!-- Formulario para crear moneda manualmente -->
+        <div id="crearMoneda" class="form-container">
+            <div id="tituloFormulario" class="title-gradient">
+                <h4>Crear moneda manualmente</h4>
+            </div>
+            <form asp-action="Create" method="post">
+                <div class="form-group">
+                    <label asp-for="Id_Moneda"></label>
+                    <input asp-for="Id_Moneda" class="form-control" />
+                    <span asp-validation-for="Id_Moneda" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Nombre"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach (var state in ViewData.ModelState)
+                            {
+                                foreach (var error in state.Value.Errors)
+                                {
+                                    <li>Error en @state.Key: @error.ErrorMessage</li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                }
+                <div class="d-flex">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- Formulario para subir archivo CSV -->
+        <div id="subirCsv" class="form-container" style="display:none;">
+            <!-- Contenedor con fondo degradado para el título -->
+            <div id="tituloSubirCsv" class="title-gradient" style="display:none;">
+                <h4>Cargar monedas desde archivo Excel</h4>
+            </div>
+            <form asp-action="PrevisualizarCsv" method="post" enctype="multipart/form-data">
+                <!-- Botón para descargar la plantilla CSV -->
+                <label for="CsvFile">Descargar plantilla Excel de Moneda</label><br/>
+                <a href="/Moneda/DescargarPlantilla" class="boton-descargar">
+                    <i class="bi bi-file-earmark-excel-fill"></i>Descargar Plantilla
+                </a>
+
+                <div class="form-group">
+                    <label for="CsvFile">Subir archivo Excel</label>
+                    <input type="file" asp-for="CsvFile" class="form-control" />
+                    <span asp-validation-for="CsvFile" class="text-danger"></span>
+                </div>
+                <br/>
+                <!-- Contenedor para centrar el botón -->
+                <div class="boton-pre-container">
+                    <button type="submit" class="boton-pre">Previsualización del Excel</button>
+                </div>
+
+
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach (var state in ViewData.ModelState)
+                            {
+                                foreach (var error in state.Value.Errors)
+                                {
+                                    <li>Error en @state.Key: @error.ErrorMessage</li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                }
+
+
+
+                <div class="form-group">
+                    <!-- Botón de previsualización -->
+                    
+                    <!-- Botón para subir y cargar el archivo -->
+                    <div class="d-flex">
+                    <button type="submit" class="btn btn-success" formaction="@Url.Action("UploadCsv", "Moneda")">Subir y Cargar Excel</button>
+                    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+
+
+        <!-- Formulario para crear moneda manualmente -->
+         <div id="crearMult" class="form-container">
+            <div id="tituloMult" class="title-gradient">
+                <h4>Crear múltiple moneda manualmente</h4>
+            </div>
+
+            <form asp-action="GuardarMultiple" method="post">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Id_Moneda</th>
+                            <th>Nombre</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monedaTableBody">
+                        <tr>
+                            <td>
+                                <input name="Monedas[0].Id_Moneda" class="form-control" />
+                            </td>
+                            <td>
+                                <input name="Monedas[0].Nombre" class="form-control" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="boton-pre-container">
+                    <button type="button" id="addRow" class="boton-a">
+                        <i class="bi bi-file-plus m-1"></i>Añadir Fila
+                    </button>
+                    <button type="button" id="removeRow" class="boton-e">
+                        <i class="bi bi-file-minus m-1"></i> Eliminar Fila
+                    </button>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach (var state in ViewData.ModelState)
+                            {
+                                foreach (var error in state.Value.Errors)
+                                {
+                                    <li>Error en @state.Key: @error.ErrorMessage</li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                }
+                <div class="d-flex">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                </div>
+            </form>
+
+
+
+
+
+
+            
+        </div> 
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Script para alternar la visibilidad de los formularios -->
+<script>
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+        const alertaTipo = '@TempData["AlertaTipo"]';
+        const alertaMensaje = '@TempData["AlertaMensaje"]';
+
+        if (alertaTipo && alertaMensaje) {
+            Swal.fire({
+                icon: alertaTipo,
+                title: alertaTipo === 'success' ? '¡Éxito!' : 'Error',
+                text: alertaMensaje,
+                confirmButtonColor: '#3b82f6',
+                timer: 3000,
+                timerProgressBar: true
+            });
+        }
+    });
+
+
+
+    function mostrarFormulario(formulario) {
+        document.getElementById('crearMoneda').style.display = (formulario === 'crearMoneda') ? 'block' : 'none';
+        document.getElementById('subirCsv').style.display = (formulario === 'subirCsv') ? 'block' : 'none';
+        document.getElementById('crearMult').style.display = (formulario === 'crearMult') ? 'block' : 'none';
+        document.getElementById('tituloFormulario').style.display = (formulario === 'crearMoneda') ? 'block' : 'none';
+        document.getElementById('tituloSubirCsv').style.display = (formulario === 'subirCsv') ? 'block' : 'none';
+        document.getElementById('tituloMult').style.display = (formulario === 'crearMult') ? 'block' : 'none';
+
+
+        // Cambiar estilo de los botones para resaltar el formulario activo
+        document.getElementById('btnFormulario').classList.toggle('active', formulario === 'crearMoneda');
+        document.getElementById('btnCsv').classList.toggle('active', formulario === 'subirCsv');
+        document.getElementById('btnMult').classList.toggle('active', formulario === 'crearMult');
+
+    }
+
+    // Mostrar el formulario de Crear Moneda por defecto
+    document.addEventListener('DOMContentLoaded', function () {
+        mostrarFormulario('crearMoneda');
+    });
+
+
+
+
+
+
+
+    // Script para añadir nuevas filas y eliminar
+    // <script>
+    document.getElementById("addRow").addEventListener("click", function () {
+        var tableBody = document.getElementById("monedaTableBody");
+        var rowCount = tableBody.getElementsByTagName("tr").length;
+        var newRow = document.createElement("tr");
+
+        newRow.innerHTML = `
+                <td><input name="Monedas[${rowCount}].Id_Moneda" class="form-control" /></td>
+                <td><input name="Monedas[${rowCount}].Nombre" class="form-control" /></td>
+            `;
+        tableBody.appendChild(newRow);
+    });
+
+    document.getElementById("removeRow").addEventListener("click", function () {
+        var tableBody = document.getElementById("monedaTableBody");
+        var rowCount = tableBody.getElementsByTagName("tr").length;
+
+        if (rowCount > 0) {
+            tableBody.deleteRow(rowCount - 1);
+        }
+    });
+
+
+
+
+
+</script>
+
+<style>
+    /* Degradado para los títulos con el mismo ancho que el formulario */
+    .title-gradient {
+        background: linear-gradient(90deg, #8fd3f4 0%, #4fa9e3 50%, #1d6cd6 100%);
+        padding: 30px;
+        text-align: center;
+        color: white !important;
+        border-radius: 15px;
+        margin-bottom: -20px;
+        width: 100%; /* Asegura que el título tenga el mismo ancho que el formulario */
+    }
+
+
+
+    /* Asegúrate de que el formulario esté centrado */
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%; /* El mismo ancho que el título */
+        background-color: transparent;
+    }
+
+    .cssGeneral2 {
+        width: 50%; /* Ajusta el tamaño general del contenedor */
+        margin: 0 auto;
+    }
+
+
+
+
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+    /* Estilo de los botones */
+    .boton-pre {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 10px 60px; /* Reducir padding para hacerlo más compacto */
+        background-color: transparent;
+        border: 2px solid #00bfff; /* Borde azul */
+        border-radius: 5px; /* Borde redondeado */
+        color: #00bfff; /* Color azul para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 150px; /* Establecer un ancho mínimo */
+        margin-bottom: 20px; /* Agregar margen inferior */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-pre.active {
+            background-color: #00bfff; /* Fondo azul cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-pre:hover {
+            background-color: #00bfff; /* Fondo azul en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-pre-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px; /* Puedes ajustar el margen superior si lo necesitas */
+    }
+
+
+
+
+
+
+    /* Estilo de los botones, centrados y con bordes redondeados */
+    .boton-descargar {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center; /* Centra verticalmente el contenido */
+        cursor: pointer;
+        padding: 10px 30px; /* Reducir padding para hacerlo más compacto */
+        background-color: transparent;
+        border: 2px solid #198754; /* Borde verde */
+        border-radius: 10px; /* Borde redondeado */
+        color: #198754; /* Color verde para el texto */
+        font-size: 14px; /* Texto más pequeño */
+        text-decoration: none; /* Quitar la línea del texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto; /* Dejar que el botón tenga un ancho automático según el contenido */
+        min-width: 150px; /* Establecer un ancho mínimo */
+        margin-bottom: 40px; /* Agregar margen inferior para separarlo de otros elementos */
+    }
+
+        /* Estilo cuando el botón está activo */
+        .boton-descargar.active {
+            background-color: #198754; /* Fondo verde cuando está activo */
+            color: white; /* Texto blanco cuando está activo */
+        }
+
+        /* Estilo cuando el botón está en hover */
+        .boton-descargar:hover {
+            background-color: #198754; /* Fondo verde en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+
+
+
+
+
+    .button-switch {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .btn-switch {
+        cursor: pointer;
+        padding: 10px 70px;
+        background-color: transparent;
+        border: 2px solid #575f62;
+        border-radius: 5px; /* Borde redondeado */
+        margin-right: -5px;
+        color: #575f62; /* Color azul para el texto */
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+        .btn-switch.active {
+            background-color: #575f62; /* Fondo azul cuando está activa */
+            color: white; /* Texto blanco cuando está activa */
+        }
+
+        .btn-switch:hover {
+            background-color: #e0e0e0;
+        }
+
+    /* Estilo del contenedor del formulario */
+    .form-container {
+        padding: 20px;
+        background-color: transparent;
+        width: 100%; /* Ancho máximo */
+        background-color: transparent;
+    }
+
+    /* Centrar el contenido */
+    .css-form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: transparent;
+    }
+
+    .cssGeneral2 {
+        width: 50%; /* Ajusta el tamaño general del contenedor */
+        margin: 0 auto;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        background-color: transparent;
+    }
+
+    /* Espaciado entre botones */
+    .btn {
+        margin-right: 10px;
+    }
+
+
+    /* Estilo para el contenedor de los botones */
+    .boton-a-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+        /* Espaciado entre los botones */
+        .boton-a-container button {
+            margin: 10px; /* Añade un margen de 10px entre los botones */
+        }
+
+    /* Estilo de los botones */
+    .boton-a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 5px 30px;
+        background-color: transparent;
+        border: 2px solid #16d613;
+        border-radius: 5px;
+        color: #16d613;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto;
+        min-width: 150px;
+        margin-bottom: 20px;
+    }
+
+        .boton-a.active {
+            background-color: #16d613;
+            color: white;
+        }
+
+        .boton-a:hover {
+            background-color: #16d613;
+            color: white;
+        }
+
+    .boton-e {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 5px 30px;
+        background-color: transparent;
+        border: 2px solid #ff0606;
+        border-radius: 5px;
+        color: #ff0606;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        width: auto;
+        min-width: 150px;
+        margin-bottom: 20px;
+    }
+
+        .boton-e.active {
+            background-color: #ff0606;
+            color: white;
+        }
+
+        .boton-e:hover {
+            background-color: #ff0606;
+            color: white;
+        }
+
+
+
+</style>

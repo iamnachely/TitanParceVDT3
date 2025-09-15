@@ -1,0 +1,572 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.CarruselDestinoItem>
+
+
+@{
+    ViewData["Title"] = "Detalles del Carrusel";
+}
+
+<div class="tituloCarrusel">
+    <center><h1>Detalles del carrusel</h1></center>
+</div>
+<br />
+<br />
+
+<div class="cssGeneral4">
+    <div class="top-actions">
+        <a asp-action="Create" class="btn btn-outline-primaryA">
+            <i class="bi bi-plus-circle"></i>&nbsp; Crear
+        </a>
+        <div>
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" id="search" />
+                <span class="search-icon" onclick="this.closest('form').submit();">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+
+        </div>
+    </div>
+    <br />
+
+
+    <div class="table-responsive">
+        <table class="table modern-table text-center">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Id</th>
+                    <th>Id Carrusel</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Precio</th>
+                    <th>Id_Campanya</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    int count = (Model.PageNumber - 1) * Model.PageSize + 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@count</td>
+                            <td>@item.Id</td>
+                            <td>@item.Id_Carrusel</td>
+                            <td>@item.Origen</td>
+                            <td>@item.Destino</td>
+                            <td>@item.Precio.ToString("C")</td>
+                            <td>@item.Id_Campanya</td>
+                            <td>
+                                <button class="action-buttonA" onclick="abrirModalEditarDetalle(
+                                @item.Id,
+                                @item.Id_Carrusel,
+                                '@item.Origen',
+                                '@item.Destino',
+                                @item.Precio,
+                                @item.Id_Campanya)">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn-borde-rojoA" onclick="eliminarDetalle(@item.Id)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        count++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+    <!-- 🔧 Modal Editar CarruselDetalle -->
+    <!-- 🔧 Modal Editar CarruselDetalle -->
+    <div class="modal fade" id="modalEditarCarruselDetalle" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content borde-azul">
+                <div class="modal-header bg-azul text-white">
+                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i> Editar Detalle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="formEditarDetalle">
+                        <input type="hidden" id="detalleId" />
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Id Carrusel</label>
+                                <input type="number" class="form-control" id="detalleCarruselId" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Origen</label>
+                                <select class="form-select" id="detalleOrigen">
+                                    <option value="">Seleccione un origen</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Destino</label>
+                                <select class="form-select" id="detalleDestino">
+                                    <option value="">Seleccione un destino</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Precio</label>
+                                <input type="text" class="form-control" id="detallePrecio"
+                                       required placeholder="0.00" autocomplete="off"
+                                       oninput="this.value = this.value.replace(/[^0-9.,]/g, '')" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Campaña</label>
+                                <select class="form-select" id="detalleCampanya">
+                                    <option value="">Seleccione una campaña</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle m-2"></i>Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino" form="formEditarDetalle">
+                        <i class="bi bi-check-circle m-2"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ❌ Modal Eliminar CarruselDetalle -->
+    <div class="modal fade" id="modalEliminarCarruselDetalle" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-eliminar-custom">
+            <div class="modal-content shadow-lg rounded-4 p-4">
+                <div class="modal-header gradient-header text-white rounded-top-4">
+                    <h5 class="modal-title"><i class="bi bi-trash-fill me-2"></i> Eliminar Detalle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">¿Estás segura de que deseas eliminar este detalle?</p>
+                    <input type="hidden" id="detalleEliminarId" />
+                </div>
+                <div class="modal-footer d-flex justify-content-end">
+                    <button class="btn btn-danger" id="btnConfirmarEliminarDetalle"><i class="bi bi-trash me-1"></i> Eliminar</button>
+                    <button class="btn btn-cancelar" data-bs-dismiss="modal"><i class="bi bi-x-circle me-1"></i> Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function abrirModalEditarDetalle(id, idCarrusel, origen, destino, precio, campanya) {
+        document.getElementById('detalleId').value = id;
+        document.getElementById('detalleCarruselId').value = idCarrusel;
+        document.getElementById('detalleOrigen').value = origen;
+        document.getElementById('detalleDestino').value = destino;
+        document.getElementById('detallePrecio').value = precio;
+        document.getElementById('detalleCampanya').value = campanya;
+
+        const modal = new bootstrap.Modal(document.getElementById('modalEditarCarruselDetalle'));
+        modal.show();
+    }
+
+    function abrirModalEliminarDetalle(id) {
+        document.getElementById('detalleEliminarId').value = id;
+        const modal = new bootstrap.Modal(document.getElementById('modalEliminarCarruselDetalle'));
+        modal.show();
+    }
+
+
+    //Select de origen y destino
+    document.addEventListener('DOMContentLoaded', function () {
+        cargarDestinosES();
+    });
+
+    function cargarDestinosES() {
+        fetch('/CarruselDestino/GetDestinos')
+            .then(response => response.json())
+            .then(data => {
+                const origenSelect = document.getElementById('detalleOrigen');
+                const destinoSelect = document.getElementById('detalleDestino');
+
+                // Limpiar
+                origenSelect.innerHTML = '<option value="">Seleccione un origen</option>';
+                destinoSelect.innerHTML = '<option value="">Seleccione un destino</option>';
+
+                // Agregar opciones
+                data.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.id_destino;
+                    opt.text = item.id_destino;
+
+                    origenSelect.appendChild(opt.cloneNode(true));
+                    destinoSelect.appendChild(opt);
+                });
+            });
+    }
+//Select campañas
+        document.addEventListener('DOMContentLoaded', function () {
+            cargarCampanyasES();
+        });
+
+        function cargarCampanyasES() {
+            fetch('/CarruselDestino/GetCampanyas')
+                .then(response => response.json())
+                .then(data => {
+                    const campanyaSelect = document.getElementById('detalleCampanya');
+                    campanyaSelect.innerHTML = '<option value="">Seleccione una campaña</option>';
+
+                    data.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.id_campanya;
+                        option.text = item.nombre;
+                        campanyaSelect.appendChild(option);
+                    });
+                });
+        }
+
+        //Editar
+            // 🟦 Evento guardar edición detalle
+       document.getElementById("formEditarDetalle").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const payload = {
+            id: document.getElementById("detalleId").value,
+            id_Carrusel: document.getElementById("detalleCarruselId").value,
+            origen: document.getElementById("detalleOrigen").value,
+            destino: document.getElementById("detalleDestino").value,
+            precio: document.getElementById("detallePrecio").value,
+            id_Campanya: document.getElementById("detalleCampanya").value
+        };
+
+        fetch("/CarruselDestino/EditarDetalle", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Detalle actualizado',
+                    text: '✅ Los cambios se guardaron correctamente.',
+                    background: '#ffffff',           // Fondo blanco
+                    color: '#000000',                // Texto negro
+                    confirmButtonColor: '#3b82f6',   // Botón azul claro
+                    confirmButtonText: 'Aceptar'
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Error al actualizar',
+                    text: '❌ Intenta nuevamente.',
+                    background: '#ffffff',
+                    color: '#000000',
+                    confirmButtonColor: '#3b82f6',
+                    confirmButtonText: 'Aceptar'
+                });
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: '❌ No se pudo completar la solicitud.',
+                background: '#ffffff',
+                color: '#000000',
+                confirmButtonColor: '#3b82f6',
+                confirmButtonText: 'Aceptar'
+            });
+        });
+    });
+    //Eliminar
+    function eliminarDetalle(id) {
+        Swal.fire({
+            title: '¿Estás segura?',
+            text: "Este detalle se eliminará permanentemente.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3b82f6', // Azul para confirmar
+            cancelButtonColor: '#94a3b8',  // Azul grisáceo para cancelar
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`/CarruselDestino/EliminarDetalle?id=${id}`, {
+                    method: 'DELETE'
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Eliminado',
+                            text: 'El detalle ha sido eliminado correctamente.',
+                            confirmButtonColor: '#3b82f6',
+                            confirmButtonText: 'Aceptar'
+                        }).then(() => {
+                            location.reload(); // o eliminar la fila dinámicamente
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: data.message || 'No se pudo eliminar.',
+                            confirmButtonColor: '#3b82f6',
+                            confirmButtonText: 'Aceptar'
+                        });
+                    }
+                });
+            }
+        });
+    }
+    /*Tom Select */
+    let selectOrigen, selectDestino, selectCampanya;
+
+    async function inicializarTomSelectsEditar() {
+        const [destinos, campanyas] = await Promise.all([
+            fetch('/CarruselDestino/GetDestinos').then(r => r.json()),
+            fetch('/CarruselDestino/GetCampanyas').then(r => r.json())
+        ]);
+
+        const destinoOpts = destinos.map(d => ({ value: d.id_destino, text: d.id_destino }));
+        const campanyaOpts = campanyas.map(c => ({ value: c.id_campanya, text: c.nombre }));
+
+        // Eliminar si ya existen
+        if (selectOrigen) selectOrigen.destroy();
+        if (selectDestino) selectDestino.destroy();
+        if (selectCampanya) selectCampanya.destroy();
+
+        // Re-inicializar
+        selectOrigen = new TomSelect("#detalleOrigen", {
+            options: destinoOpts,
+            placeholder: "Seleccione un origen"
+        });
+
+        selectDestino = new TomSelect("#detalleDestino", {
+            options: destinoOpts,
+            placeholder: "Seleccione un destino"
+        });
+
+        selectCampanya = new TomSelect("#detalleCampanya", {
+            options: campanyaOpts,
+            placeholder: "Seleccione una campaña"
+        });
+    }
+
+    async function abrirModalEditarDetalle(id, idCarrusel, origen, destino, precio, idCampanya) {
+        await inicializarTomSelectsEditar(); // primero asegúrate que se ha cargado todo
+
+        // Setear valores
+        document.getElementById("detalleId").value = id;
+        document.getElementById("detalleCarruselId").value = idCarrusel;
+        document.getElementById("detallePrecio").value = precio;
+
+        // Establecer valores en selects
+        selectOrigen.setValue(origen);
+        selectDestino.setValue(destino);
+        selectCampanya.setValue(idCampanya.toString());
+
+        // Mostrar el modal
+        const modal = new bootstrap.Modal(document.getElementById("modalEditarCarruselDetalle"));
+        modal.show();
+    }
+
+
+</script>
+
+
+<style>
+    .btn-borde-rojo {
+        background-color: transparent;
+        border: 2px solid #dc3545; /* Rojo */
+        color: #dc3545;
+        border-radius: 10px;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+        .btn-borde-rojo:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .modal-eliminar-custom {
+        max-width: 320px !important;
+        margin: auto;
+    }
+    /* 🔒 Tamaño personalizado para modal de eliminar */
+    .modal-eliminar-custom {
+        max-width: 320px !important;
+        margin: auto;
+    }
+
+
+    .gradient-header {
+        background: linear-gradient(90deg, #3ea6ff, #1da2db);
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+    }
+
+    .btn-guardar {
+        background-color: #1da2db;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .btn-cancelar {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .modal-content {
+        border-radius: 1rem;
+        animation: fadeInDown 0.3s ease-out;
+    }
+
+    /* 🔽 Baja un poco los modales centrados */
+    .modal-dialog-centered {
+        display: flex;
+        align-items: flex-start; /* no al centro exacto */
+        justify-content: center;
+        min-height: calc(100vh - 100px); /* espacio para bajarlo */
+        padding-top: 270px; /* 🔽 baja el modal más aún */
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    #modalDestino .form-control,
+    #modalDestino .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #dbeafe;
+        transition: box-shadow 0.3s ease;
+    }
+
+        #modalDestino .form-control:focus,
+        #modalDestino .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+</style>
+
+
+
+
+
+

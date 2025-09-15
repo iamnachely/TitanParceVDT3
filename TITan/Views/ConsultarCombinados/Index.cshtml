@@ -1,0 +1,917 @@
+﻿@model TITan.Models.ConsultarCombinadosViewModel
+
+@{
+    ViewData["Title"] = "Consultar Oferta";
+}
+
+<div class="titulo">
+    <center><h1>Consultar Combinados</h1></center>
+</div>
+<br />
+<br />
+
+<div class="css-form-container">
+    <div class="cssGeneral4">
+
+        @*  <h2>Gestión de ofertas Newblue.</h2> *@
+        <form method="post" asp-action="Index" asp-controller="ConsultarCombinados">
+
+            <div class="buscador-container">
+                <h3 class="buscador-titulo">Buscador de combinados 🛍️🔍</h3>
+                <div class="boton-extra-container">
+                    <button type="button" class="boton-extra" id="btnBuscar">
+                        <i class="bi bi-search-heart m-2"></i> Buscar
+                    </button>
+                    <button class="boton-extra">
+
+                        <i class="bi bi-stars m-2"></i> Limpiar
+                    </button>
+                </div>
+
+            </div>
+
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+            <br />
+            <div class="contenedor-fondo-buscador">
+            <div class="form-row">
+
+                <div class="form-group form-col">
+                    <label for="Id_Idioma">Idioma</label>
+                    @Html.DropDownListFor(model => model.Id_Idioma, Model.Idiomas, "Seleccione un idioma", new { @class = "form-control", id = "Id_Idioma" })
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="Id_Idioma">Tour Operador</label>
+                    @Html.DropDownListFor(model => model.Id_Proveedor, Model.Provedores, "Seleccione un proveedor", new { @class = "form-control", id = "Id_Proveedor" })
+                </div>
+                <div class="form-group form-col">
+                    <label for="Id_Origen">Origen</label>
+                    @Html.DropDownListFor(model => model.Id_Origen, Model.Destinos, "Seleccione un origen", new { @class = "form-control", id = "Id_Origen" })
+                </div>
+                <div class="form-group form-col">
+                    <label for="Id_Destino">Destino</label>
+                    @Html.DropDownListFor(model => model.Id_Destino, Model.Destinos, "Seleccione un destino", new { @class = "form-control", id = "Id_Destino" })
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Id_Alojamiento">Alojamiento</label>
+                    @Html.DropDownListFor(model => model.Id_Alojamiento, Model.Alojamientos, "Seleccione un alojamiento", new { @class = "form-control", id = "Id_Alojamiento" })
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="Id_Habitacion">Habitación</label>
+                    @Html.DropDownListFor(model => model.Id_Habitacion, Model.Habitaciones, "Seleccione una habitación", new { @class = "form-control", id = "Id_Habitacion" })
+                </div>
+                <div class="form-group form-col">
+                    <label for="Desde">Fecha Desde</label>
+                    <input type="date" id="Desde" name="Desde" class="form-control datepicker" placeholder="Seleccione la fecha" />
+                </div>
+                <div class="form-group form-col">
+                    <label for="Hasta">Fecha Hasta</label>
+                    <input type="date" id="Hasta" name="Hasta" class="form-control datepicker" placeholder="Seleccione la fecha" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="precioBase">Precio Base</label>
+                    <input id="precioBase" name="precioBase" class="form-control" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="PrecioOriginal">Precio Original</label>
+                    <input id="PrecioOriginal" name="PrecioOriginal" class="form-control" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="Id_TasaPorcentajes">Suplemento +/-</label>
+                    <input id="Id_TasaPorcentajes" name="Id_TasaPorcentajes" class="form-control" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="Divisa">Divisa</label>
+                    @Html.DropDownListFor(model => model.Divisa, Model.Monedas, "Seleccione una divisa", new { @class = "form-control", id = "Divisa" })
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Descuento">Descuento</label>
+                    <input class="form-control" name="Descuento" id="Descuento" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="idOferta">Id Oferta </label>
+                    <input class="form-control" name="idOferta" id="idOferta" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="Codigo">Código Oferta </label>
+                    <input class="form-control" name="idOferta" id="idOferta" type="text" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="Fecha_Baja">Fecha de Baja</label>
+                    <input type="date" id="Fecha_Baja" name="Fecha_Baja" class="form-control datepicker" placeholder="Seleccione la fecha de baja" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Id_Regimen">Regimén</label>
+                    @Html.DropDownListFor(model => model.Id_Regimen, Model.Regimenes, "Seleccione un regimén", new { @class = "form-control", id = "Id_Regimen" })
+                </div>
+                <div class="form-group form-col">
+                    <label for="Noches">Noches</label>
+                    <input class="form-control" name="Noches" id="Noches" type="number" min="1" />
+                    <span class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label for="Id_Campanya">Campañas</label>
+                    @Html.DropDownListFor(model => model.Id_Campanya, Model.Campanas, "Seleccione una campaña", new { @class = "form-control", id = "Id_Campanya" })
+                </div>
+                <div class="form-group form-col">
+                    <label for="Aerolinea">Aerolínea</label>
+                    <select name="Aerolinea" id="Aerolinea" class="form-control">
+                        <option value="">Seleccione una Aerolínea</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Días Hábiles -->
+            <div class="form-group w-100">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Lunes">
+                    <label class="form-check-label" for="lunes">Lunes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Martes">
+                    <label class="form-check-label" for="martes">Martes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Miércoles">
+                    <label class="form-check-label" for="miercoles">Miércoles</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Jueves">
+                    <label class="form-check-label" for="jueves">Jueves</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Viernes">
+                    <label class="form-check-label" for="viernes">Viernes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Sábado">
+                    <label class="form-check-label" for="sabado">Sábado</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Domingo">
+                    <label class="form-check-label" for="domingo">Domingo</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Domingo">
+                    <label class="form-check-label" for="domingo">Todos</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="Dias" name="DiasSemana" value="Domingo">
+                    <label class="form-check-label" for="domingo">Expiradas</label>
+                </div>
+                <br /><br />
+            </div>
+            </div>
+            <hr style="border: 0.5px solid #ccc; margin: 20px 0;">
+            <br /><br />
+            <div class="boton-containerABC">
+
+                <div class="boton-extra-containerABC">
+
+                    <button type="button" class="boton-extraABC boton-duplicarABC" id="DuplicarCombinados">
+                        <i class="bi bi-files m-2"></i> Duplicar Ofertas
+                    </button>
+                    <button type="button" class="boton-extraABC boton-modificarABC" id="ModificarCombinados">
+                        <i class="bi bi-pencil-square m-2"></i> Modificar Ofertas
+                    </button>
+                    <button type="button" class="boton-extraABC boton-eliminarABC" id="EliminarCombinados">
+                        <i class="bi bi-trash m-2"></i> Eliminar Ofertas
+                    </button>
+                </div>
+                <br /><br /><br /><br />
+            </div>
+            <br /> <br />
+
+            <div class="total-alojamientos">
+                <label>Registros:</label>
+                <span class="alojamientos-count"> 04</span>
+            </div>
+            <div class="table-container">
+                <!-- Primera tabla más grande con scroll -->
+                <div class="table-container2">
+                    <!-- Tabla de Hoteles -->
+                    <div class="table-fixed">
+                        <div class="table-scroll-fixed">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5" class="header-hoteles">Hoteles</th>
+                                    </tr>
+                                    <tr class="sub-header">
+                                        <th>ID Comb</th>
+                                        <th>ID Hotel</th>
+                                        <th>Nombre</th>
+                                        <th>Noches</th>
+                                        <th>Rég.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>6387</td>
+                                        <td>24</td>
+                                        <td>24 - Iberostar Waves Punta Cana</td>
+                                        <td>4</td>
+                                        <td>TI</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6387</td>
+                                        <td>50</td>
+                                        <td>50 - Hotel Riu Punta Cana</td>
+                                        <td>3</td>
+                                        <td>TI</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Suplementos -->
+                    <div class="table-fixed">
+                        <div class="table-scroll-fixed">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2" class="header-suplementos">Suplementos</th>
+                                    </tr>
+                                    <tr class="sub-header">
+                                        <th>Tipo</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tasas de Origen</td>
+                                        <td>220</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Segunda tabla con scroll -->
+                <div class="table-scroll">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Suplemento</th>
+                                <th>Categoria Habitación</th>
+                                <th>Proveedor</th>
+                                <th>Origen</th>
+                                <th>Destino</th>
+                                <th>Hotel</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th>Precio Base</th>
+                                <th>Noches</th>
+                                <th>Régimen</th>
+                                <th>Campañas</th>
+                                <th>Precio Original</th>
+                                <th>Sup. +/-</th>
+                                <th>Descuento.</th>
+                                <th>ID Oferta</th>
+                                <th>Código Oferta</th>
+                                <th>Baja</th>
+                                <th>Usuario</th>
+                                <th>Línea Aérea</th>
+                                <th>L sale</th>
+                                <th>L Llegada</th>
+                                <th>R Sale</th>
+                                <th>R Llegada</th>
+                                <th>Escala Regreso</th>
+                                <th>Id Vuelo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><button class="btn-editar"><i class="bi bi-eye"></i></button></td>
+                                <td>339 - Newblue Integración</td>
+                                <td>6396 - Madrid</td>
+                                <td>5061 - Cancún</td>
+                                <td>16973 - Hard Rock Cancún</td>
+                                <td>24/03/2025</td>
+                                <td>31/03/2025</td>
+                                <td>1614 €</td>
+                                <td>7</td>
+                                <td>TI</td>
+                                <td>1395 - Especial Invierno DT RO</td>
+                                <td>1754 €</td>
+                                <td>0</td>
+                                <td>8%</td>
+                                <td>406465</td>
+                                <td>SDQ-INTEG-27/01/2025</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><button class="btn-editar"><i class="bi bi-eye"></i></button></td>
+                                <td>339 - Newblue Integración</td>
+                                <td>6396 - Madrid</td>
+                                <td>5061 - Cancún</td>
+                                <td>194 - Riu Cancún</td>
+                                <td>24/03/2025</td>
+                                <td>31/03/2025</td>
+                                <td>1628 €</td>
+                                <td>7</td>
+                                <td>TI</td>
+                                <td>1395 - Especial Invierno DT RO</td>
+                                <td>1770 €</td>
+                                <td>0</td>
+                                <td>8%</td>
+                                <td>406465</td>
+                                <td>SDQ-INTEG-27/01/2025</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <td><button class="btn-editar"><i class="bi bi-eye"></i></button></td>
+                                <td>339 - Newblue Integración</td>
+                                <td>6396 - Madrid</td>
+                                <td>5061 - Cancún</td>
+                                <td>16973 - Hard Rock Cancún</td>
+                                <td>24/03/2025</td>
+                                <td>31/03/2025</td>
+                                <td>1614 €</td>
+                                <td>7</td>
+                                <td>TI</td>
+                                <td>1395 - Especial Invierno DT RO</td>
+                                <td>1754 €</td>
+                                <td>0</td>
+                                <td>8%</td>
+                                <td>406465</td>
+                                <td>SDQ-INTEG-27/01/2025</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td><button class="btn-editar"><i class="bi bi-eye"></i></button></td>
+                                <td>339 - Newblue Integración</td>
+                                <td>6396 - Madrid</td>
+                                <td>5061 - Cancún</td>
+                                <td>194 - Riu Cancún</td>
+                                <td>24/03/2025</td>
+                                <td>31/03/2025</td>
+                                <td>1628 €</td>
+                                <td>7</td>
+                                <td>TI</td>
+                                <td>1395 - Especial Invierno DT RO</td>
+                                <td>1770 €</td>
+                                <td>0</td>
+                                <td>8%</td>
+                                <td>406465</td>
+                                <td>SDQ-INTEG-27/01/2025</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            @*             <div class="d-flex">
+                <button type="submit" class="btn btn-success"><i class="bi bi-floppy m-2"></i>Generar </button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-magic m-2"></i>Limpiar</a>
+            </div> *@
+        </form>
+
+
+        <!-- Modal Bootstrap -->
+        <!-- Renderizar la vista parcial del modal -->
+        <div id="duplicarCombinadosContainer"></div>
+
+        <!-- Contenedor donde se cargará la vista parcial -->
+        <div id="modificarCombinadosContainer"></div>
+
+        <!-- Contenedor donde se cargará la vista parcial -->
+        <div id="eliminarCombinadosContainer"></div>
+
+        <!-- Modal Flotante -->
+        <div id="modalBuscando" class="modal-buscando">
+            <div class="modal-buscando-content">
+                <h2 id="textoBuscando">🔍 Buscando<span class="dots">...</span></h2>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+<!-- Agregar Bootstrap si aún no está en el proyecto -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        //Inicio.......................................................................
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Asegurar que el modal está oculto al cargar la página
+            var modal = document.getElementById("modalBuscando");
+            modal.style.display = "none"; // Se oculta al inicio
+
+            // Evento para mostrar el modal al hacer clic en "Buscar"
+            document.getElementById("btnBuscar").addEventListener("click", function () {
+                modal.style.display = "flex";
+
+                // Ocultar el modal después de 3 segundos
+                setTimeout(function () {
+                    modal.style.display = "none";
+                }, 3000);
+            });
+        });
+
+
+    //Fin..........................................................................
+    //Inicio.....................................................................................
+            document.addEventListener("DOMContentLoaded", function () {
+                fetch('/ConsultarCombinados/DuplicarCombinados')
+                    .then(response => response.text())
+                    .then(data => {
+                        document.getElementById("duplicarCombinadosContainer").innerHTML = data;
+                    });
+
+                document.getElementById("DuplicarCombinados").addEventListener("click", function () {
+                    var modal = new bootstrap.Modal(document.getElementById("modalDuplicarCombinados"));
+                    modal.show();
+                });
+            });
+    //Fin........................................................................................
+    //Inicio.....................................................................................
+         document.addEventListener("DOMContentLoaded", function () {
+                fetch('/ConsultarCombinados/ModificarCombinados')
+                    .then(response => response.text())
+                    .then(data => {
+                        document.getElementById("modificarCombinadosContainer").innerHTML = data;
+                    });
+
+                document.getElementById("ModificarCombinados").addEventListener("click", function () {
+                    var modal = new bootstrap.Modal(document.getElementById("modalModificarCombinados"));
+                    modal.show();
+                });
+            });
+    //Fin........................................................................................
+    //Inicio.....................................................................................
+        document.addEventListener("DOMContentLoaded", function () {
+                fetch('/ConsultarCombinados/EliminarCombinados')
+                    .then(response => response.text())
+                    .then(data => {
+                        document.getElementById("eliminarCombinadosContainer").innerHTML = data;
+                    });
+
+                document.getElementById("EliminarCombinados").addEventListener("click", function () {
+                    var modal = new bootstrap.Modal(document.getElementById("modalEliminarCombinados"));
+                    modal.show();
+                });
+
+                // Evento para confirmar eliminación
+                document.getElementById("confirmarEliminar").addEventListener("click", function () {
+                    alert("Registros eliminados correctamente");
+                    var modal = bootstrap.Modal.getInstance(document.getElementById("modalEliminarCombinados"));
+                    modal.hide();
+                });
+            });
+    //Fin........................................................................................
+
+
+        document.getElementById("Id_Alojamiento").addEventListener("change", function () {
+            var alojamientoId = this.value;
+            var habitacionesDropdown = document.getElementById("Id_Habitacion");
+
+            if (alojamientoId) {
+                fetch(`/ConsultarOferta/GetHabitacionesPorAlojamiento?idAlojamiento=${alojamientoId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        habitacionesDropdown.innerHTML = '<option value="">Seleccione una habitación</option>';
+                        data.forEach(habitacion => {
+                            var option = new Option(habitacion.text, habitacion.value);
+                            habitacionesDropdown.add(option);
+                        });
+                    })
+                    .catch(error => console.error('Error:', error));
+            } else {
+                habitacionesDropdown.innerHTML = '<option value="">Seleccione una habitación</option>';
+            }
+        });
+
+
+        //Select de Aerolinea.........................
+            document.addEventListener("DOMContentLoaded", function () {
+                fetch('/CargarOferta/ObtenerAerolineas')
+                    .then(response => response.json())
+                    .then(data => {
+                        let select = document.getElementById("Aerolinea");
+
+                        if (!select) {
+                            console.error("Elemento select 'Aerolinea' no encontrado.");
+                            return;
+                        }
+
+                        if (data.length === 0) {
+                            console.error("No se encontraron aerolíneas en la base de datos.");
+                            return;
+                        }
+
+                        data.forEach(aerolinea => {
+                            let option = document.createElement("option");
+                            option.value = aerolinea.IdProveedor; // ✅ Corregido
+                            option.textContent = aerolinea.nombre;
+                            select.appendChild(option);
+                        });
+
+                        console.log("📌 Aerolíneas cargadas correctamente.");
+                    })
+                    .catch(error => console.error("❌ Error cargando las aerolíneas:", error));
+            });
+</script>
+<style>
+    /* Contenedor principal con flexbox */
+    .buscador-container {
+        display: flex;
+        justify-content: space-between; /* Título a la izquierda, botones a la derecha */
+        align-items: center; /* Alinear elementos verticalmente */
+        width: 100%;
+    }
+
+    /* Estilo del título */
+    .buscador-titulo {
+        margin: 0; /* Eliminar margen extra */
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    /* Contenedor de los botones alineados a la derecha */
+    .boton-extra-container {
+        display: flex;
+        gap: 20px; /* Espacio entre los botones */
+    }
+
+    .boton-extra {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 15px 25px; /* Reducir altura y aumentar ancho */
+        background-color: transparent;
+        border: 2px solid #88b8ca;
+        border-radius: 12px;
+        color: #88b8ca;
+        font-size: 16px; /* Tamaño de letra ajustado */
+        text-decoration: none;
+        min-width: 160px; /* Aumentar el ancho del botón */
+        height: 50px; /* Reducir la altura */
+        transition: all 0.2s ease-in-out;
+    }
+
+        .boton-extra:active {
+            transform: scale(0.15); /* Se encoge ligeramente */
+        }
+
+        /* Estilo cuando el botón está activo */
+        .boton-extra.active {
+            background-color: #88b8ca;
+            color: white;
+        }
+
+        /* Efecto hover */
+        .boton-extra:hover {
+            background-color: #88b8ca;
+            color: white;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Contenedor principal */
+    .boton-containerABC {
+        display: flex;
+        justify-content: center; /* Alinear a la esquina derecha */
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Contenedor de los botones */
+    .boton-extra-containerABC {
+        display: flex;
+        gap: 15px; /* Espacio entre los botones */
+    }
+
+    /* Estilo base de los botones */
+    .boton-extraABC {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 20px 30px; /* Ajuste de tamaño */
+        border-radius: 10px;
+        font-size: 16px;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+        min-width: 180px; /* Hacerlos largos */
+        height: 40px; /* Mantenerlos finos */
+        font-weight: bold;
+        border: 2px solid transparent;
+    }
+
+        /* Animación cuando se presiona */
+        .boton-extraABC:active {
+            transform: scale(0.15); /* Se encoge ligeramente */
+        }
+
+    /* Estilos individuales de los botones */
+    .boton-duplicarABC {
+        background-color: #fff; /* Azul claro */
+        border-color: #7bd2f3;
+        color: #7bd2f3;
+    }
+
+        .boton-duplicarABC:hover {
+            background-color: #7bd2f3;
+            border-color: #7bd2f3;
+            color: #fff;
+        }
+
+    .boton-modificarABC {
+        background-color: #fff; /* Verde claro */
+        border-color: #9bb7c1;
+        color: #9bb7c1;
+    }
+
+        .boton-modificarABC:hover {
+            background-color: #9bb7c1;
+            border-color: #9bb7c1;
+            color: #fff;
+        }
+
+    .boton-eliminarABC {
+        background-color: #fff; /* Rojo claro */
+        border-color: #67b1d6;
+        color: #67b1d6;
+    }
+
+        .boton-eliminarABC:hover {
+            background-color: #67b1d6;
+            border-color: #67b1d6;
+            color: #fff;
+        }
+
+
+    /*  Para la Tabla */
+
+
+    /* 📌 Aumentar tamaño de la tabla */
+    .table {
+        font-size: 12px; /* Tamaño de fuente más grande */
+        width: 100%;
+        border-collapse: collapse;
+    }
+        /* 📌 Aumentar tamaño del encabezado de la tabla */
+        .table thead th {
+            font-size: 18px; /* Más grande para los títulos */
+            font-weight: bold; /* Enfatizar encabezados */
+            background-color: #B3E5FC; /* Mantener color del encabezado */
+            color: white;
+            padding: 12px; /* Espacio más grande */
+            text-align: center;
+        }
+
+        /* 📌 Aumentar tamaño de las celdas de la tabla */
+        .table tbody td {
+            font-size: 12px; /* Letra más grande en las filas */
+            padding: 10px; /* Espaciado interno más grande */
+        }
+
+
+    .table-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px; /* Espacio entre las tablas */
+    }
+
+    /* Primera tabla más grande con scroll */
+    .table-fixed {
+        width: 450px; /* Hacerla más grande */
+    }
+
+    .table-scroll-fixed {
+        overflow-y: auto;
+        max-height: 300px; /* Ajustar altura con scroll */
+        border: 1px solid #ddd;
+    }
+
+    .table-fixed .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table-fixed th, .table-fixed td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+        background-color: #f8f9fa;
+    }
+
+    /* Segunda tabla con scroll */
+    .table-scroll {
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: 300px;
+        width: calc(100% - 300px); /* Ajustar para que no sobrepase el contenedor */
+    }
+
+        .table-scroll .table {
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+        .table-scroll th, .table-scroll td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+    /* Botón de suplementos */
+    .btn-supl {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 5px;
+        cursor: pointer;
+        border-radius: 5px;
+        width: 100%;
+    }
+
+        .btn-supl:hover {
+            background-color: #0056b3;
+        }
+
+    /* Cabeceras fijas */
+    .table-scroll thead tr, .table-fixed thead tr {
+        position: sticky;
+        top: 0;
+       
+        z-index: 2;
+    }
+
+    /* Encabezado de suplementos */
+    .header-title {
+  
+        color: white;
+        text-align: center;
+    }
+
+    /* 📌 Espaciado para mejorar la legibilidad */
+    .table th, .table td {
+        padding: 12px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+
+
+
+
+
+
+    .table-container2 {
+        display: flex;
+        flex-direction: column; /* Apila las tablas verticalmente */
+        gap: 10px; /* Espacio entre las tablas */
+        align-items: center; /* Centra las tablas */
+        width: 100%;
+        max-width: 600px; /* Ajustar el ancho total */
+    }
+
+    /* 📌 Estilo de los Encabezados */
+    .header-hoteles, .header-suplementos {
+        color: white;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 10px;
+    }
+
+    /* 📌 Sub-Encabezados */
+    .sub-header th {
+        color: black;
+        font-size: 8px;
+        padding: 8px;
+    }
+    /* 📌 Scroll en la Tabla */
+    .table-scroll-fixed {
+        overflow-y: auto;
+        max-height: 200px; /* Ajusta la altura */
+        border: 1px solid #ddd;
+    }
+
+    /* 📌 Color de Fondo Alternativo en Filas */
+    .table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+
+
+    .table-wide {
+        width: 100%;
+        max-width: 600px; /* Ajuste del tamaño */
+    }
+
+    .table-fixed {
+        width: 100%;
+        max-width: 600px; /* Aumentar el ancho */
+    }
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+

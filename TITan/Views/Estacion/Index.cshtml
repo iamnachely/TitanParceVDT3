@@ -1,0 +1,473 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.EstacionViewModel>
+
+@{
+    ViewData["Title"] = "Estación";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Header -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="page-title">
+                    <i class="bi bi-signpost-2-fill"></i>
+                    Gestión de Estaciones
+                </h1>
+                <p class="page-subtitle text-muted">Administra las estaciones disponibles en el sistema</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="badge bg-primary fs-6">
+                    <i class="bi bi-list-ul"></i> Total: @Model.TotalItemCount
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Barra de acciones -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto">
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i>
+                    Nueva Estación
+                </a>
+            </div>
+       </div>
+</div>
+</div>
+<!-- Barra de acciones -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <div class="row g-3 align-items-center">
+
+
+
+<div class="col filtro-mini">
+   <form method="get" asp-action="Index" class="mb-4">
+    <div class="card shadow-lg p-4 border-0 bg-gradient rounded-4 position-relative overflow-hidden">
+        <!-- Background decorativo -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+            <div class="bg-primary rounded-circle position-absolute" style="width: 120px; height: 120px; top: -60px; right: -60px;"></div>
+            <div class="bg-info rounded-circle position-absolute" style="width: 80px; height: 80px; bottom: -40px; left: -40px;"></div>
+        </div>
+
+        <div class="position-relative">
+            <h5 class="mb-4 text-primary fw-bold d-flex align-items-center">
+                <span class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                    <i class="bi bi-funnel-fill text-primary"></i>
+                </span>
+                Filtrar Estaciones
+            </h5>
+
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+                <!-- Cada select -->
+                @* ID Estación *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="idEstacion" name="idEstacion" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.IdEstacion))
+                            {
+                                <option selected>@ViewBag.IdEstacion</option>
+                            }
+                        </select>
+                        <label for="idEstacion"><i class="bi bi-hash me-2 text-primary"></i>ID Estación</label>
+                    </div>
+                </div>
+
+                @* Destino *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="idDestino" name="idDestino" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.IdDestino))
+                            {
+                                <option selected>@ViewBag.IdDestino</option>
+                            }
+                        </select>
+                        <label for="idDestino"><i class="bi bi-geo-alt-fill me-2 text-success"></i>Destino</label>
+                    </div>
+                </div>
+
+                @* Idioma *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="idIdioma" name="idIdioma" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.IdIdioma))
+                            {
+                                <option selected>@ViewBag.IdIdioma</option>
+                            }
+                        </select>
+                        <label for="idIdioma"><i class="bi bi-translate me-2 text-danger"></i>Idioma</label>
+                    </div>
+                </div>
+
+                @* País *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="idPais" name="idPais" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.IdPais))
+                            {
+                                <option selected>@ViewBag.IdPais</option>
+                            }
+                        </select>
+                        <label for="idPais"><i class="bi bi-globe-americas me-2 text-info"></i>País</label>
+                    </div>
+                </div>
+
+                @* Tipo Estación *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="idTipoEstacion" name="idTipoEstacion" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.IdTipoEstacion))
+                            {
+                                <option selected>@ViewBag.IdTipoEstacion</option>
+                            }
+                        </select>
+                        <label for="idTipoEstacion"><i class="bi bi-layers-fill me-2 text-warning"></i>Tipo Estación</label>
+                    </div>
+                </div>
+
+                @* Nombre *@
+                <div class="col">
+                    <div class="form-floating">
+                        <select id="nombre" name="nombre" class="form-select form-select-lg border-2 shadow-sm">
+                            @if (!string.IsNullOrEmpty(ViewBag.Nombre))
+                            {
+                                <option selected>@ViewBag.Nombre</option>
+                            }
+                        </select>
+                        <label for="nombre"><i class="bi bi-person-fill me-2 text-secondary"></i>Nombre</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12 d-flex justify-content-center gap-3 flex-wrap">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold">
+                        <i class="bi bi-search me-2"></i> Buscar
+                    </button>
+                    <a href="@Url.Action("Index", "Estacion")" class="btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill shadow-sm fw-bold">
+                        <i class="bi bi-arrow-clockwise me-2"></i> Limpiar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Contenido -->
+<div class="content-section">
+    <div class="container-fluid">
+        @if (Model.Any())
+        {
+            <div class="results-info">
+                <small class="text-muted">Mostrando @Model.FirstItemOnPage - @Model.LastItemOnPage de @Model.TotalItemCount estaciones</small>
+            </div>
+
+            <div class="card table-card">
+             
+                    <table class="table table-hover mb-0">
+                        <thead class="table-header">
+                            <tr>
+                                <th><i class="bi bi-hash"></i> ID</th>
+                                <th><i class="bi bi-geo-alt"></i> Destino</th>
+                                <th><i class="bi bi-translate"></i> Idioma</th>
+                                <th><i class="bi bi-flag-fill"></i> País</th>
+                                <th><i class="bi bi-building"></i> Tipo</th>
+                                <th><i class="bi bi-signpost"></i> Nombre</th>
+                                <th class="text-center"><i class="bi bi-gear"></i> Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id_Estacion</td>
+                                    <td>@item.Id_Destino</td>
+                                    <td>@item.Id_Idioma</td>
+                                    <td>@item.Id_Pais</td>
+                                    <td>@item.Id_Tipo_Estacion</td>
+                                    <td>@item.Nombre</td>
+                                    <td class="text-center">
+<div class="btn-group" role="group">
+    <a asp-action="EditarEstacion"
+       asp-route-id_estacion="@item.Id_Estacion"
+       asp-route-id_destino="@item.Id_Destino"
+       asp-route-id_idioma="@item.Id_Idioma"
+       class="btn btn-outline-info btn-sm shadow-sm px-3 rounded-circle d-flex align-items-center justify-content-center"
+       data-bs-toggle="tooltip"
+       title="Editar estación">
+        <i class="bi bi-pencil-fill fs-6"></i>
+    </a>
+
+    <button type="button"
+            class="btn btn-outline-danger btn-sm shadow-sm px-3 rounded-circle d-flex align-items-center justify-content-center btn-eliminar"
+            data-id="@item.Id_Estacion"
+            data-destino="@item.Id_Destino"
+            data-idioma="@item.Id_Idioma"
+            data-bs-toggle="tooltip"
+            title="Eliminar estación">
+        <i class="bi bi-trash-fill fs-6"></i>
+    </button>
+</div>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+             
+            </div>
+
+            <div class="pagination-wrapper mt-3">
+                @await Html.PartialAsync("_paginacion", Model)
+            </div>
+        }
+        else
+        {
+            <div class="empty-state text-center p-5">
+                <i class="bi bi-signpost-split fs-1 text-primary"></i>
+                <h3 class="mt-3">No hay estaciones registradas</h3>
+                <p class="text-muted">Haz clic en el botón para agregar la primera estación al sistema</p>
+                <a asp-action="Create" class="btn btn-primary mt-2">
+                    <i class="bi bi-plus-circle"></i> Crear Estación
+                </a>
+            </div>
+        }
+    </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+
+<script>
+    // Tooltips
+    document.addEventListener('DOMContentLoaded', function () {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (el) {
+            return new bootstrap.Tooltip(el);
+        });
+    });
+
+    // Alertas
+    @if (TempData["Success"] != null)
+    {
+        <text>
+        Swal.fire({
+            icon: 'success',
+            title: 'Éxito',
+            text: @Html.Raw(Json.Serialize(TempData["Success"])),
+            confirmButtonColor: '#3b82f6'
+        });
+        </text>
+    }
+    else if (TempData["Error"] != null)
+    {
+        <text>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: @Html.Raw(Json.Serialize(TempData["Error"])),
+            confirmButtonColor: '#3b82f6'
+        });
+        </text>
+    }
+
+    // Eliminar estación
+    document.querySelectorAll('.btn-eliminar').forEach(button => {
+        button.addEventListener('click', function () {
+            const id = this.dataset.id;
+            const destino = this.dataset.destino;
+            const idioma = this.dataset.idioma;
+
+            Swal.fire({
+                title: '¿Estás segura/o?',
+                text: 'Esta acción no se puede deshacer.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    window.location.href = `/Estacion/EliminarEstacion?id_estacion=${id}&id_destino=${destino}&id_idioma=${idioma}`;
+                }
+            });
+        });
+    });
+
+
+new TomSelect("#idEstacion", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarIdEstacion?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    new TomSelect("#idDestino", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarDestino?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#idIdioma", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarIdioma?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#idPais", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarPais?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#idTipoEstacion", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarTipoEstacion?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+    new TomSelect("#nombre", {
+        valueField: "value",
+        labelField: "text",
+        searchField: "text",
+        maxOptions: 15,
+        load: function (query, callback) {
+            if (!query.length) return callback();
+            fetch(`/Estacion/BuscarNombre?term=${encodeURIComponent(query)}`)
+                .then(res => res.json()).then(callback).catch(() => callback());
+        }
+    });
+
+</script>
+<style>
+
+    .btn-group .btn {
+    width: 38px;
+    height: 38px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-info:hover {
+    background-color: #0dcaf0;
+    color: white;
+    border-color: #0dcaf0;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.btn .bi {
+    margin: 0;
+}
+
+
+
+
+
+
+
+    .filtro-mini .form-control {
+        font-size: 0.75rem !important;
+        padding: 0.3rem 0.6rem !important;
+        height: auto !important;
+    }
+
+    .filtro-mini label {
+        font-size: 0.7rem !important;
+        padding-left: 0.4rem !important;
+    }
+
+    .filtro-mini h5 {
+        font-size: 1rem !important;
+        margin-bottom: 0.8rem !important;
+    }
+
+    .filtro-mini .btn {
+        font-size: 0.75rem !important;
+        padding: 0.4rem 0.9rem !important;
+        border-radius: 1rem !important;
+    }
+
+    .filtro-mini .form-floating {
+        margin-bottom: 0.8rem;
+    }
+
+    .filtro-mini .card {
+        padding: 1rem !important;
+    }
+
+    .filtro-mini .card .rounded-circle {
+        opacity: 0.15;
+    }
+
+
+
+
+</style>

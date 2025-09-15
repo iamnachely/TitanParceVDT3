@@ -1,0 +1,71 @@
+﻿@model TITan.Models.Servicio_DescripcionViewModel
+
+@{
+    ViewData["Title"] = "Crear Descripción de Servicio";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <form method="post" asp-action="CreateManual" enctype="multipart/form-data" class="mt-4">
+
+            <div class="titulo-contenedor inicio">
+                <i class="bi bi-plus-circle icono-titulo"></i>
+                <span>Crear Descripción de Servicio</span>
+            </div>
+            <br />
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="Codigo" class="control-label">Código</label>
+                    <input asp-for="Codigo" class="form-control" required />
+                </div>
+
+                <div class="form-group col-md-4">
+                    <label for="Id_Idioma" class="control-label">Idioma</label>
+                    <select asp-for="Id_Idioma" asp-items="Model.Idiomas" class="form-control" required>
+                        <option value="">Seleccione un idioma</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="Nota">Nota</label>
+                <textarea asp-for="Nota" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="Incluye">Incluye</label>
+                <textarea asp-for="Incluye" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="No_Incluye">No Incluye</label>
+                <textarea asp-for="No_Incluye" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="Itinerario">Itinerario</label>
+                <textarea asp-for="Itinerario" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="Imagen">Imagen (URL o nombre)</label>
+                <input asp-for="Imagen" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label for="Oferta_Especial">Oferta Especial</label>
+                <textarea asp-for="Oferta_Especial" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="d-flex mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save me-1"></i> Guardar
+                </button>
+                <a href="/Servicio_Descripcion/Index" class="btn btn-secondary ms-2">
+                    <i class="bi bi-arrow-left"></i> Volver al listado
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

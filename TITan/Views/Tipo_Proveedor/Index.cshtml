@@ -1,0 +1,81 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.Tipo_ProveedorViewModel>
+
+@{
+    ViewData["Title"] = "Tipo Proveedor";
+}
+
+<!-- Estilos CSS personalizados -->
+<style>
+</style>
+
+<!-- Contenido de la página -->
+<div class="titulo">
+    <center>
+        <h1>Tipo Proveedor</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div class="search-container">
+        <form class="form-inline" asp-action="Index">
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </form>
+    </div>
+</div>
+<br />
+<!-- Tabla con clase de Bootstrap para alternar colores -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Tipo Proveedor</th>
+
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Tipo_Proveedor</td>
+
+                <td>
+                    <a asp-action="EditarTipo_Proveedor"
+                       asp-route-id_tipo_proveedor="@item.Id_Tipo_Proveedor"
+
+                       class="btn-editar">
+                        <i class="fa fa-pencil"></i>
+                        <i class="bi bi-pencil-square"></i> &nbsp; @* Editar *@
+                    </a> &nbsp;
+
+                    @*                     <a asp-action="Delete"
+                asp-route-id_alojamiento="@item.Id_Alojamiento"
+                asp-route-id_habitacion="@item.Id_Habitacion"
+                asp-route-id_idioma="@item.Id_Idioma"
+                asp-route-id_tipo_habitacion="@item.Id_Tipo_Habitacion"
+                asp-route-codigo="@item.Codigo"
+                asp-route-nombre="@item.Nombre"
+                asp-route-grupo="@item.Grupo"
+                asp-route-nota="@item.Nota"
+
+                class="btn-eliminar">
+                <i class="fa fa-trash"></i>
+                <i class="bi bi-trash3"></i> &nbsp;
+                </a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

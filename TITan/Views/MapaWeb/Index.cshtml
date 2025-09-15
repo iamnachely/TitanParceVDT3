@@ -1,0 +1,949 @@
+﻿@{
+    ViewData["Title"] = "Mapa Web de la HOME";
+}
+<link href="~/css/mapawebindex.css" rel="stylesheet" />
+<div class="tituloCircuito">
+    <center><h1>Mapa web de la HOME</h1></center>
+</div>
+<br />
+<br />
+
+<div class="css-form-container">
+    <div class="cssGeneral4">
+        <form asp-controller="MapaWeb" asp-action="Index" method="post" id="formCreate">
+            <div class="botones-mapaweb">
+                <button type="button" class="btn-contenedor" onclick="abrirModal('modalContenedor')">
+                    <i class="bi bi-menu-app m-2"></i> Agregar Contenedor
+                </button>
+                <button type="button" class="btn-zona" onclick="abrirModal('modalZona')">
+                    <i class="bi bi-geo-alt m-2"></i> Agregar Zona
+                </button>
+            </div>
+
+            <!-- Select tipo contenedor -->
+            <div class="tipo-contenedor-select">
+                <label for="selectContenedor" class="label-tipo">📦 Selecciona un Contenedor</label>
+                <select id="selectContenedor" class="select-tipo" onchange="mostrarFormularioPorContenedor()">
+                    <option value="">Seleccione un contenedor</option>
+                </select>
+            </div>
+
+            <!-- Formulario Home -->
+            <div id="form-home" class="form-tipo-contenedor" style="display:none">
+                <h5 class="tituloformulario">🏠 Contenedor Home</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-1">
+                        <label>Destino</label>
+                        <select id="idCiudadHome" class="form-select w-100" name="ciudades[]" multiple="multiple">
+                            <option value="">Seleccione una ciudad</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-1">
+                        <label>Posición</label>
+                        <input type="number" class="form-control" id="posicionHome" />
+                    </div>
+                    <div class="col-md-2 mb-1">
+                        <label>¿Oferta Especial?</label>
+                        <select class="form-select" id="ofertaEspecialHome">
+                            <option value="0">No</option>
+                            <option value="1">Sí</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-1">
+                        <label>Campaña</label>
+                        <select class="form-select" id="idCampanyaHome">
+                            <option value="">Seleccione una campaña</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-1">
+                        <label>Idioma</label>
+                        <select class="form-select" id="idIdiomaHome">
+                            <option value="">Seleccione un idioma</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-1">
+                        <label>Moneda</label>
+                        <select class="form-select" id="idMonedaHome">
+                            <option value="">Seleccione una moneda</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-1">
+                        <label>País</label>
+                        <input type="text" class="form-control" id="paisHome" list="listaPaises" placeholder="Escriba para buscar..." autocomplete="off">
+                        <datalist id="listaPaises"></datalist>
+                        <input type="hidden" id="idPaisHome" name="idPaisHome">
+                    </div>
+                    <div class="col-md-3 mb-1">
+                        <label>Origen</label>
+                        <select class="form-select" id="origenHome">
+                            <option value="">Seleccione un Origen</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn-guardar-mapa">
+                        <i class="bi bi-save2 me-2"></i>Guardar Contenedor Home
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Contenedor -->
+<div class="modal fade" id="modalContenedor" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="margin-top: 200px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">🧱 Nuevo Contenedor</h5>
+            </div><br />
+            <div class="modal-body">
+                <form id="formContenedor">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="nombre_contenedor">🏷️ Nombre</label>
+                            <input type="text" class="form-control" id="nombre_contenedor" name="Nombre" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="posicion_contenedor">📍 Posición</label>
+                            <input type="text" class="form-control" id="posicion_contenedor" name="Posicion" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="estado_contenedor">🔄 Estado</label>
+                            <select class="form-select" id="estado_contenedor" name="Estado">
+                                <option value="1">Activo</option>
+                                <option value="0">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-A" id="guardarContenedor">
+                            <i class="bi bi-plus-circle m-2"></i> Guardar Contenedor
+                        </button>
+                        <button type="button" class="btn btn-B" onclick="cerrarModal('modalContenedor')">
+                            <i class="bi bi-door-closed m-2"></i> Cerrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Zona -->
+<div class="modal fade" id="modalZona" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="margin-top: 200px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">📍 Nueva Zona</h5>
+            </div><br />
+            <div class="modal-body">
+                <form id="formZona">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="ciudad">🌆 Ciudad</label>
+                            <input type="text" class="form-control" id="ciudad" list="listaDestinos" placeholder="Escriba para buscar..." autocomplete="off">
+                            <datalist id="listaDestinos"></datalist>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_contenedor_zona">🧱 Contenedor</label>
+                            <select class="form-select" id="id_contenedor_zona">
+                                <option value="">Seleccione un contenedor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row" style="display: none;">
+                        <div class="col-md-6">
+                            <label for="id_ciudad">ID Ciudad</label>
+                            <input type="text" class="form-control" id="id_ciudad" disabled />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-A" id="guardarZona">
+                            <i class="bi bi-plus-circle m-2"></i> Guardar Zona
+                        </button>
+                        <button type="button" class="btn btn-B" onclick="cerrarModal('modalZona')">
+                            <i class="bi bi-door-closed m-2"></i> Cerrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    function abrirModal(id) {
+        if (id === 'modalZona') {
+            configurarBuscadorCiudades();
+            cargarContenedoresZona();
+        }
+        else if (id === 'modalContenedor') {
+            obtenerSiguientePosicion();
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById(id));
+        modal.show();
+    }
+
+    function cerrarModal(id) {
+        const modal = bootstrap.Modal.getInstance(document.getElementById(id));
+        if (modal) modal.hide();
+
+        // Elimina manualmente backdrop si queda atascado
+        document.body.classList.remove('modal-open');
+        const backdrop = document.querySelector('.modal-backdrop');
+        if (backdrop) backdrop.remove();
+    }
+
+    // Función para resetear todos los campos del formulario home
+    function resetHomeForm() {
+        const selectElements = ["idCiudadHome", "idIdiomaHome", "idMonedaHome", "origenHome", "idCampanyaHome"];
+        selectElements.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                if ($(element).hasClass('select2-hidden-accessible')) {
+                    $(element).val(null).trigger('change');
+                } else {
+                    element.selectedIndex = 0;
+                }
+            }
+        });
+
+        const inputElements = ["paisHome", "idPaisHome", "posicionHome"];
+        inputElements.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.value = "";
+            }
+        });
+
+        document.getElementById("ofertaEspecialHome").value = "0";
+    }
+
+    function resetForm(formId) {
+        const form = document.getElementById(formId);
+        form.reset();
+    }
+
+    // Cargar los contenedores
+    async function cargarContenedores() {
+        const response = await fetch('/MapaWeb/GetContenedoresActivo');
+        const contenedores = await response.json(); 
+        const select = document.getElementById("selectContenedor");
+
+        contenedores.forEach(c => {
+            const option = document.createElement("option");
+            option.value = c.IdContenedor;
+            option.text = c.nombre;
+            select.appendChild(option);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        cargarContenedores();
+    });
+
+    const mapaPaises = new Map(); 
+
+    // Corregir la configuración del buscador de países
+    function configurarBuscadorPaises() {
+        const paisInput = document.getElementById("paisHome");
+        const idPaisInput = document.getElementById("idPaisHome");
+        const datalist = document.getElementById("listaPaises");
+        const idIdiomaSelect = document.getElementById("idIdiomaHome");
+
+        // Limpiar valores
+        paisInput.value = "";
+        idPaisInput.value = "";
+        datalist.innerHTML = "";
+
+        // Configurar evento de búsqueda
+        paisInput.addEventListener("input", async function () {
+            const query = paisInput.value.trim();
+            // Buscar solo si hay al menos 2 caracteres
+            if (query.length >= 2) {
+                try {
+                    const response = await fetch(`/MapaWeb/GetPaisesBusqueda?search=${query}`);
+                    const paises = await response.json();
+                    datalist.innerHTML = "";
+                    mapaPaises.clear();
+
+                    paises.forEach(pais => {
+                        const option = document.createElement("option");
+                        option.value = pais.nombre; 
+                        option.setAttribute("data-id", pais.IdPais);
+                        option.setAttribute("data-idioma", pais.id_idioma);
+                        datalist.appendChild(option);
+
+                        // Guardar todos los datos del país
+                        mapaPaises.set(pais.nombre.toLowerCase(), {
+                            idPais: pais.IdPais,
+                            idIdioma: pais.id_idioma
+                        });
+                    });
+                } catch (error) {
+                    console.error("Error al buscar países:", error);
+                }
+            }
+        });
+
+        // Cuando se selecciona un país, actualizar los IDs y cargar orígenes
+        paisInput.addEventListener("change", function () {
+            const selectedValue = paisInput.value.toLowerCase();
+            const paisData = mapaPaises.get(selectedValue);
+
+            if (paisData) {
+                idPaisInput.value = paisData.idPais;
+                const idIdioma = idIdiomaSelect.value;
+                if (idIdioma) {
+                    cargarOrigenes(paisData.idPais, idIdioma);
+                }
+            } else {
+                idPaisInput.value = "";
+            }
+        });
+
+        // Añadir evento change al select de idioma para actualizar orígenes
+        idIdiomaSelect.addEventListener("change", function () {
+            const idPais = idPaisInput.value;
+            const idIdioma = idIdiomaSelect.value;
+            if (idPais && idIdioma) {
+                cargarOrigenes(idPais, idIdioma);
+            }
+        });
+    }
+
+    // Función para cargar orígenes basados en país e idioma
+    async function cargarOrigenes(idPais, idIdioma) {
+        try {
+            const response = await fetch(`/MapaWeb/GetOrigenes?idPais=${idPais}&idIdioma=${idIdioma}`);
+            const origenes = await response.json();
+
+            const selectOrigen = document.getElementById("origenHome");
+            if (selectOrigen) {
+                selectOrigen.innerHTML = '';
+
+                const defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.textContent = "Seleccione un origen";
+                selectOrigen.appendChild(defaultOption);
+
+                origenes.forEach(origen => {
+                    const option = document.createElement("option");
+                    option.value = origen.Nombre;
+                    option.textContent = origen.Nombre;
+                    selectOrigen.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error("Error al cargar orígenes:", error);
+        }
+    }
+
+    // Cargar idiomas para el formulario
+    async function cargarIdiomas() {
+        try {
+            const response = await fetch('/MapaWeb/GetIdiomas');
+            const idiomas = await response.json();
+            
+            const selectIdioma = document.getElementById("idIdiomaHome");
+            if (selectIdioma) {
+                selectIdioma.innerHTML = '<option value="">Seleccione un idioma</option>';
+                idiomas.forEach(idioma => {
+                    const option = document.createElement("option");
+                    option.value = idioma.IdIdioma;
+                    option.textContent = idioma.nombre;
+                    selectIdioma.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error("Error al cargar idiomas:", error);
+        }
+    }
+
+    // Cargar monedas para el formulario
+    async function cargarMonedas() {
+        try {
+            const response = await fetch('/MapaWeb/GetMonedas');
+            const monedas = await response.json();
+
+            const selectMoneda = document.getElementById("idMonedaHome");
+            if (selectMoneda) {
+                selectMoneda.innerHTML = '<option value="">Seleccione una moneda</option>';
+                monedas.forEach(moneda => {
+                    const option = document.createElement("option");
+                    option.value = moneda.IdMoneda;
+                    option.textContent = moneda.nombre;
+                    selectMoneda.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error("Error al cargar monedas:", error);
+        }
+    }
+
+    // Función para cargar campañas
+    async function cargarCampanyas(selectCampanyaId) {
+        try {
+            const campanyasRes = await fetch('/MapaWeb/GetCampanya');
+            const campanyas = await campanyasRes.json();
+
+            // Cargar Campañas
+            const selectCampanya = document.getElementById(selectCampanyaId);
+            if (selectCampanya) {
+                selectCampanya.innerHTML = '<option value="">Seleccione una campaña</option>';
+                campanyas.forEach(campana => {
+                    let option = document.createElement("option");
+                    option.value = campana.IdCampanya;
+                    option.textContent = campana.nombre;
+                    selectCampanya.appendChild(option);
+                });
+            }
+        } catch (error) {
+            console.error("Error al cargar campañas:", error);
+        }
+    }
+
+    // Modificar la función mostrarFormularioPorContenedor
+    function mostrarFormularioPorContenedor() {
+        const select = document.getElementById("selectContenedor");
+        const selectedOption = select.options[select.selectedIndex];
+        const nombreContenedor = selectedOption.text.trim().toLowerCase();
+        const idContenedor = select.value;
+
+        // Oculta todos los formularios
+        document.querySelectorAll(".form-tipo-contenedor").forEach(f => f.style.display = "none");
+
+        // Limpiar todos los campos del formulario
+        resetHomeForm();
+
+        if (idContenedor != "") {
+            // Mapeo de nombre de contenedor a filtro
+            const filtros = {
+                "caribe": 1,
+                "combinado": 4,
+                "circuito": 15
+            };
+
+            // Determinar el número máximo de ciudades basado en el tipo de contenedor
+            let maxCiudades = 1;
+            if (nombreContenedor === "combinado" || nombreContenedor === "circuito") {
+                maxCiudades = filtros[nombreContenedor] || 1;
+            }
+
+            // Cargar ciudades y campañas por separado
+            cargarCiudadesPorContenedor(parseInt(idContenedor), "idCiudadHome", maxCiudades);
+            cargarCampanyas("idCampanyaHome");
+            cargarIdiomas();
+            cargarMonedas();
+            configurarBuscadorPaises();
+
+            document.getElementById("form-home").style.display = "block";
+            obtenerSiguientePosicionHome(idContenedor, "ES");
+        }
+    }
+
+    document.getElementById("idIdiomaHome").addEventListener("change", function () {
+        const idContenedor = document.getElementById("selectContenedor").value;
+        const idIdioma = this.value;
+        if (idContenedor && idIdioma) {
+            obtenerSiguientePosicionHome(idContenedor, idIdioma);
+        }
+    });
+
+    // Función para obtener la siguiente posición disponible
+    async function obtenerSiguientePosicion() {
+        try {
+            const response = await fetch('/MapaWeb/GetSiguientePosicion');
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById('posicion_contenedor').value = data.posicion;
+            }
+        } catch (error) {
+            console.error("Error al obtener siguiente posición:", error);
+        }
+    }
+
+    // Insertar Contenedor
+    document.getElementById('formContenedor').addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const nombre = document.getElementById('nombre_contenedor').value;
+        const posicion = document.getElementById('posicion_contenedor').value;
+        const estado = document.getElementById('estado_contenedor').value;
+
+        // Validar si la posición ya está ocupada
+        const posicionValida = await validarPosicion(posicion);
+        if (!posicionValida) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Posición ocupada',
+                text: 'La posición ' + posicion + ' ya está siendo utilizada por otro contenedor.',
+                showCancelButton: true,
+                confirmButtonText: 'Usar siguiente disponible',
+                cancelButtonText: 'Editar manualmente',
+                customClass: {
+                    confirmButton: 'swal-gradient-button'
+                }
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    await obtenerSiguientePosicion();
+                }
+            });
+            return;
+        }
+
+        const data = {
+            Nombre: nombre,
+            Posicion: parseInt(posicion),
+            Estado: estado === '1'
+        };
+
+        try {
+            const response = await fetch('/MapaWeb/InsertarContenedor', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: result.message || 'El contenedor se ha guardado correctamente.',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+                cerrarModal('modalContenedor');
+                resetForm('formContenedor');
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'Hubo un problema al guardar el contenedor.',
+                    confirmButtonText: 'Aceptar',
+                    customClass: {
+                        confirmButton: 'swal-gradient-button'
+                    }
+                });
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    // Función para validar si una posición está disponible
+    async function validarPosicion(posicion) {
+        try {
+            const response = await fetch(`/MapaWeb/ValidarPosicion?posicion=${posicion}`);
+            const data = await response.json();
+            return data.disponible; // true si está disponible, false si ya está ocupada
+        } catch (error) {
+            console.error("Error al validar posición:", error);
+            return false; 
+        }
+    }
+
+    // Cargar contenedores
+    async function cargarContenedoresZona() {
+        try {
+            const response = await fetch('/MapaWeb/GetContenedoresActivo');
+            const contenedores = await response.json();
+
+            const contenedorSelect = document.getElementById('id_contenedor_zona');
+            contenedorSelect.innerHTML = '<option value="">Seleccione un contenedor</option>';
+
+            contenedores.forEach(contenedor => {
+                const option = document.createElement('option');
+                option.value = contenedor.IdContenedor;
+                option.textContent = contenedor.nombre;
+                contenedorSelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error("Error al cargar contenedores:", error);
+        }
+    }
+
+    // Guardar Zona
+    document.getElementById('formZona').addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const idCiudad = document.getElementById('id_ciudad').value;
+        const ciudadNombre = document.getElementById('ciudad').value;
+        const idContenedor = document.getElementById('id_contenedor_zona').value;
+
+        if (!idCiudad || !ciudadNombre || !idContenedor) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Campos incompletos',
+                text: 'Por favor, seleccione una ciudad y un contenedor',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                    confirmButton: 'swal-gradient-button'
+                }
+            });
+            return;
+        }
+
+        const zonaData = {
+            Nombre: ciudadNombre,
+            Id_Ciudad: parseInt(idCiudad),
+            Id_Contenedor: parseInt(idContenedor)
+        };
+
+        try {
+            const response = await fetch('/MapaWeb/InsertarZonaHome', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(zonaData),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: result.message || 'La zona se ha guardado correctamente.',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+                cerrarModal('modalZona');
+                resetForm('formZona');
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'Hubo un problema al guardar la zona.',
+                    confirmButtonText: 'Aceptar',
+                    customClass: {
+                        confirmButton: 'swal-gradient-button'
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('Error al guardar la zona:', error);
+        }
+    });
+
+    // Configurar el buscador de ciudades con datalist
+    function configurarBuscadorCiudades() {
+        const ciudadInput = document.getElementById("ciudad");
+        const idCiudadInput = document.getElementById("id_ciudad");
+        const datalist = document.getElementById("listaDestinos");
+
+        ciudadInput.value = "";
+        idCiudadInput.value = "";
+        datalist.innerHTML = "";
+
+        // Mapa para guardar la relación entre el texto visible y el ID
+        const mapaIdCiudades = new Map();
+
+        // Configurar evento de búsqueda
+        ciudadInput.addEventListener("input", async function () {
+            const query = ciudadInput.value.trim();
+
+            // Buscar solo si hay al menos 2 caracteres
+            if (query.length >= 2) {
+                try {
+                    const response = await fetch(`/MapaWeb/GetDestinos?search=${query}`);
+                    const destinos = await response.json();
+
+                    datalist.innerHTML = "";
+                    mapaIdCiudades.clear();
+
+                    destinos.forEach(destino => {
+                        const option = document.createElement("option");
+                        option.value = destino.IdDestino;
+                        datalist.appendChild(option);
+
+                        // Guardar la relación IdDestino -> IdCiudad
+                        mapaIdCiudades.set(destino.IdDestino, destino.IdCiudad);
+                    });
+                } catch (error) {
+                    console.error("Error al buscar ciudades:", error);
+                }
+            }
+        });
+
+        // Cuando se selecciona un destino, actualizar el ID de ciudad
+        ciudadInput.addEventListener("input", function () {
+            const selectedValue = ciudadInput.value;
+            if (mapaIdCiudades.has(selectedValue)) {
+                idCiudadInput.value = mapaIdCiudades.get(selectedValue);
+            } else {
+                idCiudadInput.value = "";
+            }
+        });
+    }
+
+    // Modificar la función para solo cargar ciudades y eliminar la carga de campañas
+    async function cargarCiudadesPorContenedor(idContenedor, selectCiudadId, maxCiudades = 1) {
+        try {
+            const ciudadesRes = await fetch(`/MapaWeb/GetCiudadesPorContenedor?idContenedor=${idContenedor}`);
+            const ciudades = await ciudadesRes.json();
+
+            const selectCiudad = document.getElementById(selectCiudadId);
+            if (selectCiudad) {
+                selectCiudad.innerHTML = '<option value="">Seleccione una ciudad</option>';
+                ciudades.forEach(ciudad => {
+                    let option = document.createElement("option");
+                    option.value = ciudad.nombre;
+                    option.textContent = ciudad.nombre;
+                    selectCiudad.appendChild(option);
+                });
+
+                // Mantener un registro del orden de las selecciones
+                let selectionOrder = [];
+
+                // Aplicar Select2 
+                if (maxCiudades) {
+                    $(selectCiudad).select2({
+                        placeholder: `Seleccione hasta ${maxCiudades} ciudad(es)`,
+                        allowClear: true,
+                        width: '100%',
+                        maximumSelectionLength: maxCiudades,
+                        language: {
+                            maximumSelected: function () {
+                                return `Solo puede seleccionar hasta ${maxCiudades} ciudad(es)`;
+                            }
+                        },
+                        // Importante: desactivar esta opción permite duplicados
+                        selectOnClose: false,
+                        // Permite seleccionar la misma opción varias veces
+                        multiple: true,
+                        tags: true,
+                        createTag: function (params) {
+                            // No crear nuevas etiquetas, solo permitir seleccionar de la lista
+                            return null;
+                        }
+                    });
+
+                    // Manejar nuevas selecciones
+                    $(selectCiudad).on('select2:select', function (e) {
+                        const option = e.params.data;
+                        const selectedValues = $(this).val() || [];
+
+                        // Agregar la nueva selección al final del registro de orden
+                        selectionOrder.push(option.id);
+
+                        // Contar cuántas veces aparece esta opción
+                        const availableOptions = $(this).find('option').filter(function () {
+                            return $(this).val() === option.id && !$(this).prop('selected');
+                        });
+
+                        // Si no hay opciones disponibles del mismo valor, creamos una nueva
+                        if (availableOptions.length === 0) {
+                            const newOption = new Option(option.text, option.id, false, false);
+                            $(this).append(newOption);
+                        }
+
+                        // Reordenar elementos visualmente en el orden de selección
+                        setTimeout(() => {
+                            const $selection = $(this).next('.select2-container').find('.select2-selection__rendered');
+                            const $choices = $selection.find('.select2-selection__choice');
+
+                            // Ordenar según el orden en que fueron seleccionados
+                            $choices.sort(function (a, b) {
+                                const textA = $(a).attr('title');
+                                const textB = $(b).attr('title');
+                                const indexA = selectionOrder.lastIndexOf(textA);
+                                const indexB = selectionOrder.lastIndexOf(textB);
+                                return indexA - indexB;
+                            });
+
+                            // Volver a adjuntar en el nuevo orden
+                            $choices.detach().appendTo($selection);
+                        }, 0);
+                    });
+
+                    // Manejar eliminación de selecciones
+                    $(selectCiudad).on('select2:unselect', function (e) {
+                        const removedValue = e.params.data.id;
+                        // Eliminar la opción del registro de orden
+                        selectionOrder = selectionOrder.filter(val => val !== removedValue);
+                    });
+
+                    $(selectCiudad).data("selectionOrder", selectionOrder);
+                }
+            }
+        } catch (error) {
+            console.error("Error al cargar ciudades:", error);
+        }
+    }
+
+    // Función para validar la posición ingresada
+    async function validarPosicionHome(idContenedor, posicion, idIdioma) {
+        try {
+            const response = await fetch(`/MapaWeb/ValidarPosicionHome?idContenedor=${idContenedor}&posicion=${posicion}&idIdioma=${idIdioma}`);
+            const data = await response.json();
+            return data.valida;
+        } catch (error) {
+            console.error("Error al validar posición:", error);
+            return false;
+        }
+    }
+
+    // Guardar Home Contenido
+    document.querySelector("#form-home .btn-guardar-mapa").addEventListener("click", async function () {
+        const idContenedor = document.getElementById("selectContenedor").value;
+        const idIdioma = document.getElementById("idIdiomaHome").value;
+        const idMoneda = document.getElementById("idMonedaHome").value;
+
+        const nombrePais = document.getElementById("paisHome").value.trim().toLowerCase();
+        const datosPais = mapaPaises.get(nombrePais);
+        const idPais = datosPais?.idPais || "";
+
+        const origen = document.getElementById("origenHome").value;
+        const posicion = document.getElementById('posicionHome').value;
+        const ofertaEspecial = document.getElementById('ofertaEspecialHome').value;
+        const idCampanya = document.getElementById('idCampanyaHome').value;
+
+        // Obtener las ciudades seleccionadas
+        const ciudadesSeleccionadas = $('#idCiudadHome').val() || [];
+        const destinos = $('#idCiudadHome').data("selectionOrder")?.join(" / ") || "";
+
+
+        // Validar que los campos requeridos no estén vacíos
+        if (!idContenedor || !idIdioma || !idMoneda || !idPais || !origen || !posicion || !idCampanya || ciudadesSeleccionadas.length === 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Campos incompletos',
+                text: 'Por favor, complete todos los campos antes de guardar.',
+                confirmButtonText: 'Aceptar',
+                customClass: {
+                    confirmButton: 'swal-gradient-button'
+                }
+            });
+            return;
+        }
+
+        // Validar si la posición está ocupada
+        const posicionValida = await validarPosicionHome(idContenedor, posicion, idIdioma);
+        if (!posicionValida) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Posición ocupada',
+                text: `La posición ${posicion} ya está ocupada.`,
+                showCancelButton: true,
+                confirmButtonText: 'Usar siguiente disponible',
+                cancelButtonText: 'Editar manualmente',
+                customClass: {
+                    confirmButton: 'swal-gradient-button'
+                }
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    await obtenerSiguientePosicionHome(idContenedor, idIdioma);
+                }
+            });
+            return;
+        }
+
+        const data = {
+            IdIdioma: idIdioma,
+            IdContenedor: parseInt(idContenedor),
+            IdCampanya: parseInt(idCampanya),
+            IdMoneda: idMoneda,
+            IdPaisOrigen: idPais,
+            Origen: origen,
+            IdDestino: destinos,
+            Posicion: parseInt(posicion),
+            OfertaEspecial: ofertaEspecial === "1",
+        };
+
+        try {
+            Swal.fire({
+                title: 'Guardando...',
+                html: 'Por favor, espera mientras se guarda el contenido.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            const response = await fetch('/MapaWeb/InsertarHomeContenido', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            Swal.close();
+
+            if (result.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: result.message || 'Home Contenido guardado correctamente.',
+                    showConfirmButton: false,
+                    timer: 2000
+                }).then(() => {
+                    const select = document.getElementById("selectContenedor");
+                    const selectedOption = select.options[select.selectedIndex];
+                    const nombreContenedor = selectedOption.text.trim().toLowerCase();
+
+                    const filtros = {
+                        "combinado": 4,
+                        "circuito": 15
+                    };
+
+                    let maxCiudades = 1;
+                    if (nombreContenedor === "combinado" || nombreContenedor === "circuito") {
+                        maxCiudades = filtros[nombreContenedor] || 1;
+                    }
+
+                    $('#idCiudadHome').val(null).trigger('change');
+                    cargarCiudadesPorContenedor(parseInt(idContenedor), "idCiudadHome", maxCiudades);
+                    obtenerSiguientePosicionHome(idContenedor, idIdioma);
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'Hubo un problema al guardar el home contenido.',
+                    confirmButtonText: 'Aceptar',
+                    customClass: {
+                        confirmButton: 'swal-gradient-button'
+                    }
+                });
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    // Obtener la siguiente posición libre
+    async function obtenerSiguientePosicionHome(idContenedor, idIdioma) {
+        try {
+            const response = await fetch(`/MapaWeb/GetSiguientePosicionHome?idContenedor=${idContenedor}&idIdioma=${idIdioma}`);
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById('posicionHome').value = data.posicion;
+            }
+        } catch (error) {
+            console.error("Error al obtener la siguiente posición disponible:", error);
+            return "";
+        }
+    }
+</script>

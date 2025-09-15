@@ -1,0 +1,292 @@
+﻿@model TITan.Models.JolideyViewModel
+
+<div class="titulo">
+    <center><h1>Integracion TravelPlan - PT</h1></center>
+</div>
+
+<div class="cssGeneral2">
+
+    <form asp-action="CrearServicioTralvePlanPT" method="post" asp-controller="JolideyPT">
+
+        <div class="container">
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <input type="hidden" id="dias" name="dias" />
+            <div class="row">
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        @*  <h4 class="text-center font-weight-bold">Selección de Rutas y Promociones</h4> *@
+                        <h4 class="text-center font-weight-bold">Gestión de ofertas TravelPlan.</h4>
+                    </div>
+                    <br />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-2">Origenes</label>
+                    @*@Html.DropDownList("origenes", null, "Seleciones los Origenes", htmlAttributes: new { @class = "form-control chosen-select", @multiple = "multiple" })*@
+                    @Html.ValidationMessageFor(model => model.origenes, "", new { @class = "text-danger" })
+
+                    <select id="origenes" name="origenes" class="form-control chosen-select">
+                        <option value="LCG,A Coruña / La Coruña">A Coruña / La Coruña</option>
+                        <option value="ALC,Alicante">Alicante</option>
+                        <option value="LEI,Almería">Almería</option>
+                        <option value="BJZ,Badajoz">Badajoz</option>
+                        <option value="BCN,Barcelona">Barcelona</option>
+                        <option value="BIO,Bilbao">Bilbao</option>
+                        <option value="RGS,Burgos">Burgos</option>
+                        <option value="IBZ,Ibiza">Ibiza</option>
+                        <option value="LPA,Las Palmas De Gran Canaria">Las Palmas De Gran Canaria</option>
+                        <option value="EAS,Donostia - San Sebastián">Donostia - San Sebastián</option>
+                        <option value="GRO,Girona">Girona</option>
+                        <option value="GRX,Granada">Granada</option>
+                        <option value="LEN,León">León</option>
+                        <option value="LIS,Lisboa">Lisboa</option>
+                        <option value="MAD,Madrid" selected>Madrid</option>
+                        <option value="RMU,Murcia">Murcia</option>
+                        <option value="MXP,Milán">Milán</option>
+                        <option value="AGP,Málaga">Málaga</option>
+                        <option value="OPO,Oporto">Oporto</option>
+                        <option value="PNA,Pamplona">Pamplona</option>
+                        <option value="PMI,Palma, Mallorca">Palma, Mallorca</option>
+                        <option value="SLM,Salamanca">Salamanca</option>
+                        <option value="SDR,Santander">Santander</option>
+                        <option value="SCQ,Santiago de Compostela">Santiago de Compostela</option>
+                        <option value="SVQ,Sevilla">Sevilla</option>
+                        <option value="FCO,Roma">Roma</option>
+                        <option value="TFN,Tenerife">Tenerife</option>
+                        <option value="VLC,Valencia">Valencia</option>
+                        <option value="VLL,Valladolid">Valladolid</option>
+                        <option value="VGO,Vigo">Vigo</option>
+                        <option value="ZAZ,Zaragoza">Zaragoza</option>
+                    </select>
+
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-2">Destinos</label>
+                    <select class="form-control chosen-select" name="Destinos" id="Destinos" onchange="mostrarAerolineas(this.value)">
+                        <option value=""></option>
+                        <optgroup label="Republica Dominicana">
+                            <option value="PUNTACANA">Punta Cana</option>
+                            <option value="ACHXA">Bayahibe</option>
+                            <option value="SDQ">Santo Domingo</option>
+                            <option value="MICHES">Miches</option>
+                        </optgroup>
+                        <optgroup label="México">
+                            <option value="CANCUN">Cancún</option>
+                            <option value="COMUJERESPYA">Isla Mujeres</option>
+                            <option value="RIV">Rivera Maya</option>
+                        </optgroup>
+                        <optgroup label="Cuba">
+                            <option value="CSTAMARIA">Cayo Santa Maria</option>
+                            <option value="HAV">La Habana</option>
+                            <option value="TRND">Trinidad </option>
+                            <option value="VARADERO">Varadero</option>
+                        </optgroup>
+                        <optgroup label="Cabo Verde">
+                            <option value="BJNEZ">Boa Vista</option>
+                            <option value="ISAL">Isla de Sal</option>
+                            <option value="MAURICIO">ISLA MAURICIO</option>
+                        </optgroup>
+
+                        <optgroup label="Islas Baleares">
+                            <option value="COMERCIAL41">FORMENTERA</option>
+                            <option value="COMERCIAL40">MALLORCA</option>
+                            <option value="COMERCIAL42">IBIZA</option>
+                            <option value="COMERCIAL43">MENORCA</option>
+                        </optgroup>
+                        <optgroup label="Islas Canarias">
+                            <option value="COMERCIAL75">FUERTEVENTURA</option>
+                            <option value="COMERCIAL76">Gran Canaria</option>
+                            <option value="COMERCIAL77">Lanzarote</option>
+                            <option value="COMERCIAL80">La Palma</option>
+                            <option value="COMERCIAL81">Tenerife</option>
+                        </optgroup>
+                        <optgroup label="Maldivas">
+                            <option value="MALDIVAS2">Maldivas</option>
+                        </optgroup>
+                        <optgroup label="Marruecos">
+                            <option value="SAI">Saidia</option>
+                        </optgroup>
+                        <optgroup label="Tunisia">
+                            <option value="CABGF">Djerba</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="col-12 contendorAerolinea d-none">
+                    <div class="col-md-6 mb-3">
+                        <label class="control-label col-md-2">Aerolinea</label>
+                        <select class="form-control" name="Aerolinea" id="Aerolinea">
+                            <option value=""></option>
+                            <option value="EP">Iberojet</option>
+                            <option value="UX">Air Europa</option>
+                        </select>
+
+                    </div>
+                    <div class="col-md-6 mb-3 d-none">
+                        <label class="control-label col-md-12">Tasa Aerolinea</label>
+                        <input type="number" class="TasaAerolina form-control" name="TasaAerolina" id="TasaAerolina" />
+                    </div>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="control-label col-md-2">Campañas</label>
+                    <select asp-for="id_campanya" asp-items="ViewBag.id_campanya" class="form-select">
+                    </select>
+                </div>
+                <div class="form-group w-100 ">
+                    <br />
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Ajustes de Estancia y Descuentos</h4>
+
+                    </div>
+                    <br />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-6">Descuento Agencias</label>
+                    @Html.EditorFor(model => model.DescuentoEX, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.DescuentoJoliday, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-6">Descuento TravelPlan</label>
+                    @Html.EditorFor(model => model.DescuentoJoliday, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.DescuentoJoliday, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6 mb-3 d-none">
+                    <label class="control-label col-md-6">Descuento Quelonia</label>
+                    @Html.EditorFor(model => model.DescuentoQuelonia, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.DescuentoQuelonia, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-6">Noches</label>
+                    @Html.EditorFor(model => model.Noches, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Noches, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="control-label col-md-6">Regimen</label>
+                    <select asp-for="id_regimen" asp-items="ViewBag.id_regimen" multiple class="form-select"></select>
+                    @Html.ValidationMessageFor(model => model.id_regimen, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group w-100 ">
+                    <br />
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Vigencia de la Oferta</h4>
+                    </div>
+                    <br />
+                </div>
+                <div class="col-md-6 mb-3" style="margin-bottom:8px;">
+                    <label class="control-label col-md-12">Fecha Inicio</label>
+                    <input type="date" class="form-control" id="FechaInicio" name="FechaInicio" onchange="fechasMes(this)" />
+                    @Html.ValidationMessageFor(model => model.FechaInicio, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="control-label col-md-12">Fecha Fin</label>
+                    <input type="date" class="form-control" id="FechaFin" name="FechaFin" />
+                    @Html.ValidationMessageFor(model => model.FechaFin, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Días Hábiles</h4>
+
+                    </div>
+
+                </div>
+                <div class="col-md-6 mt-4 mb-3">
+                    <label class="control-label col-md-12">Los días hábiles</label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="1" checked /> Lunes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="2" checked /> Martes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="3" checked /> Miercoles
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="4" checked /> Jueves
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="5" checked /> Viernes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="6" checked /> Sabado
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="0" checked /> Domingo
+                    </label>
+
+                </div>
+            </div>
+            <div class="col-md-6 mt-4 mb-3">
+                <label>Cantidad Habitación</label>
+                <input type="number" class="form-control" id="cantidadHabitaciones" name="cantidadHabitaciones" value="0" />
+            </div>
+            <div class="col-md-12 mb-3 d-flex justify-content-center mt-5">
+                <button type="submit" class="btn btn-success botonIntegracion">
+                    @*                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 3 3m0 0 3-3m-3 3v-7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg> *@
+                    Generar Oferta
+                </button>
+            </div>
+
+
+        </div>
+    </form>
+</div>
+
+
+<div class="container contenedor__spinner d-none">
+    <h1>Cargando Ofertas </h1>
+    <div class="spinner">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+
+</div>
+
+
+<script>
+    const fechasMes = (elemento) => {
+        let fecha = elemento.value;
+        let fechaRegreso = document.querySelector('#FechaFin');
+        fechaRegreso.value = fecha;
+    }
+
+    document.querySelector("Form").addEventListener("submit", e => {
+
+        e.preventDefault();
+        e.target.classList.add('d-none');
+        //document.querySelector("h2").classList.add('d-none');
+        document.querySelector(".contenedor__spinner").classList.remove('d-none');
+        document.querySelector(".contenedor__spinner").classList.add('d-flex');
+        let dias = document.querySelector('#dias');
+        let check = document.querySelectorAll('input[type="checkbox"]:checked')
+        check = Array.from(check);
+        dias.value = check.map(e => {
+
+            return e.value;
+        });
+
+        console.log(dias.value)
+        e.target.submit();
+
+    });
+
+
+
+
+    const mostrarAerolineas = (valor) => {
+        let contendorAerolinea = document.querySelector('.contendorAerolinea');
+
+        if (valor == "HAV" || valor == "VARADERO") {
+            if (contendorAerolinea.classList.contains('d-none')) {
+                contendorAerolinea.classList.remove('d-none');
+            }
+
+        } else {
+            contendorAerolinea.classList.add('d-none');
+            document.querySelector("#Aerolinea").value = "";
+            document.querySelector("#TasaAerolina").value = 0;
+        }
+    }
+</script>

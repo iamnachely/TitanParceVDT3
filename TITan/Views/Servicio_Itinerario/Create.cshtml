@@ -1,0 +1,213 @@
+﻿@model TITan.Models.Servicio_ItinerarioViewModel
+@{
+    ViewData["Title"] = "Crear Itinerario de Servicio";
+}
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Crear Itinerario de Servicio</h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label asp-for="Id_Servicio">Servicio</label>
+                    <select asp-for="Id_Servicio" class="form-control" asp-items="Model.Servicios">
+                        <option value="">Seleccione un Servicio</option>
+                    </select>
+                    <span asp-validation-for="Id_Servicio" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Segmento"></label>
+                    <input asp-for="Segmento" class="form-control" />
+                    <span asp-validation-for="Segmento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Id_Proveedor">Proveedor</label>
+                    <select asp-for="Id_Proveedor" class="form-control" asp-items="Model.Proveedores">
+                        <option value="">Seleccione un Proveedor</option>
+                    </select>
+                    <span asp-validation-for="Id_Proveedor" class="text-danger"></span>
+                </div>
+
+                <div class="form-group w-50">
+                    <label asp-for="Id_Idioma">Idioma</label>
+                    <select asp-for="Id_Idioma" class="form-control" asp-items="Model.Idiomas">
+                        <option value="">Seleccione un Idioma</option>
+                    </select>
+                    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Información de Origen</h4>
+
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Id_Estacion_Origen"> Estación Origen</label>
+                    <select asp-for="Id_Estacion_Origen" class="form-control" asp-items="Model.Estaciones">
+                        <option value="">Seleccione una Estación</option>
+                    </select>
+                    <span asp-validation-for="Id_Estacion_Origen" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Origen">Origen</label>
+                    <input asp-for="Origen" class="form-control" readonly />
+                    <span asp-validation-for="Origen" class="text-danger"></span>
+                </div>
+
+
+
+                <div class="form-group w-50">
+                    <label asp-for="Id_Pais_Origen">País Origen</label>
+                    <select asp-for="Id_Pais_Origen" class="form-control" asp-items="Model.Paises">
+                        <option value="">Seleccione un País de Origen</option>
+                    </select>
+                    <span asp-validation-for="Id_Pais_Origen" class="text-danger"></span>
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Información de Destino</h4>
+
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Id_Estacion_Destino"> Estación Destino</label>
+                    <select asp-for="Id_Estacion_Destino" class="form-control" asp-items="Model.Estaciones">
+                        <option value="">Seleccione una Estación de Destino</option>
+                    </select>
+                    <span asp-validation-for="Id_Estacion_Destino" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Id_Destino">Destino</label>
+                    <select asp-for="Id_Destino" class="form-control" asp-items="Model.Destinos">
+                        <option value="">Seleccione un Destino</option>
+                    </select>
+                    <span asp-validation-for="Id_Destino" class="text-danger"></span>
+                </div>
+
+
+
+                <div class="form-group w-50">
+                    <label asp-for="Id_Pais_Destino">Pais Destino</label>
+                    <select asp-for="Id_Pais_Destino" class="form-control" asp-items="Model.Paises">
+                        <option value="">Seleccione un País de Destino</option>
+                    </select>
+                    <span asp-validation-for="Id_Pais_Destino" class="text-danger"></span>
+                </div>
+
+
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Fechas y Horas</h4>
+
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Fecha_Salida"> Fecha Salida</label>
+                    <input asp-for="Fecha_Salida" type="date" class="form-control" />
+                    <span asp-validation-for="Fecha_Salida" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Hora_Salida">Hora Salida (formato de 24 horas)</label>
+                    <input asp-for="Hora_Salida" type="time" class="form-control" />
+                    <span asp-validation-for="Hora_Salida" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Fecha_Regreso">Fecha Regreso</label>
+                    <input asp-for="Fecha_Regreso" type="date" class="form-control" />
+                    <span asp-validation-for="Fecha_Regreso" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-col">
+                    <label asp-for="Hora_Regreso">Hora Regreso (formato de 24 horas)</label>
+                    <input asp-for="Hora_Regreso" type="time" class="form-control" />
+                    <span asp-validation-for="Hora_Regreso" class="text-danger"></span>
+                </div>
+
+
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold">Información de Vuelos</h4>
+                    
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Vuelo">Vuelos</label>
+                    <input asp-for="Vuelo" class="form-control" />
+                    <span asp-validation-for="Vuelo" class="text-danger"></span>
+                </div>
+                <div class="form-group form-col">
+                    <label asp-for="Clase"></label>
+                    <input asp-for="Clase" class="form-control" maxlength="1" />
+                    <span asp-validation-for="Clase" class="text-danger"></span>
+                </div>
+                <div class="form-group w-50">
+                    <label asp-for="Conexion">Conexión</label>
+                    <select asp-for="Conexion" class="form-control">
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+                    </select>
+                    <span asp-validation-for="Conexion" class="text-danger"></span>
+                </div>
+            </div>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach (var state in ViewData.ModelState)
+                        {
+                            foreach (var error in state.Value.Errors)
+                            {
+                                <li>Error en @state.Key: @error.ErrorMessage</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            }
+
+            <br />
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#Id_Estacion_Origen').change(function () {
+            var idEstacionOrigen = $(this).val();
+
+            if (idEstacionOrigen) {
+                $.ajax({
+                    url: '@Url.Action("ObtenerDestinoPorEstacion", "Servicio_Itinerario")',
+                    type: 'GET',
+                    data: { idEstacionOrigen: idEstacionOrigen },
+                    success: function (data) {
+                        $('#Origen').val(data); // Actualiza el campo Origen
+                    },
+                    error: function (xhr, status, error) {
+                        alert("Error al obtener el destino: " + xhr.responseText);
+                    }
+                });
+            } else {
+                $('#Origen').val(''); // Limpia el campo si no se selecciona ninguna estación
+            }
+        });
+    });
+</script>
+
+

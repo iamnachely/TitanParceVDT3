@@ -1,0 +1,150 @@
+﻿@using Common.Data.Entities
+@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<Usuario> SigningManager;
+@{
+    var HttpContext = Context;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ParceVDT</title>
+
+    <!-- Bootstrap + íconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Estilos del proyecto -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TITan.styles.css" asp-append-version="true" />
+</head>
+<body>
+@if (SigningManager.IsSignedIn(User))
+{
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-black border-bottom box-shadow mb-1">
+            <div class="container-fluid position-relative">
+
+                <!-- Menú lateral -->
+<div class="sidebar d-flex flex-column" id="sidebar">
+
+    <!-- Botón hamburguesa -->
+    <a href="javascript:void(0)" class="menu-toggle" onclick="toggleMenu()">
+        <i class="bi bi-list"></i> <span>TITan-ParceVDT</span>
+    </a>
+    <br />
+
+    <!-- Home -->
+    <a asp-area="" asp-controller="Home" asp-action="Index">
+        <i class="bi bi-house-door me-2"></i> <span>Home</span>
+    </a>
+    <br />
+
+    <!-- Herramientas -->
+<div class="dropdown">
+    <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#submenuHerramientas" aria-expanded="false">
+        <i class="bi bi-tools me-2"></i> <span>Herramientas</span>
+    </a>
+    <div class="collapse ps-4" id="submenuHerramientas">
+@*         <a asp-area="" asp-controller="Usuario" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-person-fill me-2"></i> Usuarios
+        </a> *@
+        <a asp-area="" asp-controller="Idioma" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-translate me-2"></i> Idiomas
+        </a>
+        <a asp-area="" asp-controller="Moneda" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-currency-exchange me-2"></i> Monedas
+        </a>
+        <a asp-area="" asp-controller="Estacion" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-airplane me-2"></i> Aeropuertos
+        </a>
+        <a asp-area="" asp-controller="Proveedor" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-truck me-2"></i> Proveedor
+        </a>
+        <a asp-area="" asp-controller="Destino" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-geo-alt-fill me-2"></i> Destino
+        </a>
+        <a asp-area="" asp-controller="Campanya" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-megaphone me-2"></i> Campañas
+        </a>
+        <a asp-area="" asp-controller="Tasa" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-percent me-2"></i> Tasas
+        </a>
+        <a asp-area="" asp-controller="Pais" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-globe me-2"></i> País
+        </a>
+        <a asp-area="" asp-controller="Alojamiento" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-building-fill-gear m-2"></i> Alojamientos
+        </a>
+        <a asp-area="" asp-controller="Alojamiento_Habitacion" asp-action="Index" class="d-block py-1 text-white">
+         <i class="bi bi-building-fill-add m-2"></i> Habitación
+        </a>
+
+@*        <a asp-area="" asp-controller="Alojamiento" asp-action="Index" class="d-block py-1 text-white">
+            <i class="bi bi-building-check me-2"></i> Hoteles
+        </a> *@
+    </div>
+</div>
+
+
+    <!-- Cargas -->
+    <div class="dropdown">
+        <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#submenuCargas" aria-expanded="false">
+            <i class="bi bi-upload me-2"></i> <span>Cargas</span>
+        </a>
+        <div class="collapse ps-4" id="submenuCargas">
+            <a asp-area="" asp-controller="Circuito" asp-action="Index" class="d-block py-1 text-white">
+                <i class="bi bi-diagram-3 me-2"></i> Circuitos
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Consultas -->
+    <div class="dropdown">
+        <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#submenuConsultas" aria-expanded="false">
+            <i class="bi bi-search me-2"></i> <span>Consultas</span>
+        </a>
+        <div class="collapse ps-4" id="submenuConsultas">
+            <a asp-area="" asp-controller="ConsultarOferta" asp-action="Index" class="d-block py-1 text-white">
+                <i class="bi bi-diagram-3-fill me-2"></i> Circuitos
+            </a>
+        </div>
+    </div>
+
+    <!-- Logout al final -->
+    <div class="mt-auto pt-4">
+        <a asp-area="" asp-controller="Auth" asp-action="Logout">
+            <i class="bi bi-box-arrow-right me-2"></i> <span>Logout</span>
+        </a>
+    </div>
+
+</div>
+
+            </div>
+        </nav>
+    </header>
+
+    <div class="content">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+}
+else
+{
+    <div class="container-fluid">
+        @RenderBody()
+    </div>
+}
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+<script></script>
+</body>
+</html>

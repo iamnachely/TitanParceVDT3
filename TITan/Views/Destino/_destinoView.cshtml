@@ -1,0 +1,72 @@
+﻿@model ICollection<TITan.Models.DestinoViewModel>
+
+<input type="hidden" name="[0].index" value="0" />
+<input type="hidden" name="[1].index" value="1" />
+<input type="hidden" name="[2].index" value="2" />
+<input type="hidden" name="[3].index" value="3" />
+<input type="hidden" name="[4].index" value="4" />
+<input type="hidden" name="[5].index" value="5" />
+<input type="hidden" name="[6].index" value="6" />
+
+<div class="col-12 col-md-5">
+    <label class="control-label">País</label>
+    <select name="[0].id_pais" id="[0].id_pais" asp-items="ViewBag.pais" class="form-select"></select>
+</div>
+
+<div class="col-12 col-md-5">
+    <label class="control-label">caratula</label>
+    <input type="file" name="[0].caratula" class="form-control" />
+</div>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">ES</legend>
+    <label for="destinoES" class="fw-bold">Destino</label>
+    <input type="text" name="[0].id_destino" id="[0].id_destino" class="form-control" />
+    <input type="text" name="[0].id_idioma" id="[0].id_idioma" value="ES" class="d-none" />
+</fieldset>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">PT</legend>
+    <label for="destinoPT" class="fw-bold">Destino</label>
+    <input type="text" name="[1].id_destino" id="[1].id_destino" class="form-control" />
+    <input type="text" name="[1].id_idioma" id="[1].id_idioma" value="PT" class="d-none" />
+</fieldset>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">FR</legend>
+    <label for="destinoFR" class="fw-bold">Destino</label>
+    <input type="text" name="[2].id_destino" id="[2].id_destino" class="form-control" />
+    <input type="text" name="[2].id_idioma" id="[2].id_idioma" value="FR" class="d-none" />
+</fieldset>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">IT</legend>
+    <label for="destinoIT" class="fw-bold">Destino</label>
+    <input type="text" name="[3].id_destino" id="[3].id_destino" class="form-control" />
+    <input type="text" name="[3].id_idioma" id="[3].id_idioma" value="IT" class="d-none" />
+</fieldset>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">US</legend>
+    <label for="destinoUS" class="fw-bold">Destino</label>
+    <input type="text" name="[4].id_destino" id="[4].id_destino" class="form-control" />
+    <input type="text" name="[4].id_idioma" id="[4].id_idioma" value="US" class="d-none" />
+</fieldset>
+
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">RO</legend>
+    <label for="destinoRO" class="fw-bold">Destino</label>
+    <input type="text" name="[5].id_destino" id="[5].id_destino" class="form-control" />
+    <input type="text" name="[5].id_idioma" id="[5].id_idioma" value="RO" class="d-none" />
+</fieldset>
+<fieldset class="rounded-3 p-3 col-12 col-md-5 me-2 ms-2 border">
+    <legend class="px-3 float-none w-auto">EX</legend>
+    <label for="destinoEX" class="fw-bold">Destino</label>
+    <input type="text" nname="[6].id_destino" id="[6].id_destino" class="form-control" />
+    <input type="text" name="[6].id_idioma" id="[6].id_idioma" value="EX" class="d-none" />
+</fieldset>
+
+<div class="form-group mt-5">
+    <input type="submit" value="Create" class="btn btn-success" />
+    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+</div>

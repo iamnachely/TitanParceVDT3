@@ -1,0 +1,167 @@
+﻿
+
+
+/* Estilos para Select2 */
+.select2-container--default .select2-selection--multiple,
+.select2-container--default .select2-selection--single {
+    padding: 3px !important;
+    border-radius: 10px !important;
+    border: 1px solid #ced4da !important;
+}
+
+/* Para que el contenedor tenga el mismo borde */
+.select2-container--default {
+    border-radius: 10px !important;
+}
+
+/* Estilos para el dropdown */
+.select2-dropdown {
+    border-radius: 10px !important;
+    overflow: hidden;
+    border: 1px solid #ced4da !important;
+}
+
+/* Estilos cuando select2 está enfocado */
+.select2-container--default.select2-container--focus .select2-selection--multiple,
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #68d6f9 !important;
+    box-shadow: 0 0 0 3px rgba(104, 214, 249, 0.3) !important;
+}
+
+.form-control {
+    padding: 6px !important;
+    border-radius: 10px !important;
+}
+
+.swal-gradient-button {
+    background: #4fc3f7 !important;
+    border: none;
+    color: white;
+}
+
+.botones-mapaweb {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-contenedor,
+.btn-zona {
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: white;
+    background-image: linear-gradient(white, white);
+    background-clip: padding-box, border-box;
+    background-origin: border-box;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2px solid transparent;
+}
+
+/* Estilo específico para cada botón */
+.btn-contenedor {
+    color: #68d6f9;
+    background-image: linear-gradient(white, white), linear-gradient(90deg, #a1e5fb, #68d6f9);
+}
+
+.btn-zona {
+    color: #9cafb7;
+    background-image: linear-gradient(white, white), linear-gradient(90deg, #bccbd2, #9cafb7);
+}
+
+/* Hover igual que el botón guardar */
+.btn-contenedor:hover {
+    color: white;
+    background-image: linear-gradient(90deg, #a1e5fb, #68d6f9);
+    background-clip: border-box;
+}
+
+.btn-zona:hover {
+    color: white;
+    background-image: linear-gradient(90deg, #bccbd2, #9cafb7);
+    background-clip: border-box;
+}
+
+/* Efecto de clic */
+.btn-contenedor:active,
+.btn-zona:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) inset;
+}
+
+.tipo-contenedor-select {
+    margin-top: 20px;
+    max-width: 300px;
+}
+/* Select*/
+.tipo-contenedor-select {
+    margin-top: 25px;
+    max-width: 320px;
+}
+
+.label-tipo {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #444;
+}
+
+.select-tipo {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    border: 2px solid #cce5ff;
+    color: #333;
+    font-size: 1rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+    .select-tipo:focus {
+        outline: none;
+        border-color: #68d6f9;
+        box-shadow: 0 0 0 3px rgba(104, 214, 249, 0.3);
+        background-color: #ffffff;
+    }
+
+    .select-tipo option {
+        background-color: #fff;
+        color: #333;
+        font-weight: 500;
+    }
+
+
+/*  Formularios */
+.form-tipo-contenedor {
+    background: #fefefe;
+    border: 2px solid #e0f3ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #3b82f6;
+    margin-bottom: 20px;
+}
+
+.form-tipo-contenedor label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-tipo-contenedor input,
+.form-tipo-contenedor select {
+    border-radius: 10px;
+}

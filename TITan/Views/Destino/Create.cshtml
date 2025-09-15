@@ -1,0 +1,15 @@
+﻿@model ICollection<TITan.Models.DestinoViewModel>
+
+<h4>Crear Destino</h4>
+<hr />
+<div class="row">
+    <div class="col-md-10">
+        <form asp-action="Create" class="row" onsubmit="crearDestino" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           @*  @await Html.PartialAsync("_destinoView") *@
+            <partial name="_destinoView" model="Model" />
+        </form>
+    </div>
+</div>
+
+

@@ -1,0 +1,18 @@
+﻿@model TITan.Models.TurismoViewModel
+
+<h1>Editar Turismo</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<form asp-action="EditarTurismo">
+    <partial name="_turismoView" model="Model" />
+    <div class="form-group mt-5">
+        <input type="submit" value="Editar" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </div>
+</form>

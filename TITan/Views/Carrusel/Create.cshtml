@@ -1,0 +1,536 @@
+﻿@model TITan.Models.CarruselViewModel
+
+@{
+    ViewData["Title"] = "Crear Carrusel";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <form method="post" enctype="multipart/form-data" id="formCrearCarrusel">
+            <input type="hidden" name="Formato" value="1" />
+
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">Cargar Slider Web</h4>
+                </div>
+                <br />
+            </div>
+            <div class="form-row">
+                <div class="col-md-3 form-col">
+                    <label class="control-label">Orden</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <input type="number" class="form-control input-orden" id="crearOrden" required />
+                        </div>
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-intercambiar" onclick="intercambiarOrden()">
+                                <i class="bi bi-arrow-left-right m-2"></i> Intercambiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group form-col">
+                    <label class="control-label">Orientación</label>
+                    <select class="form-control" id="crearOrientacion" required>
+                        <option value="H">Horizontal</option>
+                        <option value="V">Vertical</option>
+                    </select>
+                </div>
+                <div class="form-group form-col">
+                    <label class="control-label">Activo</label>
+                    <select class="form-control" id="crearActivo" required>
+                        <option value="true">Sí</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group w-100 ">
+                <br />
+                <div style="background-color: #d4edda; color: #155724; border-left: 5px solid #28a745; padding: 10px 15px; margin-top: 20px; border-radius: 5px; font-size: 16px;">
+                    ✅ <strong>Recordatorio:</strong> la imagen siempre debe de ser <code>.webp</code>
+                </div>
+               
+                <br />
+            </div>
+            <div class="form-group w-100 mt-3">
+                <div style="background-color: #fff3cd; color: #856404; border-left: 5px solid #ffc107; padding: 12px 15px; border-radius: 6px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                    <div>
+                        🧠 <strong>Consejo útil:</strong> si tu imagen pesa demasiado, puedes reducir su tamaño fácilmente antes de subirla.
+                    </div>
+                    <a href="https://www.iloveimg.com/compress-image" target="_blank" class="btn btn-warning btn-sm" style="font-weight: bold;">
+                        🌐 Comprimir imagen
+                    </a>
+                </div>
+            </div>
+
+            <br />
+            <br />
+            <div class="col-md-6 form-col">
+                <label class="control-label">Idioma</label>
+                <div class="input-group">
+                    <select class="form-control" id="crearIdioma">
+                        <option value="">Seleccione un idioma</option>
+                    </select>
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-intercambiar" onclick="agregarIdioma()">
+                            <i class="bi bi-plus-circle m-2"></i> Agregar idioma
+                        </button>
+                    </div>
+                </div>
+            </div>
+                <div id="contenedor-idiomas"></div>
+
+
+            <br /> <br />
+            <div class="d-flex mt-3">
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a href="/Carrusel/Index" class="btn btn-secondary ml-2">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){
+            var preview = document.getElementById('imagePreview');
+            preview.src = reader.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+    //Paraa Guardar
+        document.getElementById('formCrearCarrusel').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const orden = document.getElementById('crearOrden').value;
+        const orientacion = document.getElementById('crearOrientacion').value;
+        const activo = document.getElementById('crearActivo').value;
+
+        if (idiomasAgregados.length === 0) {
+            Swal.fire("Sin idiomas", "Debes agregar al menos un idioma.", "warning");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("Orden", orden);
+        formData.append("Orientacion", orientacion);
+        formData.append("Activo", activo);
+        formData.append("Formato", "1");
+
+
+        for (const idIdioma of idiomasAgregados) {
+            const contenedor = document.querySelector(`[data-idioma="${idIdioma}"]`);
+            const rutaInput = contenedor.querySelector(`input[name="rutas[${idIdioma}]"]`);
+            const archivoInput = contenedor.querySelector(`input[name="imagenes[${idIdioma}]"]`);
+
+            const ruta = rutaInput?.value;
+            const imagen = archivoInput?.files[0];
+
+            if (!ruta || !imagen) {
+                Swal.fire("Datos incompletos", `Faltan datos para el idioma: ${idIdioma}`, "warning");
+                return;
+            }
+
+            const extensionesPermitidas = ['jpg', 'jpeg', 'png', 'webp'];
+            const extension = ruta.split('.').pop().toLowerCase();
+            if (!extensionesPermitidas.includes(extension)) {
+                Swal.fire("Extensión no permitida", `La imagen del idioma ${idIdioma} no tiene un formato válido.`, "error");
+                return;
+            }
+
+            formData.append(`rutas[${idIdioma}]`, ruta);
+            formData.append(`imagenes[${idIdioma}]`, imagen);
+        }
+
+        const response = await fetch('/Carrusel/CrearCarruselConImagen', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            Swal.fire("✅ Carruseles creados", "Todos los idiomas se guardaron correctamente.", "success")
+                .then(() => window.location.href = "/Carrusel/Index");
+        } else {
+            Swal.fire("Error", result.message || "Algo salió mal.", "error");
+        }
+    });
+
+
+
+
+
+    //Ultimo id de orden
+        document.addEventListener("DOMContentLoaded", function () {
+        fetch('/Carrusel/ObtenerSiguienteOrden')
+            .then(response => {
+                if (!response.ok) throw new Error("Error al obtener el orden");
+                return response.json();
+            })
+            .then(data => {
+                if (data.siguienteOrden) {
+                    document.getElementById('crearOrden').value = data.siguienteOrden;
+                }
+            })
+            .catch(error => {
+                console.error('Error al cargar el siguiente orden:', error);
+            });
+    });
+    //intercambiar
+        function intercambiarOrden() {
+        const ordenActual = document.getElementById('crearOrden').value;
+        const ordenAnterior = parseInt(document.getElementById('crearOrden').getAttribute('data-orden-original')) || null;
+
+        fetch('/Carrusel/GetOrdenesOcupadas') // Este endpoint lo debes crear
+            .then(res => res.json())
+            .then(data => {
+                const opciones = data.map(o => `<option value="${o}">${o}</option>`).join('');
+
+                Swal.fire({
+                    title: 'Selecciona una posición a intercambiar',
+                    html:
+                        `<select id="ordenIntercambio" class="swal2-select">${opciones}</select>`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#3b82f6',
+                    cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Intercambiar',
+                    cancelButtonText: 'Cancelar',
+                    preConfirm: () => {
+                        const seleccionado = document.getElementById('ordenIntercambio').value;
+                        if (!seleccionado) {
+                            Swal.showValidationMessage('Debes seleccionar una posición');
+                        }
+                        return seleccionado;
+                    }
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        // Guardamos el orden original del nuevo carrusel
+                        const nuevoOrden = document.getElementById('crearOrden').value;
+
+                        // Asignamos al nuevo carrusel la posición seleccionada
+                        document.getElementById('crearOrden').value = result.value;
+
+                        // Opcional: Puedes enviar este dato al backend si quieres guardar el swap
+                        console.log(`Intercambiado: nuevo será ${result.value}, y el anterior estaba en ${nuevoOrden}`);
+                    }
+                });
+            });
+    }
+
+    //Para subir la imagen
+    const dropArea = document.getElementById('dropArea');
+    const inputFile = document.getElementById('crearImagen');
+    const imagePreview = document.getElementById('imagePreview');
+    const dropText = document.getElementById('dropText');
+
+    if (dropArea && inputFile) {
+        dropArea.addEventListener('click', () => inputFile.click());
+
+        dropArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            dropArea.classList.add('dragover');
+        });
+
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.classList.remove('dragover');
+        });
+
+        dropArea.addEventListener('drop', e => {
+            e.preventDefault();
+            dropArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                inputFile.files = e.dataTransfer.files;
+                mostrarPreview(inputFile.files[0]);
+            }
+        });
+
+        inputFile.addEventListener('change', () => {
+            if (inputFile.files.length > 0) {
+                mostrarPreview(inputFile.files[0]);
+            }
+        });
+    }
+
+
+    function mostrarPreview(file) {
+        if (!file || !imagePreview || !dropText) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            imagePreview.src = e.target.result;
+            imagePreview.style.display = 'block';
+            dropText.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    }
+
+
+
+    //ETAPA contenedor ruta e imagen asociados a un idioma
+    const idiomasAgregados = [];
+
+      document.addEventListener('DOMContentLoaded', () => {
+          cargarIdiomas();
+      });
+
+    async function cargarIdiomas() {
+        try {
+            const r = await fetch('/Carrusel/GetIdiomas');
+
+            if (!r.ok) {
+                throw new Error("❌ Error al llamar al endpoint de idiomas");
+            }
+
+            const data = await r.json();
+            console.log("✅ Idiomas recibidos:", data); // 🔍 Aquí verás si llegaron
+
+            const select = document.getElementById('crearIdioma');
+            select.innerHTML = '<option value="">Seleccione un idioma</option>';
+
+            if (!Array.isArray(data) || data.length === 0) {
+                console.warn("⚠️ No se recibieron idiomas válidos");
+                return;
+            }
+
+            data.forEach(i => {
+                const opt = document.createElement('option');
+                opt.value = i.id_idioma;
+                opt.text = i.nombre;
+                select.appendChild(opt);
+            });
+
+            console.log("🎯 Opciones insertadas en el select");
+
+        } catch (error) {
+            console.error("🔥 Error en cargarIdiomas:", error);
+        }
+    }
+
+
+    function agregarIdioma() {
+        const select = document.getElementById("crearIdioma");
+        const idIdioma = select.value;
+        const nombreIdioma = select.options[select.selectedIndex].text;
+
+        if (!idIdioma) return;
+
+        if (idiomasAgregados.includes(idIdioma)) {
+            alert("Este idioma ya ha sido agregado.");
+            return;
+        }
+
+        idiomasAgregados.push(idIdioma);
+
+        const contenedor = document.createElement("div");
+        contenedor.classList.add("mb-4", "border", "p-3", "rounded", "position-relative");
+        contenedor.setAttribute("data-idioma", idIdioma); // <- para poder eliminarlo
+
+    contenedor.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">${nombreIdioma}</h5>
+            <button type="button" class="btn btn-eliminar" onclick="eliminarIdioma('${idIdioma}', this)" title="Quitar idioma">
+                <i class="bi bi-trash-fill"></i>
+            </button>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group form-col">
+                <label class="control-label">Ruta (${nombreIdioma})</label>
+                <input type="text" class="form-control" name="rutas[${idIdioma}]" placeholder="nombre.webp" required />
+            </div>
+        </div>
+
+        <div class="form-group form-col">
+            <label class="control-label">Imagen (${nombreIdioma})</label>
+            <div class="drop-area" onclick="abrirInput(this)">
+                <span>Arrastra una imagen aquí o haz clic</span>
+                <input type="file" name="imagenes[${idIdioma}]" accept="image/*" required hidden onchange="mostrarPreview(this)" />
+                <img style="display:none; max-height: 150px; margin-top: 10px;" />
+            </div>
+        </div>
+    `;
+
+
+        document.getElementById("contenedor-idiomas").appendChild(contenedor);
+
+        // Eliminar del select
+        select.querySelector(`option[value="${idIdioma}"]`).remove();
+        select.selectedIndex = 0;
+    }
+
+        function eliminarIdioma(idIdioma, boton) {
+        // Eliminar del DOM
+        const contenedor = boton.closest('[data-idioma]');
+        contenedor.remove();
+
+        // Remover del array de idiomas agregados
+        const index = idiomasAgregados.indexOf(idIdioma);
+        if (index !== -1) {
+            idiomasAgregados.splice(index, 1);
+        }
+
+        // Devolver el idioma al select
+        const select = document.getElementById('crearIdioma');
+        const nuevaOpcion = document.createElement('option');
+        nuevaOpcion.value = idIdioma;
+        nuevaOpcion.text = contenedor.querySelector('h5').innerText.trim().replace("Quitar", "").trim();
+        select.appendChild(nuevaOpcion);
+    }
+
+
+      function abrirInput(dropArea) {
+          const input = dropArea.querySelector('input[type="file"]');
+          input.click();
+      }
+
+      function mostrarPreview(input) {
+          const img = input.parentElement.querySelector('img');
+          const file = input.files[0];
+          if (file) {
+              const reader = new FileReader();
+              reader.onload = () => {
+                  img.src = reader.result;
+                  img.style.display = "block";
+              };
+              reader.readAsDataURL(file);
+          }
+      }
+
+      //Filtrar origen, destino, camapaya y el precio minimo******************************************************************************
+
+
+
+
+
+
+
+        
+</script>
+
+<style>
+    .drop-area {
+        border: 2px dashed #3b82f6;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        background-color: #f9fafb;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        position: relative;
+    }
+
+        .drop-area.dragover {
+            background-color: #e0f2fe;
+            border-color: #2563eb;
+        }
+
+        .drop-area img {
+            max-width: 100%;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+    #dropText {
+        color: #555;
+        font-size: 14px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    .file-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed #007bff;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+
+        .file-upload:hover {
+            background-color: #e9ecef;
+            border-color: #0056b3;
+        }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-label {
+        font-size: 16px;
+        color: #007bff;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .preview-container {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .image-preview {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    /*Boton de agregar idioma e intercambiar*/
+    .input-orden {
+        width: 150px;
+    }
+
+    .btn-intercambiar {
+        color: white;
+        background: linear-gradient(90deg, #4cc3d8, #3b82f6);
+        border: 2px solid transparent;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+        font-weight: 500;
+        margin-left: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+        .btn-intercambiar:hover,
+        .btn-intercambiar:active {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.2);
+        }
+/*Boto de eliminar idioma*/
+    .btn-eliminar {
+        background: none;
+        border: none;
+        color: #dc3545; /* rojo elegante */
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+    }
+
+        .btn-eliminar:hover {
+            color: #a71d2a; /* rojo más oscuro al pasar */
+            transform: scale(1.1);
+        }
+
+
+</style>

@@ -1,0 +1,832 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.PaisViewModel>
+@{
+    ViewData["Title"] = "Países";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ENCABEZADO -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="page-title">
+                    <i class="bi bi-globe2"></i>
+                    Gestión de Países
+                </h1>
+                <p class="page-subtitle text-muted">Administra los países disponibles en el sistema</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="badge bg-primary fs-6">
+                    <i class="bi bi-list-ul"></i> Total: @Model.TotalItemCount
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTONES -->
+<div class="action-bar">
+    <div class="container-fluid d-flex gap-3">
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>&nbsp; Crear
+        </a>
+@*         <a asp-action="CreateManual" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>&nbsp; Crear en Idiomas
+        </a> *@
+    </div>
+</div>
+
+
+
+
+
+<!-- FILTROS -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <form asp-action="Index" method="get">
+            <div class="card shadow-lg p-4 border-0 bg-gradient rounded-4 position-relative overflow-hidden">
+                <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+                    <div class="bg-primary rounded-circle position-absolute" style="width: 120px; height: 120px; top: -60px; right: -60px;"></div>
+                    <div class="bg-info rounded-circle position-absolute" style="width: 80px; height: 80px; bottom: -40px; left: -40px;"></div>
+                </div>
+
+                <div class="position-relative">
+                    <h5 class="mb-4 text-primary fw-bold d-flex align-items-center">
+                        <span class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                            <i class="bi bi-funnel-fill text-primary"></i>
+                        </span>
+                        Filtrar Países
+                    </h5>
+
+                    <div class="row g-4 row-cols-1 row-cols-md-3">
+                        <!-- ID País -->
+                        <div class="col">
+                            <div class="form-floating">
+                                <select id="idPais" name="idPais" class="form-select form-select-lg border-2 shadow-sm">
+                                    <option value=""> </option>
+                                    @if (!string.IsNullOrEmpty(ViewBag.IdPais))
+                                    {
+                                        <option selected>@ViewBag.IdPais</option>
+                                    }
+                                </select>
+                                <label for="idPais">ID País</label>
+                            </div>
+                        </div>
+
+                        <!-- Nombre -->
+                        <div class="col">
+                            <div class="form-floating">
+                                <select id="nombre" name="nombre" class="form-select form-select-lg border-2 shadow-sm">
+                                    <option value=""> </option>
+                                    @if (!string.IsNullOrEmpty(ViewBag.Nombre))
+                                    {
+                                        <option selected>@ViewBag.Nombre</option>
+                                    }
+                                </select>
+                                <label for="nombre">Nombre</label>
+                            </div>
+                        </div>
+
+                        <!-- Continente -->
+                        <div class="col">
+                            <div class="form-floating">
+                                <select id="continente" name="continente" class="form-select form-select-lg border-2 shadow-sm">
+                                    <option value=""> </option>
+                                    @if (!string.IsNullOrEmpty(ViewBag.Continente))
+                                    {
+                                        <option selected>@ViewBag.Continente</option>
+                                    }
+                                </select>
+                                <label for="continente">Nombre Continente</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-center gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg fw-bold text-uppercase">
+                            <i class="bi bi-search me-2"></i> Buscar
+                        </button>
+                        <a href="@Url.Action("Index", "Pais")" class="btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill shadow-sm fw-bold text-uppercase">
+                            <i class="bi bi-arrow-clockwise me-2"></i> Limpiar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- RESULTADOS -->
+<div class="container-fluid content-section">
+    @if (Model.Any())
+    {
+        <div class="results-info">
+            <small class="text-muted">Mostrando @Model.FirstItemOnPage - @Model.LastItemOnPage de @Model.TotalItemCount países</small>
+        </div>
+
+        <div class="card table-card">
+            <table class="table table-hover mb-0">
+                <thead class="table-header">
+                    <tr>
+                        <th>Código</th>
+                        <th>Idioma</th>
+                        <th>Continente</th>
+                        <th>Nombre</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-id-pais="@item.Id_Pais" data-id-idioma="@item.Id_Idioma">
+                            <td>@item.Id_Pais</td>
+                            <td>@item.Id_Idioma</td>
+                            <td class="col-continente">@item.Nombre_Continente</td>
+                            <td class="col-nombre">@item.Nombre</td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-info btn-sm shadow-sm rounded-circle" onclick="abrirModalEditar('@item.Id_Pais', '@item.Id_Idioma', '@item.Nombre_Continente', '@item.Nombre')" title="Editar">
+                                        <i class="bi bi-pencil-fill fs-6"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm shadow-sm rounded-circle" onclick="confirmarEliminarPais('@item.Id_Pais', '@item.Id_Idioma')" title="Eliminar">
+                                        <i class="bi bi-trash-fill fs-6"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-wrapper mt-3">
+            @await Html.PartialAsync("_paginacion", Model)
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center p-5">
+            <i class="bi bi-globe2 fs-1 text-primary"></i>
+            <h3 class="mt-3">No hay países registrados</h3>
+            <p class="text-muted">Haz clic en el botón para agregar un nuevo país al sistema</p>
+            <a asp-action="Create" class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle"></i> Crear País
+            </a>
+        </div>
+    }
+</div>
+
+<!-- MODAL (NO MODIFICADO) -->
+@* Tu modal permanece intacto *@
+
+
+<div class="modal fade" id="modalEditarPais" tabindex="-1" aria-labelledby="modalEditarPaisLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalEditarPaisLabel">🌍 Editar País</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <form id="formEditarPais">
+                <div class="modal-body">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Código del País</label>
+                            <input type="text" class="form-control" id="editIdPais" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código del Idioma</label>
+                            <input type="text" class="form-control" id="editIdIdioma" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Continente</label>
+                            <input type="text" class="form-control" id="editNombreContinente">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre del País</label>
+                            <input type="text" class="form-control" id="editNombrePais">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i>Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-floppy m-2"></i>Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+      function abrirModalEditar(idPais, idIdioma, nombreContinente, nombrePais) {
+        document.getElementById('editIdPais').value = idPais;
+        document.getElementById('editIdIdioma').value = idIdioma;
+        document.getElementById('editNombreContinente').value = nombreContinente;
+        document.getElementById('editNombrePais').value = nombrePais;
+
+        const modalElement = document.getElementById('modalEditarPais');
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        modal.show();
+    }
+
+    document.getElementById('formEditarPais').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const idPais = document.getElementById('editIdPais').value;
+        const idIdioma = document.getElementById('editIdIdioma').value;
+        const nombreContinente = document.getElementById('editNombreContinente').value;
+        const nombrePais = document.getElementById('editNombrePais').value;
+
+        const data = {
+            Id_Pais: idPais,
+            Id_Idioma: idIdioma,
+            Nombre_Continente: nombreContinente,
+            Nombre: nombrePais
+        };
+
+        try {
+            const response = await fetch('/Pais/EditarPais', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                // ✅ Actualiza directamente la fila en la tabla
+                const fila = document.querySelector(`tr[data-id-pais="${idPais}"][data-id-idioma="${idIdioma}"]`);
+                if (fila) {
+                    fila.querySelector('.col-continente').textContent = nombreContinente;
+                    fila.querySelector('.col-nombre').textContent = nombrePais;
+                }
+
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Éxito!',
+                    text: 'País actualizado correctamente.',
+                    confirmButtonColor: '#3b82f6',
+
+                });
+
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalEditarPais'));
+                modal.hide();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'No se pudo actualizar el país.',
+                    confirmButtonColor: '#d33'
+                });
+            }
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Ocurrió un error al guardar los cambios.',
+                confirmButtonColor: '#d33'
+            });
+            console.error('Error al actualizar país:', error);
+        }
+    });
+
+    /*Para eliminar */
+       function confirmarEliminarPais(idPais, idIdioma) {
+        Swal.fire({
+            title: '¿Estás segura?',
+            text: `Esto eliminará el país ${idPais} (${idIdioma}).`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                eliminarPais(idPais, idIdioma);
+            }
+        });
+    }
+
+    async function eliminarPais(idPais, idIdioma) {
+        try {
+            const response = await fetch('/Pais/EliminarPais', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ Id_Pais: idPais, Id_Idioma: idIdioma })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                const fila = document.querySelector(`tr[data-id-pais="${idPais}"][data-id-idioma="${idIdioma}"]`);
+                if (fila) fila.remove();
+
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Eliminado!',
+                    text: 'El país fue eliminado correctamente.',
+                    confirmButtonColor: '#3b82f6',
+
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: result.message || 'No se pudo eliminar el país.',
+                    confirmButtonColor: '#d33'
+                });
+            }
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Ocurrió un error al intentar eliminar.',
+                confirmButtonColor: '#d33'
+            });
+            console.error('Error al eliminar país:', error);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    new TomSelect("#idPais", {
+    create: false,
+    persist: false,
+    allowEmptyOption: true,
+    valueField: "value",
+    labelField: "text",
+    searchField: "text",
+    load: function (query, callback) {
+        if (!query.length) return callback();
+        fetch(`/Pais/BuscarIdPais?term=${encodeURIComponent(query)}`)
+            .then(res => res.json())
+            .then(callback)
+            .catch(() => callback());
+    }
+});
+
+new TomSelect("#nombre", {
+    create: false,
+    persist: false,
+    allowEmptyOption: true,
+    valueField: "value",
+    labelField: "text",
+    searchField: "text",
+    load: function (query, callback) {
+        if (!query.length) return callback();
+        fetch(`/Pais/BuscarNombre?term=${encodeURIComponent(query)}`)
+            .then(res => res.json())
+            .then(callback)
+            .catch(() => callback());
+    }
+});
+
+new TomSelect("#continente", {
+    create: false,
+    persist: false,
+    allowEmptyOption: true,
+    valueField: "value",
+    labelField: "text",
+    searchField: "text",
+    load: function (query, callback) {
+        if (!query.length) return callback();
+        fetch(`/Pais/BuscarContinente?term=${encodeURIComponent(query)}`)
+            .then(res => res.json())
+            .then(callback)
+            .catch(() => callback());
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+<style>
+    /* Estilos del header */
+    .page-header {
+        background: linear-gradient(135deg, #81d4fa 0%, #4fc3f7 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(129, 212, 250, 0.3);
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+    }
+
+    .badge {
+        padding: 0.75rem 1.5rem;
+        border-radius: 2rem;
+    }
+
+    /* Barra de acciones */
+    .action-bar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        margin-bottom: 1rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 2px 10px rgba(79, 195, 247, 0.1);
+    }
+
+    /* Botones principales */
+    .btn-primary {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(79, 195, 247, 0.5);
+            background: linear-gradient(135deg, #29b6f6 0%, #03a9f4 100%);
+        }
+
+    /* Card de filtros */
+    .card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(79, 195, 247, 0.15);
+    }
+
+    .bg-gradient {
+        background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+    }
+
+    /* Formularios */
+    .form-floating .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 1rem 0.75rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-floating .form-control:focus {
+            border-color: #4fc3f7;
+            box-shadow: 0 0 0 0.25rem rgba(79, 195, 247, 0.25);
+        }
+
+    .form-floating label {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Botones de búsqueda */
+    .btn-lg.rounded-pill {
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #6c757d;
+        color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    /* Tabla */
+    .content-section {
+        padding: 1rem 0;
+    }
+
+    .results-info {
+        margin-bottom: 1rem;
+        padding: 0 1rem;
+    }
+
+    .table-card {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(79, 195, 247, 0.15);
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        color: white;
+    }
+
+        .table-header th {
+            border: none;
+            padding: 1.25rem 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: rgba(79, 195, 247, 0.08);
+            transform: scale(1.01);
+        }
+
+    .table tbody td {
+        padding: 1.25rem 1rem;
+        vertical-align: middle;
+        border-color: #f8f9fa;
+    }
+
+    /* Botones de acción */
+    .btn-group .btn {
+        width: 38px;
+        height: 38px;
+        transition: all 0.2s ease-in-out;
+        margin: 0 2px;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #4fc3f7;
+        color: white;
+        border-color: #4fc3f7;
+        transform: scale(1.1);
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+        border-color: #dc3545;
+        transform: scale(1.1);
+    }
+
+    .btn .bi {
+        margin: 0;
+    }
+
+    /* Estado vacío */
+    .empty-state {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(79, 195, 247, 0.15);
+        margin: 2rem 0;
+    }
+
+        .empty-state i {
+            color: #4fc3f7;
+            margin-bottom: 1rem;
+        }
+
+    /* Paginación */
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    /* Alertas */
+    .alert-danger {
+        background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        border: 1px solid #f44336;
+        color: #c62828;
+        border-radius: 10px;
+        padding: 0.75rem;
+        margin: 0.5rem 0;
+    }
+
+    /* Animaciones */
+ 
+
+    .page-header, .action-bar, .card, .table-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Responsive */
+
+
+    /* SweetAlert personalización */
+    .swal2-border-radius {
+        border-radius: 15px !important;
+    }
+
+    .swal2-popup {
+        box-shadow: 0 15px 35px rgba(79, 195, 247, 0.3) !important;
+    }
+
+
+    /*********************** Modal de Detalles ***********************/
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    #modalDestino .form-control,
+    #modalDestino .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #dbeafe;
+        transition: box-shadow 0.3s ease;
+    }
+
+        #modalDestino .form-control:focus,
+        #modalDestino .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    .btn-cancelar-destino {
+        background-color: #e2e8f0;
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+</style>

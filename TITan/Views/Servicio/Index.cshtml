@@ -1,0 +1,86 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.ServicioViewModel>
+@{
+    ViewData["Title"] = "Servicio";
+}
+
+
+<div class="titulo">
+    <center>
+        <h1>Servicios</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear Servicios
+    </a>
+    <div class="search-container">
+        <form class="form-inline" asp-action="Index">
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </form>
+    </div>
+</div>
+<br />
+@* <div class="table-container"> *@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Servicios</th>
+            <th>Tipo Servicio</th>
+            <th>Idioma</th>
+            <th>Moneda</th>
+            <th>Campaña</th>
+            <th>Proveedor</th>
+                <th >Apertura</th>
+            <th>Usuario</th>
+            <th>Precio Base</th>
+            <th>Descuento</th>
+                <th >Precio mas o menos</th>
+          
+            <th>Nota</th>
+            <th>Noches</th>
+            <th>Código</th>
+                <th>Baja</th>
+                <th >Nombre</th>
+            <th>Activo</th>      
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Servicio</td>
+                <td>@item.Id_Tipo_Servicio</td>
+                <td>@item.Id_Idioma</td>
+                <td>@item.Id_Moneda</td>
+                <td>@item.Id_Campanya</td>
+                <td>@item.Id_Proveedor</td>
+                <td>@item.Apertura.ToString("dd/MM/yyyy")</td>
+                <td>@item.Usuario</td>
+                <td>@item.Precio_Base</td>
+                <td>@item.Descuento</td>
+                <td>@item.Precio_Mas_Menos</td>
+                @* <td>@item.Ajuste</td> *@
+                <td>@item.Nota</td>
+                <td>@item.Noches</td>
+                <td>@item.Codigo</td>
+                <td>@item.Baja.ToString("dd/MM/yyyy")</td>
+                <td>@item.Nombre</td>
+                <td>@item.Activo</td>               
+                <td>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@* </div> *@
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

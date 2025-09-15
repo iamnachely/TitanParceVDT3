@@ -1,0 +1,1947 @@
+﻿@model IEnumerable<TITan.Models.CircuitoIndexRow>
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Circuitos";
+}
+
+
+<link href="~/css/mapawebindex.css" rel="stylesheet" />
+<div class="tituloCircuito">
+    <center><h1>Cargar Circuitos</h1></center>
+</div>
+<br />
+<br />
+
+<div class="css-form-container">
+    <div class="cssGeneral4">
+        <form method="post" enctype="multipart/form-data" action="/Circuito/Create">
+            <div class="botones-mapaweb">
+                <div class="grupo-izquierdo">
+                    <button type="button" class="btn-zona" onclick="abrirModal('modalCircuitoMasivoAvanzado')">
+                        Crear Circuito (2 pasos)
+                    </button>
+                </div>
+                <button type="button" class="btn-contenedor" onclick="window.location.href='/CargarCircuito/Index'">
+                    <i class="bi bi-check-circle m-2"></i> Cargar Circuito
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+<br />
+
+
+<div class="page-header">
+    <h2 class="m-0">Circuitos creados</h2>
+    <div>Resumen por <strong>id</strong> y sus idiomas</div>
+</div>
+
+@Html.AntiForgeryToken()
+<table class="tabla-circuitos">
+    <thead>
+        <tr>
+            <th style="width:35%">Circuitos Creados (id)</th>
+            <th>Idiomas</th>
+            <th style="width:20%">Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var row in Model)
+            {
+                var idiomas = (row.Idiomas ?? string.Empty)
+                .Split(',', System.StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim())
+                .ToArray();
+                <tr>
+                    <td><strong>@row.Id</strong></td>
+                    <td>
+                        @if (idiomas.Length == 0)
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                        else
+                        {
+                            foreach (var lang in idiomas)
+                            {
+
+                                <span class="badge-idioma">@lang</span>
+                            }
+                        }
+                    </td>
+                    <td class="acciones">
+                       @*  <a class="btn btn-sm btn-primary" href="@Url.Action("Editar", "Circuito", new { id = row.Id })">Editar</a> *@
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="verDetalles('@row.Id')">Detalles</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="eliminarCircuito('@row.Id')">Eliminar</button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="3" class="text-center text-muted">Sin datos</td></tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modalCircuito" tabindex="-1" aria-labelledby="modalCircuitoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">🗺️ Crear Circuito</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" action="/Circuito/Create">
+                <div class="modal-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">📛 Nombre del Circuito</label>
+                            <input type="text" name="Nombre_Circuito" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">🌐 Idioma</label>
+                            <select name="Id_Idioma" id="id_idioma" class="form-select" required>
+                                <option value="">-- Selecciona idioma --</option>
+                                <option value="ES">ESPAÑOL</option>
+                                <option value="EX">EXCLUSIVO</option>
+                                <option value="FR">FRANCÉS</option>
+                                <option value="US">INGLÉS</option>
+                                <option value="IT">ITALIANO</option>
+                                <option value="PT">PORTUGUÉS</option>
+                                <option value="RO">RUMANO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Proveedor -->
+                    <div class="mb-3">
+                        <label class="form-label text-primary">🧾 Proveedor (Tour Operador)</label>
+                        <select id="id_proveedor" name="Id_Proveedor" class="form-control">
+                            <!-- Se carga con JS TomSelect -->
+                        </select>
+                    </div>
+
+                    <!-- Noches -->
+                    <div class="mb-3">
+                        <label class="form-label text-primary">🌙 Noches</label>
+                        <input type="number" name="Noches" class="form-control" min="1" />
+                    </div>
+
+                    <!-- Itinerario -->
+                    <div class="table-responsive">
+                        <div class="mb-3">
+                            <label class="form-label">🗒️ Itinerario</label>
+                            <textarea name="Itinerario" class="form-control" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Imagen -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">🖼️ Nombre de la Imagen</label>
+                            <input type="text" name="Caratula" class="form-control" placeholder="ej: circuito123.jpg"  />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">📤 Subir Imagen</label>
+                            <input type="file" name="ArchivoImagen" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i> Cerrar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-floppy m-2"></i> Guardar
+                    </button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCircuitoAlojamiento" tabindex="-1" aria-labelledby="modalCircuitoAlojamientoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">🏨 Agregar Circuito Destino</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" action="/Circuito/CreateMultiple">
+
+                <div class="modal-body">
+
+                    <!-- Select: Nombre del Circuito -->
+                    <div class="mb-3">
+                        <label class="form-label">📛 Nombre del Circuito</label>
+                        <select id="nombre_circuito" name="Nombre_Circuito" class="form-select" required></select>
+                    </div>
+
+                    <!-- Campo oculto: idioma del circuito -->
+                    <input type="hidden" name="Id_Idioma" id="idioma_circuito" />
+
+                    <!-- Select: País -->
+                    <div class="mb-3">
+                        <label class="form-label">🌍 País</label>
+                        <select id="id_pais" name="Id_Pais" class="form-select" required></select>
+                    </div>
+
+                    <!-- Select múltiple: Destinos -->
+                    <div class="mb-3">
+                        <label class="form-label">🗺️ Destinos (idioma ES)</label>
+                        <select id="destinos_multiple" name="Id_Destinos[]" multiple required></select>
+
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle m-2"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-check-circle m-2"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+
+<!-- MODAL EDITAR CIRCUITO DESTINO -->
+<div class="modal fade" id="modalEditarCircuitoDestino" tabindex="-1" aria-labelledby="modalEditarCircuitoDestinoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <form method="post" asp-action="ActualizarCircuitoDestino" asp-controller="Circuito">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">✏️ Editar Circuito Destino</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="nombre_circuito" id="edit2_nombre_circuito" />
+                    <input type="hidden" name="id_idioma" id="edit2_id_idioma" />
+                    <div class="mb-3">
+                        <label>Destino</label>
+                        <select name="id_destino" id="edit2_id_destino" class="form-select" required></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>País</label>
+                        <select name="id_pais" id="edit2_id_pais" class="form-select" required></select>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+
+
+<!-- MODAL EDITAR CIRCUITO -->
+<div class="modal fade" id="modalEditarCircuito" tabindex="-1" aria-labelledby="modalEditarCircuitoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <form method="post" asp-action="ActualizarCircuito" asp-controller="Circuito">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">✏️ Editar Circuito</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="nombre_circuito" id="edit_nombre_circuito" />
+                    <input type="hidden" name="id_idioma" id="edit_id_idioma" />
+
+                    <div class="mb-3">
+                        <label>Proveedor</label>
+                        <select name="id_proveedor" id="edit_id_proveedor" class="form-select" required></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Noches</label>
+                        <input type="number" class="form-control" name="noches" id="edit_noches" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Carátula</label>
+                        <input type="text" class="form-control" name="caratula" id="edit_caratula" />
+                    </div>
+                    <div class="table-responsive">
+                    <div class="mb-3">
+                        <label>Itinerario</label>
+                        <textarea class="form-control" name="itinerario" id="edit_itinerario" rows="3"></textarea>
+                    </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modalCircuitoMasivo" tabindex="-1" aria-labelledby="modalCircuitoMasivoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">🌍 Crear Circuito en 7 Idiomas</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" asp-controller="Circuito" asp-action="CreateMasivo">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+
+                    <!-- Campos comunes -->
+                    <div class="row mb-6">
+                        <div class="mb-3">
+                            <label class="form-label text-primary">🧾 Proveedor (Tour Operador)</label>
+                            <select id="id_proveedor_masivo" name="Id_Proveedor" class="form-control"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">🌙 Noches</label>
+                            <input type="number" name="Noches" class="form-control" min="1" required />
+                        </div>
+                    </div>
+
+                    <!-- Imagen -->
+@*                     <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">🖼️ Nombre de la Imagen</label>
+                            <input type="text" name="Caratula" class="form-control" placeholder="ej: circuito123.jpg" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">📤 Subir Imagen</label>
+                            <input type="file" name="ArchivoImagen" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                        </div>
+                    </div> *@
+
+                    <!-- Tabs de idiomas -->
+                    <ul class="nav nav-tabs mt-4" role="tablist">
+                        @foreach (var idioma in new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" })
+                        {
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(idioma == "ES" ? "active" : "")" data-bs-toggle="tab" data-bs-target="#tab-@idioma" type="button" role="tab">@idioma</button>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="tab-content border p-3 border-top-0 rounded-bottom">
+                        @foreach (var idioma in new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" })
+                        {
+                            <div class="tab-pane fade @(idioma == "ES" ? "show active" : "")" id="tab-@idioma" role="tabpanel">
+                                <input type="hidden" name="Idiomas[@idioma].Id_Idioma" value="@idioma" />
+
+                                <div class="mb-3">
+                                    <label class="form-label">📛 Nombre del Circuito (@idioma)</label>
+                                    <input type="text" name="Idiomas[@idioma].Nombre_Circuito" class="form-control" />
+                                </div>
+                                <div class="table-responsive">
+                                    <div class="mb-3">
+                                        <label class="form-label">🗒️ Itinerario (@idioma)</label>
+                                        <textarea name="Idiomas[@idioma].Itinerario" class="form-control" rows="4"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i> Cerrar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-floppy m-2"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="modalCircuitoMasivoNuevo" tabindex="-1" aria-labelledby="modalCircuitoMasivoNuevoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">🌍 Crear Circuito Masivo</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" action="/Circuito/CreateMultiple2">
+
+                <div class="modal-body">
+
+                    <!-- Select múltiple: Circuitos -->
+                    <div class="mb-3">
+                        <label class="form-label">📛 Circuitos a vincular</label>
+                        <select id="selectCircuitosMasivo" name="CircuitosSeleccionados[]" multiple class="form-select" required></select>
+                    </div>
+
+                    <!-- Campo oculto: idioma -->
+                    <input type="hidden" name="IdiomaCircuitoMasivo" id="inputIdiomaCircuitoMasivo" />
+
+                    <!-- Select: País -->
+                    <div class="mb-3">
+                        <label class="form-label">🌍 País destino</label>
+                        <select id="selectPaisMasivo" name="PaisSeleccionadoMasivo" class="form-select" required></select>
+                    </div>
+
+                    <!-- Select múltiple: Destinos -->
+                    <div class="mb-3">
+                        <label class="form-label">🗺️ Destinos a vincular</label>
+                        <select id="selectDestinosMasivo" name="DestinosSeleccionadosMasivo[]" multiple class="form-select" required></select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle m-2"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-check-circle m-2"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Modal Unificado -->
+<!-- Modal Unificado -->
+<!-- Modal Unificado -->
+<div class="modal fade" id="modalCircuitoMasivoAvanzado" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content borde-azul">
+            <form method="post" enctype="multipart/form-data" asp-action="CreateMasivoAvanzado" asp-controller="Circuito">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header bg-azul text-white">
+                    <h5 class="modal-title">🌍 Crear Circuito Masivo (2 pasos)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Tabs generales -->
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-crear" type="button">Crear Circuito</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vincular" type="button">Vincular Destinos</button></li>
+                    </ul>
+
+                    <div class="tab-content border p-3 border-top-0">
+                        <!-- TAB 1: Crear -->
+                        <div class="tab-pane fade show active" id="tab-crear">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="Id">Código - Identificador Único </label>
+                                    <input type="text" class="form-control" name="Id" id="Id" />
+                                </div>
+                                <br />
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-primary">🧾 Proveedor (Tour Operador)</label>
+                                    <select id="id_proveedor_masivo_filtrado" name="Id_Proveedor" class="form-control"></select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>Noches / Días</label>
+                                    <input type="number" name="Noches" class="form-control" required />
+                                </div>
+                            </div>
+
+                            <!-- ✅ BOTONES DE TRADUCCIÓN -->
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+@*                                 <button type="button" id="btnTraducirItinerario" class="btn btn-azul-claro">
+                                    <i class="bi bi-translate m-2"></i> Traducir Itinerario
+                                </button> *@
+@*                                 <button type="button" id="btnTraducirNombre" class="btn btn-azul-claro">
+                                    <i class="bi bi-translate m-2"></i> Traducir Nombre
+                                </button> *@
+                            </div>
+
+                            <!-- Tabs por idioma -->
+                            <ul class="nav nav-tabs mt-4" role="tablist">
+                                @foreach (var idioma in new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" })
+                                {
+                                    <li class="nav-item">
+                                        <button class="nav-link @(idioma == "ES" ? "active" : "")" data-bs-toggle="tab" data-bs-target="#idioma-@idioma" type="button">@idioma</button>
+                                    </li>
+                                }
+                            </ul>
+
+                            <div class="tab-content border p-3 border-top-0 rounded-bottom">
+                                @foreach (var idioma in new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" })
+                                {
+                                    <div class="tab-pane fade @(idioma == "ES" ? "show active" : "")" id="idioma-@idioma">
+                                        <input type="hidden" name="Idiomas[@idioma].Id_Idioma" value="@idioma" />
+                                        <div class="mb-3">
+                                            <label>📛 Nombre Circuito (@idioma)</label>
+                                            <input type="text" name="Idiomas[@idioma].Nombre_Circuito" class="form-control nombre-@idioma.ToLower()" />
+                                        </div>
+@*                                         <div class="table-responsive">
+                                            <div class="mb-1">
+                                                <label>🗒️ Itinerario (@idioma)</label>
+                                                <textarea name="Idiomas[@idioma].Itinerario" class="form-control itinerario-@idioma.ToLower()" rows="2"></textarea>
+                                            </div>
+                                        </div>  *@
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: Vincular -->
+                        <div class="tab-pane fade" id="tab-vincular">
+                            <div class="mb-3">
+                                <label>🌍 País destino</label>
+                                <select id="selectPaisMasivoTab" name="Id_Pais" class="form-select" required></select>
+                            </div>
+                            <div class="mb-3">
+                                <label>🗺️ Destinos a vincular</label>
+                                <select id="selectDestinosMasivoTab" name="Id_Destinos" multiple class="form-select" required></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+               @*      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button> *@
+                    <button type="submit" class="btn btn-primary">Guardar Todo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Modal Detalles -->
+<!-- Modal Detalles -->
+<!-- Modal Detalles -->
+<!-- Modal Detalles -->
+<div class="modal fade" id="modalDetallesCircuito" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <!-- Bootstrap ya tiene modal-sm -->
+        <div class="modal-content modal-detalles">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalles del circuito</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body p-0">
+                <div class="detalles-wrap">
+                    <div id="estadoCarga" class="px-3 pt-3" style="display:none;">Cargando…</div>
+                    <ul class="nav nav-tabs px-3 bg-white" id="tabsIdiomas" role="tablist"></ul>
+                    <div class="tab-content p-3" id="contenidosIdiomas"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+<script>
+        // 👇👇 AQUÍ pegas TODAS las funciones:
+        // verDetalles, descargarPdfActivo, descargarPdf, enableSwipeTabs, escapeHtml
+
+        async function verDetalles(id) {
+          const url   = '@Url.Action("DetallesPorId", "Circuito")' + `?id=${encodeURIComponent(id)}`;
+          const tabs  = document.getElementById('tabsIdiomas');
+          const panes = document.getElementById('contenidosIdiomas');
+          const estado = document.getElementById('estadoCarga');
+          const modalEl = document.getElementById('modalDetallesCircuito');
+
+          // guardamos el id del circuito en el modal
+          modalEl.dataset.currentId = id;
+
+          tabs.innerHTML = '';
+          panes.innerHTML = '';
+          estado.style.display = 'block';
+
+          try {
+            const res = await fetch(url);
+            if (!res.ok) {
+              const txt = await res.text();
+              console.error("Error DetallesPorId:", res.status, txt);
+              alert('No se pudieron cargar los detalles');
+              return;
+            }
+            const data = await res.json();
+            estado.style.display = 'none';
+
+            if (!Array.isArray(data) || data.length === 0) {
+              tabs.innerHTML  = '<li class="nav-item"><span class="nav-link active">Sin datos</span></li>';
+              panes.innerHTML = '<div class="tab-pane fade show active">No hay información.</div>';
+              new bootstrap.Modal(modalEl).show();
+              return;
+            }
+
+            const tabsFrag  = document.createDocumentFragment();
+            const panesFrag = document.createDocumentFragment();
+
+            data.forEach((row, idx) => {
+              const lang      = (row.id_Idioma || '').trim() || '—';
+              const tabId     = `tab-${lang}-${idx}`;
+              const paneId    = `pane-${lang}-${idx}`;
+              const destinos  = (row.destinos || '').trim();
+              const paises    = (row.paises || '').trim();
+              const proveedor = (row.id_Proveedor || '').trim();
+              const noches    = row.noches ?? '';
+              const caratula  = (row.caratula || '').trim();
+              const itin      = (row.itinerario || '').trim();
+              const nombre    = (row.nombre_Circuito || '').trim();
+
+              // TAB con data-lang
+              const li = document.createElement('li');
+              li.className = 'nav-item';
+              li.innerHTML = `
+                <button class="nav-link ${idx===0?'active':''}" id="${tabId}" data-bs-toggle="tab"
+                        data-bs-target="#${paneId}" type="button" role="tab" data-lang="${lang}">
+                  ${lang}
+                </button>`;
+              tabsFrag.appendChild(li);
+
+              // Pane
+              const div = document.createElement('div');
+              div.className = `tab-pane fade ${idx===0?'show active':''}`;
+              div.id = paneId;
+              div.role = 'tabpanel';
+              div.innerHTML = `
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div><strong>Nombre circuito:</strong> ${escapeHtml(nombre)}</div>
+                        <div><strong>Idioma:</strong> ${escapeHtml(lang)}</div> 
+                        <div><strong>Proveedor:</strong> ${escapeHtml(proveedor)}</div>
+                        <div><strong>Noches:</strong> ${escapeHtml(noches)}</div>
+
+                            <div><strong>Destinos (Tabla 2):</strong> ${escapeHtml(destinos || '—')}</div>  <br/>
+                        <div><strong>Países (Tabla 2):</strong> ${escapeHtml(paises || '—')}</div>  <br/>
+         
+                 
+                    <div class="mt-2"><strong>Itinerario:</strong></div>
+                    <pre class="itinerario-box" tabindex="0">${escapeHtml(itin || '—')}</pre>
+                  </div>
+                </div>`;
+              panesFrag.appendChild(div);
+            });
+
+            tabs.appendChild(tabsFrag);
+            panes.appendChild(panesFrag);
+
+            new bootstrap.Modal(modalEl).show();
+            enableSwipeTabs();
+          } catch (e) {
+            estado.style.display = 'none';
+            console.error(e);
+            alert('Error cargando detalles.');
+          }
+        }
+
+        // Botón del header: descarga el idioma del tab activo
+        function descargarPdfActivo() {
+          const modalEl = document.getElementById('modalDetallesCircuito');
+          const id = modalEl?.dataset?.currentId;
+          if (!id) { alert('No se encontró el id del circuito.'); return; }
+
+          const activeBtn = document.querySelector('#tabsIdiomas .nav-link.active');
+          const lang = activeBtn?.dataset?.lang || activeBtn?.textContent?.trim();
+          if (!lang) { alert('Seleccione un idioma.'); return; }
+
+          descargarPdf(id, lang);
+        }
+
+        // Descarga directa (+ fallback fetch)
+        async function descargarPdf(id, idioma, modo = 'auto') {
+          const base = '@Url.Action("DescargarPdf", "Circuito")';
+          const url  = `${base}?id=${encodeURIComponent(id)}&idioma=${encodeURIComponent(idioma)}`;
+
+          if (modo === 'direct' || modo === 'auto') {
+            const win = window.open(url, '_blank');
+            if (win || modo === 'direct') return;
+          }
+
+          try {
+            const res = await fetch(url);
+            if (!res.ok) {
+              const txt = await res.text();
+              console.error('Error PDF:', res.status, txt);
+              alert('No se pudo generar el PDF.');
+              return;
+            }
+            const blob = await res.blob();
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Circuito_${id}_${idioma}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            URL.revokeObjectURL(a.href);
+            a.remove();
+          } catch (e) {
+            console.error(e);
+            alert('Error al descargar el PDF.');
+          }
+        }
+
+        function enableSwipeTabs(){
+          const container = document.getElementById('contenidosIdiomas');
+          if (!container || container.dataset.swipe === 'on') return;
+          container.dataset.swipe = 'on';
+
+          let sx = null, sy = null, t0 = 0;
+          container.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1) return;
+            const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now();
+          }, { passive: true });
+
+          container.addEventListener('touchend', e => {
+            if (sx == null) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - t0;
+            sx = sy = null;
+
+            if (Math.abs(dx) > 60 && Math.abs(dy) < 40 && dt < 600) {
+              const tabs = Array.from(document.querySelectorAll('#tabsIdiomas .nav-link'));
+              const act  = tabs.findIndex(btn => btn.classList.contains('active'));
+              if (act === -1) return;
+              const next = dx < 0 ? act + 1 : act - 1;
+              if (next < 0 || next >= tabs.length) return;
+              new bootstrap.Tab(tabs[next]).show();
+            }
+          }, { passive: true });
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"'`=\/]/g, c => ({
+            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'
+          })[c]);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          async function verDetalles(id) {
+      const url   = '@Url.Action("DetallesPorId", "Circuito")' + `?id=${encodeURIComponent(id)}`;
+      const tabs  = document.getElementById('tabsIdiomas');
+      const panes = document.getElementById('contenidosIdiomas');
+      const estado = document.getElementById('estadoCarga');
+
+      // Reset UI
+      tabs.innerHTML = '';
+      panes.innerHTML = '';
+      estado.style.display = 'block';
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          const txt = await res.text();
+          console.error("Error DetallesPorId:", res.status, txt);
+          alert('No se pudieron cargar los detalles');
+          return;
+        }
+        const data = await res.json();
+        estado.style.display = 'none';
+
+        if (!Array.isArray(data) || data.length === 0) {
+          tabs.innerHTML  = '<li class="nav-item"><span class="nav-link active">Sin datos</span></li>';
+          panes.innerHTML = '<div class="tab-pane fade show active">No hay información.</div>';
+          new bootstrap.Modal(document.getElementById('modalDetallesCircuito')).show();
+          return;
+        }
+
+        // Construcción eficiente
+        const tabsFrag  = document.createDocumentFragment();
+        const panesFrag = document.createDocumentFragment();
+
+        data.forEach((row, idx) => {
+          const lang      = (row.id_Idioma || '').trim() || '—';
+          const tabId     = `tab-${lang}-${idx}`;
+          const paneId    = `pane-${lang}-${idx}`;
+          const destinos  = (row.destinos || '').trim();
+          const paises    = (row.paises || '').trim();
+          const proveedor = (row.id_Proveedor || '').trim();
+          const noches    = row.noches ?? '';
+          const caratula  = (row.caratula || '').trim();
+          const itin      = (row.itinerario || '').trim();
+          const nombre    = (row.nombre_Circuito || '').trim();
+
+          // Tab
+          const li = document.createElement('li');
+          li.className = 'nav-item';
+          li.innerHTML = `
+            <button class="nav-link ${idx===0?'active':''}" id="${tabId}" data-bs-toggle="tab"
+                    data-bs-target="#${paneId}" type="button" role="tab">${lang}</button>`;
+          tabsFrag.appendChild(li);
+
+          // Pane (incluye botón Descargar PDF por idioma)
+          const div = document.createElement('div');
+          div.className = `tab-pane fade ${idx===0?'show active':''}`;
+          div.id = paneId;
+          div.role = 'tabpanel';
+          div.innerHTML = `
+            <div class="d-flex justify-content-end mb-2">
+
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                    <div><strong>Nombre circuito:</strong> ${escapeHtml(nombre)}</div> 
+                    <div><strong>Idioma:</strong> ${escapeHtml(lang)}</div> 
+                    <div><strong>Proveedor:</strong> ${escapeHtml(proveedor)}</div>
+                    <div><strong>Noches:</strong> ${escapeHtml(noches)}</div> 
+         
+
+                <div><strong>Destinos (Tabla 2):</strong> ${escapeHtml(destinos || '—')}</div> <br/>
+                    <div><strong>Países (Tabla 2):</strong> ${escapeHtml(paises || '—')}</div> <br/>
+              </div>
+
+            </div>`;
+          panesFrag.appendChild(div);
+        });
+
+        tabs.appendChild(tabsFrag);
+        panes.appendChild(panesFrag);
+
+        // Mostrar modal y habilitar swipe entre tabs
+        new bootstrap.Modal(document.getElementById('modalDetallesCircuito')).show();
+        enableSwipeTabs();
+      } catch (e) {
+        estado.style.display = 'none';
+        console.error(e);
+        alert('Error cargando detalles.');
+      }
+    }
+
+    // ↓↓↓ Nuevo: helper para descargar el PDF por id + idioma (usa tu método DescargarPdf en el mismo controller)
+    async function descargarPdf(id, idioma) {
+      const url = '@Url.Action("DescargarPdf", "Circuito")' + `?id=${encodeURIComponent(id)}&idioma=${encodeURIComponent(idioma)}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          const txt = await res.text();
+          console.error('Error PDF:', res.status, txt);
+          alert('No se pudo generar el PDF.');
+          return;
+        }
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Circuito_${id}_${idioma}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      } catch (e) {
+        console.error(e);
+        alert('Error al descargar el PDF.');
+      }
+    }
+
+    // Eliminar en grupo por id
+    async function eliminarCircuito(id) {
+      if (!confirm(`¿Eliminar circuito con id "${id}" en todos sus idiomas?`)) return;
+      try {
+        const res = await fetch('@Url.Action("EliminarPorId", "Circuito")?id=' + encodeURIComponent(id), {
+          method: 'POST',
+          headers: { 'RequestVerificationToken': getToken() }
+        });
+        if (res.ok) location.reload();
+        else alert('No se pudo eliminar.');
+      } catch { alert('Error al eliminar.'); }
+    }
+
+    // Antiforgery
+    function getToken() {
+      const input = document.querySelector('input[name="__RequestVerificationToken"]');
+      return input ? input.value : '';
+    }
+
+    // Evita XSS en contenido dinámico
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"'`=\/]/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'
+      })[c]);
+    }
+    // Escapar para atributos HTML (como onclick)
+    function escapeAttr(s) {
+      return String(s).replace(/["'`\\]/g, m => ({'"':'&quot;', "'":'&#39;', '`':'&#96;', '\\':'\\\\'}[m]));
+    }
+
+    // Swipe horizontal para cambiar de pestaña (idioma) en móvil
+    function enableSwipeTabs(){
+      const container = document.getElementById('contenidosIdiomas');
+      if (!container || container.dataset.swipe === 'on') return; // evitar doble binding
+      container.dataset.swipe = 'on';
+
+      let sx = null, sy = null, t0 = 0;
+      container.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now();
+      }, { passive: true });
+
+      container.addEventListener('touchend', e => {
+        if (sx == null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - t0;
+        sx = sy = null;
+
+        if (Math.abs(dx) > 60 && Math.abs(dy) < 40 && dt < 600) {
+          const tabs = Array.from(document.querySelectorAll('#tabsIdiomas .nav-link'));
+          const act  = tabs.findIndex(btn => btn.classList.contains('active'));
+          if (act === -1) return;
+          const next = dx < 0 ? act + 1 : act - 1;
+          if (next < 0 || next >= tabs.length) return;
+          new bootstrap.Tab(tabs[next]).show();
+        }
+      }, { passive: true });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    async function eliminarCircuito(id) {
+        if (!confirm(`¿Eliminar circuito con id "${id}" en todos sus idiomas?`)) return;
+        try {
+            const res = await fetch('@Url.Action("EliminarPorId", "Circuito")?id=' + encodeURIComponent(id), {
+                method: 'POST',
+                headers: { 'RequestVerificationToken': getToken() }
+            });
+            if (res.ok) location.reload();
+            else alert('No se pudo eliminar.');
+        } catch { alert('Error al eliminar.'); }
+    }
+    function getToken() {
+        const input = document.querySelector('input[name="__RequestVerificationToken"]');
+        return input ? input.value : '';
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function abrirModal(idModal) {
+           const modalElement = document.getElementById(idModal);
+           if (modalElement) {
+               const modal = new bootstrap.Modal(modalElement);
+               modal.show();
+           }
+       }
+
+       // TomSelect cargador (ya lo tienes bien)
+       document.addEventListener('DOMContentLoaded', async () => {
+           const response = await fetch('/Circuito/GetProveedores');
+           const data = await response.json();
+           const select = document.getElementById('id_proveedor');
+           data.forEach(p => {
+               const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+               select.appendChild(option);
+           });
+           new TomSelect('#id_proveedor');
+       });
+
+
+
+     async function cargarCircuitosDestino() {
+        const [circuitos, paisesES, destinosES] = await Promise.all([
+            fetch('/Circuito/GetCircuitos').then(r => r.json()),
+            fetch('/Circuito/GetPaisesES').then(r => r.json()),
+            fetch('/Circuito/GetDestinosES').then(r => r.json())
+        ]);
+
+        // CIRCUITOS
+        const circuitoSelect = document.getElementById('nombre_circuito');
+        circuitoSelect.innerHTML = '<option value="">-- Selecciona un circuito --</option>';
+        circuitos.forEach(c => {
+            const opt = new Option(c.nombre_circuito, c.nombre_circuito);
+            opt.setAttribute('data-idioma', c.id_idioma);
+            circuitoSelect.appendChild(opt);
+        });
+
+        if (!circuitoSelect.tomselect) {
+            new TomSelect(circuitoSelect, { placeholder: 'Selecciona un circuito' });
+        }
+
+        circuitoSelect.addEventListener('change', function () {
+            const idioma = this.options[this.selectedIndex].getAttribute('data-idioma');
+            document.getElementById('idioma_circuito').value = idioma;
+        });
+
+        // PAISES
+        const paisSelect = document.getElementById('id_pais');
+        paisSelect.innerHTML = '<option value="">-- Selecciona un país --</option>';
+        paisesES.forEach(p => {
+            const opt = new Option(p.nombre, p.id_pais);
+            paisSelect.appendChild(opt);
+        });
+
+        if (!paisSelect.tomselect) {
+            new TomSelect(paisSelect, { placeholder: 'Selecciona un país' });
+        }
+
+        // DESTINOS
+        const destinoSelect = document.getElementById('destinos_multiple');
+        destinoSelect.innerHTML = '';
+        destinosES.forEach(d => {
+            const opt = new Option(d.id_destino, d.id_destino);
+            destinoSelect.appendChild(opt);
+        });
+
+        if (!destinoSelect.tomselect) {
+            new TomSelect(destinoSelect, {
+                plugins: ['remove_button'],
+                placeholder: 'Selecciona uno o varios destinos'
+            });
+        }
+    }
+
+
+
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // ✅ Validación al enviar
+        const form = document.querySelector('form[action="/Circuito/CreateMultiple"]');
+        form?.addEventListener('submit', function (e) {
+            const circuito = document.getElementById('nombre_circuito').value;
+            const idioma = document.getElementById('idioma_circuito').value;
+            const pais = document.getElementById('id_pais').value;
+            const destinos = document.getElementById('destinos_multiple');
+            const destinosSeleccionados = Array.from(destinos.selectedOptions).map(opt => opt.value);
+
+            // Limpia inputs anteriores
+            document.querySelectorAll('input[name="Id_Destinos"]').forEach(i => i.remove());
+
+            // Inserta valores como inputs ocultos reales
+            destinosSeleccionados.forEach(value => {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'Id_Destinos';
+                hiddenInput.value = value;
+                form.appendChild(hiddenInput);
+            });
+
+            if (!circuito || !idioma || !pais || destinosSeleccionados.length === 0) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Faltan campos obligatorios',
+                    html: `
+                        ${!circuito ? '📛 Selecciona un circuito.<br>' : ''}
+                        ${!idioma ? '🌐 Selecciona un idioma.<br>' : ''}
+                        ${!pais ? '🌍 Selecciona un país.<br>' : ''}
+                        ${destinosSeleccionados.length === 0 ? '🗺️ Selecciona al menos un destino.<br>' : ''}
+                    `,
+                    confirmButtonColor: '#ef4444'
+                });
+            }
+        });
+
+        // ✅ Alertas flotantes
+        const success = '@TempData["Success"]';
+        const error = '@TempData["Error"]';
+
+        if (success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Éxito',
+                html: success,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+
+        if (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                html: error,
+                confirmButtonColor: '#ef4444'
+            });
+        }
+    });
+
+
+
+    //para eliminar en la tabla 
+
+    function confirmarEliminarCircuito(nombre, idioma) {
+        Swal.fire({
+            title: '¿Estás segura?',
+            text: `Se eliminará el circuito: ${nombre}`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, eliminar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Redirigir a la acción Delete con los parámetros necesarios
+                window.location.href = `/Circuito/Delete?nombre=${encodeURIComponent(nombre)}&id_idioma=${idioma}`;
+            }
+        });
+    }
+
+    function confirmarEliminarCircuitoDestino(nombre, idioma) {
+        Swal.fire({
+            title: '¿Estás segura?',
+            text: `Se eliminará el destino del circuito: ${nombre}`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, eliminar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = `/Circuito/DeleteDestino?nombre=${encodeURIComponent(nombre)}&id_idioma=${idioma}`;
+            }
+        });
+    }
+
+
+
+
+    //Funcion para editar tabla circuito
+
+    let proveedoresCargados = false;
+       let tomSelectProveedor = null;
+
+       async function abrirModalEditarCircuito(nombre, idioma, proveedor, noches, caratula, itinerario) {
+           document.getElementById("edit_nombre_circuito").value = nombre;
+           document.getElementById("edit_id_idioma").value = idioma;
+           document.getElementById("edit_noches").value = noches;
+           document.getElementById("edit_caratula").value = caratula;
+           document.getElementById("edit_itinerario").value = itinerario;
+
+           const select = document.getElementById("edit_id_proveedor");
+
+           if (!proveedoresCargados) {
+               const response = await fetch("/Circuito/GetProveedores");
+               const data = await response.json();
+               data.forEach(p => {
+                   const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+                   select.appendChild(option);
+               });
+
+               tomSelectProveedor = new TomSelect("#edit_id_proveedor", {
+                   create: false,
+                   sortField: {
+                       field: "text",
+                       direction: "asc"
+                   }
+               });
+
+               proveedoresCargados = true;
+           }
+
+           // Establecer valor en TomSelect
+           if (tomSelectProveedor) {
+               tomSelectProveedor.setValue(proveedor);
+           }
+
+           const modal = new bootstrap.Modal(document.getElementById("modalEditarCircuito"));
+           modal.show();
+       }
+
+
+
+
+
+
+
+
+
+//Editar circuito destino
+
+     let destinosCargados = false;
+        let paisesCargados = false;
+        let tomDestino = null;
+        let tomPais = null;
+
+        async function abrirModalEditarDestino(nombre, destino, idioma, pais) {
+            document.getElementById("edit2_nombre_circuito").value = nombre;
+            document.getElementById("edit2_id_idioma").value = idioma;
+
+            const selectDestino = document.getElementById("edit2_id_destino");
+            const selectPais = document.getElementById("edit2_id_pais");
+
+            // Cargar destinos solo una vez
+            if (!destinosCargados) {
+                const response = await fetch("/Circuito/GetDestinosES");
+                const data = await response.json();
+                data.forEach(d => {
+                    const option = new Option(`${d.id_destino}`, d.id_destino);
+                    selectDestino.appendChild(option);
+                });
+                tomDestino = new TomSelect("#edit2_id_destino", { sortField: "text" });
+                destinosCargados = true;
+            }
+
+            // Cargar países solo una vez
+            if (!paisesCargados) {
+                const response = await fetch("/Circuito/GetPaisesES");
+                const data = await response.json();
+                data.forEach(p => {
+                    const option = new Option(`${p.id_pais} - ${p.nombre}`, p.id_pais);
+                    selectPais.appendChild(option);
+                });
+                tomPais = new TomSelect("#edit2_id_pais", { sortField: "text" });
+                paisesCargados = true;
+            }
+
+            // Establecer valores seleccionados (esperar que TomSelect esté listo)
+            setTimeout(() => {
+                if (tomDestino) tomDestino.setValue(destino);
+                if (tomPais) tomPais.setValue(pais);
+
+                const modal = new bootstrap.Modal(document.getElementById("modalEditarCircuitoDestino"));
+                modal.show();
+            }, 100);
+        }
+
+        // Forzar que los valores seleccionados se pasen correctamente al backend
+        document.querySelector("#modalEditarCircuitoDestino form").addEventListener("submit", function () {
+            if (tomDestino) {
+                document.querySelector("select[name='id_destino']").value = tomDestino.getValue();
+            }
+            if (tomPais) {
+                document.querySelector("select[name='id_pais']").value = tomPais.getValue();
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             function abrirModal(idModal) {
+            const modalElement = document.getElementById(idModal);
+            if (modalElement) {
+                const modal = new bootstrap.Modal(modalElement);
+                modal.show();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const select = document.getElementById('id_proveedor');
+            const response = await fetch('/Circuito/GetProveedores');
+            const data = await response.json();
+            select.innerHTML = '<option value="">-- Selecciona un proveedor --</option>';
+            data.forEach(p => {
+                const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+                select.appendChild(option);
+            });
+            new TomSelect('#id_proveedor');
+        });
+
+
+
+
+
+
+
+
+
+
+
+    // Solo para el modal masivo
+    document.addEventListener('DOMContentLoaded', async () => {
+        const select = document.getElementById('id_proveedor_masivo');
+        if (!select) return;
+
+        try {
+            const response = await fetch('/Circuito/GetProveedores');
+            const data = await response.json();
+
+            select.innerHTML = '<option value="">-- Selecciona un proveedor --</option>';
+            data.forEach(p => {
+                const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+                select.appendChild(option);
+            });
+
+            if (select.tomselect) select.tomselect.destroy();
+
+            new TomSelect('#id_proveedor_masivo', {
+                placeholder: 'Buscar proveedor...',
+                allowEmptyOption: true,
+                sortField: { field: "text", direction: "asc" }
+            });
+
+        } catch (err) {
+            console.error("❌ Error al cargar proveedores:", err);
+        }
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        async function cargarCircuitoMasivoNuevo() {
+        const [circuitos, paises, destinos] = await Promise.all([
+            fetch('/Circuito/GetCircuitos').then(r => r.json()),
+            fetch('/Circuito/GetPaisesES').then(r => r.json()),
+            fetch('/Circuito/GetDestinosES').then(r => r.json())
+        ]);
+
+        // Cargar circuitos
+        const circuitoSelect = document.getElementById('selectCircuitosMasivo');
+        circuitoSelect.innerHTML = '';
+        circuitos.forEach(c => {
+            const opt = new Option(c.nombre_circuito, c.nombre_circuito);
+            opt.setAttribute('data-idioma', c.id_idioma);
+            circuitoSelect.appendChild(opt);
+        });
+        new TomSelect(circuitoSelect, {
+            placeholder: 'Selecciona circuitos',
+            plugins: ['remove_button']
+        });
+
+        circuitoSelect.addEventListener('change', function () {
+            const first = this.selectedOptions[0];
+            if (first) {
+                document.getElementById('inputIdiomaCircuitoMasivo').value = first.getAttribute('data-idioma');
+            }
+        });
+
+        // Cargar países
+        const paisSelect = document.getElementById('selectPaisMasivo');
+        paisSelect.innerHTML = '<option value="">-- Selecciona un país --</option>';
+        paises.forEach(p => {
+            const opt = new Option(p.nombre, p.id_pais);
+            paisSelect.appendChild(opt);
+        });
+        new TomSelect(paisSelect, { placeholder: 'Selecciona país' });
+
+        // Cargar destinos
+        const destinoSelect = document.getElementById('selectDestinosMasivo');
+        destinoSelect.innerHTML = '';
+        destinos.forEach(d => {
+            const opt = new Option(d.id_destino, d.id_destino);
+            destinoSelect.appendChild(opt);
+        });
+        new TomSelect(destinoSelect, {
+            placeholder: 'Selecciona destinos',
+            plugins: ['remove_button']
+        });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //Cargar todo junto
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 🟦 Cargar proveedor principal (id_proveedor_masivo)
+            const proveedorSelect = document.getElementById('id_proveedor_masivo');
+            if (proveedorSelect) {
+                try {
+                    const response = await fetch('/Circuito/GetProveedores');
+                    const data = await response.json();
+
+                    proveedorSelect.innerHTML = '<option value="">-- Selecciona un proveedor --</option>';
+                    data.forEach(p => {
+                        const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+                        proveedorSelect.appendChild(option);
+                    });
+
+                    if (proveedorSelect.tomselect) proveedorSelect.tomselect.destroy();
+
+                    new TomSelect(proveedorSelect, {
+                        placeholder: 'Buscar proveedor...',
+                        allowEmptyOption: true,
+                        sortField: { field: 'text', direction: 'asc' },
+                        plugins: ['dropdown_input']
+                    });
+                } catch (err) {
+                    console.error('❌ Error al cargar proveedores (id_proveedor_masivo):', err);
+                }
+            }
+
+            // 🔷 Cargar proveedor alternativo (id_proveedor_masivo_filtrado) si existe
+            const proveedorAlt = document.getElementById('id_proveedor_masivo_filtrado');
+            if (proveedorAlt) {
+                try {
+                    const response = await fetch('/Circuito/GetProveedores');
+                    const data = await response.json();
+
+                    proveedorAlt.innerHTML = '<option value="">-- Selecciona un proveedor --</option>';
+                    data.forEach(p => {
+                        const option = new Option(`${p.id_proveedor} - ${p.nombre}`, p.id_proveedor);
+                        proveedorAlt.appendChild(option);
+                    });
+
+                    if (proveedorAlt.tomselect) proveedorAlt.tomselect.destroy();
+
+                    new TomSelect(proveedorAlt, {
+                        placeholder: 'Buscar proveedor...',
+                        allowEmptyOption: true,
+                        sortField: { field: "text", direction: "asc" },
+                        plugins: ['dropdown_input']
+                    });
+                } catch (err) {
+                    console.error("❌ Error al cargar proveedores (id_proveedor_masivo_filtrado):", err);
+                }
+            }
+
+            // 🟨 Cargar países y destinos
+            const paisSelect = document.getElementById('selectPaisMasivoTab');
+            const destinoSelect = document.getElementById('selectDestinosMasivoTab');
+
+            if (paisSelect && destinoSelect) {
+                try {
+                    const [paises, destinos] = await Promise.all([
+                        fetch('/Circuito/GetPaisesES').then(r => r.json()),
+                        fetch('/Circuito/GetDestinosES').then(r => r.json())
+                    ]);
+
+                    // Países
+                    paisSelect.innerHTML = '<option value="">-- Selecciona un país --</option>';
+                    paises.forEach(p => {
+                        const opt = new Option(p.nombre, p.id_pais);
+                        paisSelect.appendChild(opt);
+                    });
+
+                    new TomSelect(paisSelect, {
+                        placeholder: 'Selecciona país',
+                        plugins: ['dropdown_input']
+                    });
+
+                    // Destinos
+                    destinoSelect.innerHTML = '';
+                    destinos.forEach(d => {
+                        const opt = new Option(d.id_destino, d.id_destino);
+                        destinoSelect.appendChild(opt);
+                    });
+
+                    new TomSelect(destinoSelect, {
+                        placeholder: 'Selecciona destinos',
+                        plugins: ['remove_button', 'dropdown_input']
+                    });
+                } catch (err) {
+                    console.error('❌ Error al cargar países o destinos:', err);
+                }
+            }
+        });
+
+
+
+
+
+
+
+        //traducir
+    // Función genérica para traducir
+     async function traducirCampo(claseBase, textoBase) {
+            const idiomas = [
+                { clase: `${claseBase}-ex`, lang: "es" },
+                { clase: `${claseBase}-fr`, lang: "fr" },
+                { clase: `${claseBase}-us`, lang: "en" },
+                { clase: `${claseBase}-it`, lang: "it" },
+                { clase: `${claseBase}-pt`, lang: "pt" },
+                { clase: `${claseBase}-ro`, lang: "ro" }
+            ];
+
+            for (const item of idiomas) {
+                const campo = document.querySelector("." + item.clase);
+                if (campo) {
+                    try {
+                        const response = await fetch(`https://erp.grupovdt.com/translate/TranslateMessages?text=${encodeURIComponent(textoBase)}&fromLanguage=es&toLanguage=${item.lang}`);
+                        if (response.ok) {
+                            const resultado = JSON.parse(await response.text());
+                            campo.value = resultado;
+                        } else {
+                            console.error(`Error traduciendo a ${item.lang}: ${response.statusText}`);
+                        }
+                    } catch (err) {
+                        console.error(`Error solicitando traducción para ${item.lang}:`, err);
+                    }
+                }
+            }
+        }
+
+        document.getElementById("btnTraducirItinerario").addEventListener("click", async function () {
+            const textoBase = document.querySelector(".itinerario-es")?.value.trim();
+            if (!textoBase) {
+                alert("Debe ingresar el itinerario en español antes de traducir.");
+                return;
+            }
+            await traducirCampo("itinerario", textoBase);
+        });
+
+        document.getElementById("btnTraducirNombre").addEventListener("click", async function () {
+            const textoBase = document.querySelector(".nombre-es")?.value.trim();
+            if (!textoBase) {
+                alert("Debe ingresar el nombre del circuito en español antes de traducir.");
+                return;
+            }
+            await traducirCampo("nombre", textoBase);
+        });
+
+
+</script>
+
+
+       <style>
+
+
+
+    .modal-mini {
+        max-width: 100px; /* ancho máximo del modal */
+    }
+
+
+
+
+           .modal-body {
+    min-height: 500px;
+}
+
+
+
+
+
+    .btn-guardar-destino,
+    .btn-cancelar-destino {
+        padding: 10px 22px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Guardar - azul brillante */
+    .btn-guardar-destino {
+        background: linear-gradient(to right, #3b82f6, #2563eb);
+    }
+
+        .btn-guardar-destino:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Cancelar - rojo suave */
+    .btn-cancelar-destino {
+        background: linear-gradient(to right, #ef4444, #b91c1c);
+    }
+
+        .btn-cancelar-destino:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+    .botones-mapaweb {
+        display: flex;
+        justify-content: space-between; /* Distribuye a los extremos */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .grupo-izquierdo {
+        display: flex;
+        gap: 10px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .tabla-circuitos {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(2,132,199,.12)
+    }
+
+        .tabla-circuitos thead th {
+            background: linear-gradient(135deg,#60a5fa,#3b82f6);
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: .3px;
+            padding: 14px 16px;
+            border: 0
+        }
+
+        .tabla-circuitos tbody td {
+            padding: 12px 16px;
+            vertical-align: middle;
+            border-top: 1px solid #eef2ff
+        }
+
+    .badge-idioma {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: .85rem;
+        margin: 2px 6px 2px 0
+    }
+
+    .acciones .btn {
+        border-radius: 999px;
+        padding: 6px 12px;
+        margin-right: 6px
+    }
+
+    .page-header {
+        background: linear-gradient(135deg,#81d4fa 0%,#4fc3f7 100%);
+        color: #fff;
+        padding: 18px 20px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 6px 18px rgba(79,195,247,.25)
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Layout responsivo y scroll interno del modal */
+    .modal-detalles .detalles-wrap {
+        max-height: 40vh; /* alto útil del modal */
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Tabs pegados arriba al hacer scroll */
+    .modal-detalles .nav-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-bottom: 1px solid #eef2ff;
+        box-shadow: 0 4px 10px rgba(0,0,0,.04);
+    }
+
+    /* Zona de contenidos ocupa el resto y gestiona overflow */
+    .modal-detalles .tab-content {
+        flex: 1 1 auto;
+        overflow: hidden; /* deja que cada pane haga scroll */
+    }
+
+    /* Cada pane hace scroll vertical suave y con inercia móvil */
+    .modal-detalles .tab-pane {
+        height: 100%;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        overscroll-behavior: contain; /* evita que se cierre el modal por scroll */
+    }
+
+    /* Caja del itinerario: scroll propio dentro del pane */
+    .itinerario-box {
+        white-space: pre-wrap; /* respeta saltos de línea pero ajusta */
+        border: 1px solid #eef2ff;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fafafa;
+        max-height: 50vh; /* limita altura del bloque */
+        overflow: auto; /* scroll interno */
+        -webkit-overflow-scrolling: touch;
+    }
+
+        /* (Opcional) scrollbars WebKit más finas */
+        .itinerario-box::-webkit-scrollbar,
+        .modal-detalles .tab-pane::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .itinerario-box::-webkit-scrollbar-thumb,
+        .modal-detalles .tab-pane::-webkit-scrollbar-thumb {
+            background: #c7d2fe;
+            border-radius: 8px;
+        }
+
+       </style>

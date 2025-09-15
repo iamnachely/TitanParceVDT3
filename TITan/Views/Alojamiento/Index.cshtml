@@ -1,0 +1,1689 @@
+﻿@using X.PagedList;
+@using TITan.Models
+@model IPagedList<TITan.Models.AlojamientoViewModel>
+@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Alojamiento";
+}
+
+
+<script>
+    const registros = @Html.Raw(JsonConvert.SerializeObject(Model));
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+
+<div class="titulo">
+    <center><h1>Alojamientos</h1> </center>
+</div>
+<br /><br />
+<div class="top-actions">
+    <div class="botones-alo" >
+        <a asp-action="CreateManual" class="btn btn-outline-primary">
+            <i class="bi bi-plus-circle"></i>&nbsp; Crear Hotel 
+        </a>
+        <a href="#" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalSubirImagenesAlojamiento">
+            <i class="bi bi-upload"></i>&nbsp; Subir Imágenes
+        </a>
+        <a href="/Imagen/Create" class="btn btn-outline-primary">
+            <i class="bi bi-images"></i>&nbsp;Descargar Imágenes
+        </a>
+
+
+@*     <a asp-action="Create" class="btn btn-outline-primary">
+            <i class="bi bi-cloud-arrow-down"></i>&nbsp; Subir
+    </a> *@
+        <a href="#" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarAlojamiento">
+            <i class="bi bi-trash"></i>&nbsp; Eliminar Imágenes
+        </a>
+
+@*         <a asp-action="CreateManual" class="btn btn-outline-primary">
+            <i class="bi bi-plus-circle"></i>&nbsp; Crear Alojamiento
+        </a> *@
+    </div>
+    <div class="d-flex justify-content-center gap-4 flex-wrap mb-4">
+        <div class="info-card bg-light-blue">
+            <div class="info-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="info-content">
+                <h6>Alojamientos sin coordenadas</h6>
+                <p>@ViewBag.SinCoordenadas</p>
+                <button type="button" class="btn-modern btn-azul" data-bs-toggle="modal" data-bs-target="#modalSinCoordenadas">
+                    Ver detalles
+                </button>
+            </div>
+        </div>
+
+        <div class="info-card bg-light-green">
+            <div class="info-icon">
+                <i class="bi bi-type"></i>
+            </div>
+            <div class="info-content">
+                <h6>Categorías Incorrectas</h6>
+                <p>@ViewBag.CategoriasLetras</p>
+                <button type="button" class="btn-modern btn-verde" data-bs-toggle="modal" data-bs-target="#modalCategoriasLetra">
+                    Ver detalles
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <br />
+        <div class="top-actions">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end mb-3">
+
+            <div class="col-md-2">
+                <input type="number" class="form-control" name="idAlojamiento" placeholder="ID Alojamiento" value="@ViewBag.IdAlojamiento" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="idIdioma" placeholder="ID Idioma" value="@ViewBag.IdIdioma" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="idTipoAlojamiento" placeholder="ID Tipo Alojamiento" value="@ViewBag.IdTipoAlojamiento" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="idDestino" placeholder="ID Destino" value="@ViewBag.IdDestino" />
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="idPais" placeholder="ID País" value="@ViewBag.IdPais" />
+            </div>
+
+                <div class="col-md-4">
+                    <input type="text"
+                           class="form-control"
+                           id="NombreAlojamiento"
+                           name="nombre"
+                           placeholder="Nombre del Alojamiento"
+                           value="@ViewBag.Nombre" />
+                </div>
+
+
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="categoriaCircuito" placeholder="Categoría Circuito" value="@ViewBag.CategoriaCircuito" />
+            </div>
+
+            <div class="col-md-2">
+                <select class="form-select" name="circuito">
+                    @if (ViewBag.Circuito == true)
+                    {
+                        <option value="">¿Circuito?</option>
+                        <option value="true" selected>Sí</option>
+                        <option value="false">No</option>
+                    }
+                    else if (ViewBag.Circuito == false)
+                    {
+                        <option value="">¿Circuito?</option>
+                        <option value="true">Sí</option>
+                        <option value="false" selected>No</option>
+                    }
+                    else
+                    {
+                        <option value="" selected>¿Circuito?</option>
+                        <option value="true">Sí</option>
+                        <option value="false">No</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-1 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary w-100" title="Buscar">
+                    <i class="bi bi-search m-2"></i>Buscar
+                </button>
+            </div>
+
+        </form>
+
+
+
+    </div>
+</div>
+</div>
+<div class="top-actions">
+
+    <!-- Botones de descarga -->
+<div class="file-buttons">
+@*         <a href="@Url.Action("DescargarCsv", "Moneda")" class="btn btn-outline-success d-inline-flex align-items-center">
+            <i class="bi bi-file-earmark-excel-fill"></i> Excel
+        </a>
+        <a href="@Url.Action("DescargarPdf", "Moneda")" class="btn btn-outline-danger d-inline-flex align-items-center">
+            <i class="bi bi-file-earmark-pdf-fill"></i> PDF
+        </a> *@
+@*         <a href="@Url.Action("DescargarWord", "Moneda")" class="btn btn-outline-info d-inline-flex align-items-center">
+            <i class="bi bi-file-earmark-word-fill"></i> Word
+        </a> *@
+    </div> 
+    <!-- Contenedor de Mostrar-->
+    <form method="get" asp-action="Index" class="page-size-form">
+        <label for="pageSize">Mostrar:</label>
+        <select id="pageSize" name="pageSize" onchange="this.form.submit()">
+            <option value="5" selected="@(ViewBag.pageSize == 5)">5</option>
+            <option value="10" selected="@(ViewBag.pageSize == 10)">10</option>
+            <option value="50" selected="@(ViewBag.pageSize == 50)">50</option>
+            <option value="0" selected="@(ViewBag.pageSize == 0)">Todos</option>
+        </select>
+        <input type="hidden" name="search" value="@ViewBag.search" />
+    </form>
+
+</div>
+<!-- Tabla con clase de Bootstrap para alternar colores -->
+<div class="contenedor-tabla">
+@*     <div class="titulo-contenedor inicio">
+        <i class="bi bi-building icono-titulo"></i>
+        <span>Listado de Alojamientos</span>
+    </div> *@
+
+    <div class="tabla-scroll">
+        <table class="table table-borderless modern-table text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Id Alojamiento</th>
+                    <th>Idioma</th>
+                    <th>Tipo Alojamiento</th>
+                    <th>Destino</th>
+                    <th>País</th>
+                    <th>Nombre</th>
+                    <th>Grupo</th>
+                    <th>Categoría</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Categoría Circuito</th>
+                    <th>Circuito</th>
+                    <th> # Imágenes</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var rowIndex = 1 + ((Model.PageNumber - 1) * Model.PageSize);
+                }
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model )
+                    {
+                        <tr>
+                            <td>@rowIndex</td>
+                            <td>@item.Id_Alojamiento</td>
+                            <td>@item.Id_Idioma</td>
+                            <td>@item.Id_Tipo_Alojamiento</td>
+                            <td>@item.Id_Destino</td>
+                            <td>@item.Id_Pais</td>
+                            <td>@item.Nombre</td>
+                            <td>@item.Grupo</td>
+                            <td>@item.Categoria</td>
+                            <td>@item.Latitude</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.Categoria_Circuito</td>
+                            <td>@item.Circuito</td>
+                            <td>
+                                @if (item.CantidadImagenes < 15)
+                                {
+                                    <span class="badge bg-danger">@item.CantidadImagenes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@item.CantidadImagenes</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Editar" asp-route-id="@($"{item.Id_Alojamiento}|{item.Id_Idioma}")" class="action-buttonA" title="Editar">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+@*                                     <form onsubmit="return mostrarConfirmacionEliminar(this);">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="idAlojamiento" value="@item.Id_Alojamiento" />
+                                        <button type="submit" class="btn-borde-rojoA">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form> *@
+
+
+                                    <!-- Botón para desactivar alojamiento en los 7 idiomas -->
+                                    <!-- Botón para desactivar alojamiento en los 7 idiomas -->
+                                    <form asp-action="Desactivar" asp-controller="Alojamiento" method="post" onsubmit="return confirmarDesactivar(this);">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="idAlojamiento" value="@item.Id_Alojamiento" />
+                                        <button type="submit" class="btn-borde-rojoA" title="Desactivar alojamiento">
+                                            <i class="bi bi-lightbulb-off-fill"></i>
+                                        </button>
+                                    </form>
+
+
+                                </div>
+                            </td>
+                        </tr>
+                        rowIndex++;
+                    }
+
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="16" class="text-center text-muted">No hay alojamientos disponibles.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="total-alojamientos">
+    <label>Registros:</label>
+    <span class="alojamientos-count">@Model.TotalItemCount</span>
+</div>
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+
+
+
+
+
+
+
+<!-- Modal Subir Imágenes ALOJAMIENTO -->
+<!-- Modal Subir Imágenes ALOJAMIENTO -->
+<div class="modal fade" id="modalSubirImagenesAlojamiento" tabindex="-1" aria-labelledby="modalSubirImagenesAlojamientoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <form id="formSubirImagenesAlojamiento" method="post" enctype="multipart/form-data" asp-action="SubirImagenesAlojamiento">
+                <div class="modal-header bg-azul text-white">
+                    <h5 class="modal-title" id="modalSubirImagenesAlojamientoLabel">📷 Subir Imágenes de Alojamiento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="idAlojamientoUpload" class="form-label">Alojamiento</label>
+                        <select id="idAlojamientoUpload" name="Id_Alojamiento" class="form-select tom-select" required>
+                            <option value="">Seleccione alojamiento</option>
+                            @{
+                                var alojamientosList = ViewBag.Alojamientos as List<SelectListItem> ?? new List<SelectListItem>();
+                                foreach (var alojamiento in alojamientosList)
+                                {
+                                    <option value="@alojamiento.Value">@alojamiento.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">📥 Imágenes</label>
+                        <div class="input-upload d-flex align-items-center gap-2">
+                            <input type="file" id="inputImagenAlojamiento" class="form-control" accept="image/*">
+                            <button type="button" class="btn-guardar-destino" onclick="agregarImagenAlojamientoModal()">Agregar</button>
+                        </div>
+                        <input type="file" id="ImagenesUploadAlojamiento" name="Imagenes" multiple hidden />
+                    </div>
+
+                    <div id="previewAlojamientoContainerModal">
+                        <div id="previewAlojamientoModal" class="preview-grid"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn-guardar-destino">
+                        <i class="bi bi-cloud-upload m-2"></i>Subir
+                    </button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal Eliminar Imágenes Alojamiento -->
+<div class="modal fade" id="modalEliminarAlojamiento" tabindex="-1" aria-labelledby="modalEliminarAlojamientoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <form method="post" asp-controller="Alojamiento" asp-action="EliminarImagenesAlojamiento">
+                <div class="modal-header bg-azul text-white">
+                    <h5 class="modal-title" id="modalEliminarAlojamientoLabel">🗑️ Eliminar Imágenes del Alojamiento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label for="selectEliminarAlojamiento">Alojamiento</label>
+                        <select id="selectEliminarAlojamiento" class="form-select" required>
+                            <option value="">Seleccione alojamiento</option>
+                            @foreach (var alojamiento in ViewBag.Alojamientos as List<SelectListItem>)
+                            {
+                                <option value="@alojamiento.Value">@alojamiento.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                    <div id="contenedorImagenesAlojamiento" class="row row-cols-2 row-cols-md-4 g-3"></div>
+
+                    <input type="hidden" id="idAlojamientoSeleccionadoAlojamiento" name="Id_Alojamiento" />
+                    <input type="hidden" id="imagenesAEliminarAlojamiento" name="NombresImagenes" />
+                    </div>
+                    <div class="alert alert-warning mt-4">
+                        ⚠️ Selecciona las imágenes que deseas eliminar del alojamiento.
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash m-2"></i>Eliminar Seleccionadas
+                    </button>
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i>Cerrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal sin coordenas -->
+<div class="modal fade" id="modalSinCoordenadas" tabindex="-1" aria-labelledby="modalSinCoordenadasLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">📍 Alojamientos sin coordenadas</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Filtros -->
+                <div class="mb-3 d-flex flex-wrap gap-3 justify-content-center">
+                    <input type="text" class="form-control w-auto" id="filtroId" placeholder="🔎 ID" />
+                    <input type="text" class="form-control w-auto" id="filtroIdioma" placeholder="🔎 Idioma" />
+                    <input type="text" class="form-control w-auto" id="filtroDestino" placeholder="🔎 Destino" />
+                    <input type="text" class="form-control w-auto" id="filtroNombre" placeholder="🔎 Nombre" />
+                </div>
+
+                <!-- Tabla -->
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center table-hover modern-table" id="tablaSinCoordenadas">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Idioma</th>
+                                <th>Destino</th>
+                                <th>Nombre</th>
+                                <th>Ubicación</th> <!-- Nueva columna -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in (List<AlojamientoViewModel>)ViewBag.ListaSinCoordenadas)
+                            {
+                                <tr>
+                                    <td>@item.Id_Alojamiento</td>
+                                    <td>@item.Id_Idioma</td>
+                                    <td>@item.Id_Destino</td>
+                                    <td>@item.Nombre</td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline-primary btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#ModalMap"
+                                                onclick="abrirModalMapa(@item.Id_Alojamiento, '@item.Nombre.Replace("'", "\\'")')">
+                                            <i class="bi bi-geo-alt-fill"></i> Añadir
+                                        </button>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                    <i class="bi bi-door-open me-2"></i>Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- // //Modal categorias incorectas -->
+
+<div class="modal fade" id="modalCategoriasLetra" tabindex="-1" aria-labelledby="modalCategoriasLetraLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-verde">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">🔤 Alojamientos con categoría inválida</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Filtros -->
+                <div class="mb-3 d-flex flex-wrap gap-3 justify-content-center">
+                    <input type="text" class="form-control w-auto" id="filtroCatId" placeholder="🔎 ID" />
+                    <input type="text" class="form-control w-auto" id="filtroCatIdioma" placeholder="🔎 Idioma" />
+                    <input type="text" class="form-control w-auto" id="filtroCatDestino" placeholder="🔎 Destino" />
+                    <input type="text" class="form-control w-auto" id="filtroCatNombre" placeholder="🔎 Nombre" />
+                    <input type="text" class="form-control w-auto" id="filtroCatCategoria" placeholder="🔎 Categoría" />
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center table-hover modern-table" id="tablaCategoriasLetra">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Idioma</th>
+                                <th>Destino</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Acción</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in (List<AlojamientoViewModel>)ViewBag.ListaCategoriasLetras)
+                            {
+                                <tr>
+                                    <td>@item.Id_Alojamiento</td>
+                                    <td>@item.Id_Idioma</td>
+                                    <td>@item.Id_Destino</td>
+                                    <td>@item.Nombre</td>
+                                    <td>@item.Categoria</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group" aria-label="Actualizar categoría">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <button class="btn btn-outline-primary" onclick="actualizarCategoriaConNumero('@item.Id_Alojamiento', '@i')">
+                                                    @i
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                    <i class="bi bi-door-open me-2"></i>Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- 🗺️ Modal para seleccionar coordenadas --><!-- 🗺️ Modal para seleccionar coordenadas -->
+<div class="modal fade" id="ModalMap" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">🗺️ Seleccionar ubicación en el mapa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- 🔹 Info del hotel a actualizar -->
+                <div class="alert alert-info d-flex align-items-center gap-3 py-2 px-3 mb-4">
+                    <i class="bi bi-building fs-4"></i>
+                    <div>
+                        <div class="fw-bold">ID Alojamiento: <span id="modalMapIdHotel" class="text-primary"></span></div>
+                        <div>Hotel: <span id="modalMapNombreHotel" class="text-dark"></span></div>
+                    </div>
+                </div>
+
+                <!-- 🔍 Buscador -->
+                <div class="form-group mb-3">
+                    <label for="ModalMapaddress" class="form-label">Ubicación</label>
+                    <input type="text" id="ModalMapaddress" class="form-control" placeholder="Escribe el nombre del hotel..." />
+                </div>
+
+                <!-- 🗺️ Vista previa del mapa -->
+                <div id="ModalMapPreview" style="width:100%; height:400px; margin:15px 0; border-radius:12px; border:1px solid #d1d5db;"></div>
+
+                <!-- 📍 Coordenadas -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="ModalMapLat" class="form-label">Latitud</label>
+                        <input type="text" id="ModalMapLat" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ModalMapLon" class="form-label">Longitud</label>
+                        <input type="text" id="ModalMapLon" class="form-control" readonly />
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🔘 Botones -->
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                    <i class="bi bi-door-open me-2"></i>Cerrar
+                </button>
+                <button type="button" class="btn-guardar-destino" onclick="guardarCoordenadas()">
+                    <i class="bi bi-save me-2"></i>Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<style>
+    /* 🔷 Asegura que el dropdown del autocompletado quede visible dentro del modal */
+    .pac-container {
+        z-index: 1056 !important; /* por encima del modal de Bootstrap */
+    }
+
+        /* 🔷 Corrige posición si se desajusta en el modal */
+        .pac-container:after {
+            content: none;
+        }
+
+    /* 🔷 Ajustes al input de búsqueda del mapa */
+    #ModalMapaddress {
+        z-index: 1060;
+        position: relative;
+    }
+
+    /* 🔷 Previene errores si se corta el contenedor del mapa */
+    #ModalMapPreview {
+        min-height: 400px;
+        max-height: 100%;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    /* 🔷 Mejora visual al campo autocomplete dentro de modales */
+    .modal .pac-container {
+        width: auto !important;
+        min-width: 300px;
+        max-width: 100%;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    /* 🔷 Evita que SweetAlert tape el autocomplete si ambos están abiertos */
+    .swal2-container {
+        z-index: 2000 !important;
+    }
+
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    .preview-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .preview-item {
+        position: relative;
+        width: 100px;
+        height: 100px;
+    }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .preview-item button {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background-color: #dc3545;
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    .btn-cancelar-destino {
+        background-color: #e2e8f0;
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+    .top-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background-color: transparent;
+        border-radius: 10px; /* Bordes redondeados */
+    }
+
+    .botones-alo {
+        display: flex;
+        gap: 10px; /* Espacio entre botones */
+    }
+
+    .btn-outline-primary {
+        border-radius: 8px; /* Bordes redondeados para los botones */
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+        .btn-outline-primary i {
+            margin-right: 5px; /* Espaciado entre icono y texto */
+        }
+
+
+    .swal2-border-radius {
+        border-radius: 10px !important;
+    }
+
+
+
+
+
+    .info-card {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        background: #f9fafb;
+        transition: all 0.3s ease-in-out;
+        gap: 15px;
+    }
+
+        .info-card:hover {
+            transform: scale(1.02);
+        }
+
+    .info-icon {
+        font-size: 2.2rem;
+        color: #2563eb;
+    }
+
+    .bg-light-blue .info-icon {
+        color: #0ea5e9;
+    }
+
+    .bg-light-green .info-icon {
+        color: #10b981;
+    }
+
+    .info-content h6 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1e293b;
+    }
+
+    .info-content p {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+
+
+
+
+
+
+
+    .borde-azul {
+        border-top: 4px solid #0ea5e9;
+    }
+
+    .borde-verde {
+        border-top: 4px solid #10b981;
+    }
+
+
+    .info-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 24px;
+        border-radius: 18px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        background: #ffffff;
+        transition: all 0.3s ease-in-out;
+        min-width: 320px;
+        max-width: 420px;
+        flex: 1 1 auto;
+    }
+
+        .info-card:hover {
+            transform: scale(1.015);
+        }
+
+    .info-icon {
+        font-size: 2.4rem;
+    }
+
+    .bg-light-blue .info-icon {
+        color: #0ea5e9;
+    }
+
+    .bg-light-green .info-icon {
+        color: #10b981;
+    }
+
+    .info-content h6 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #1e293b;
+    }
+
+    .info-content p {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1e3a8a;
+    }
+
+    .btn-modern {
+        margin-top: 10px;
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+        border: none;
+        transition: background 0.25s ease;
+    }
+
+    .btn-azul {
+        background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+        color: white;
+    }
+
+        .btn-azul:hover {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+        }
+
+    .btn-verde {
+        background: linear-gradient(135deg, #10b981, #34d399);
+        color: white;
+    }
+
+        .btn-verde:hover {
+            background: linear-gradient(135deg, #059669, #22c55e);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+/***********************Modal de Detalles***********************/
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    #modalDestino .form-control,
+    #modalDestino .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #dbeafe;
+        transition: box-shadow 0.3s ease;
+    }
+
+        #modalDestino .form-control:focus,
+        #modalDestino .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+
+
+
+
+    .borde-verde {
+        border: 2px solid #22c55e;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+    }
+
+    .modern-table thead th {
+        background-color: #f8fafc;
+        font-weight: 600;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #eff6ff;
+    }
+
+</style>
+
+<script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALJjppZh8gC3M5BlioBUJTbRK5PHycWdI&libraries=places&callback=initAutocompleteMap">
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Tom Select
+            if (!document.getElementById('idAlojamientoUpload').tomselect) {
+                new TomSelect('#idAlojamientoUpload', {
+                    create: false,
+                    sortField: { field: "text", direction: "asc" },
+                    placeholder: "Seleccione alojamiento"
+                });
+            }
+
+            // ✅ SweetAlert modal centrado (no toast)
+            const tipo = '@TempData["AlertaTipo"]';
+            const mensaje = @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]));
+
+            if (tipo && mensaje) {
+                Swal.fire({
+                    icon: tipo === 'success' ? 'success' : 'error',
+                    title: tipo === 'success' ? '¡Éxito!' : 'Error',
+                    text: mensaje,
+                    confirmButtonColor: '#3b82f6',
+                    customClass: { popup: 'swal2-border-radius' }
+                });
+            }
+        });
+
+        // Confirmación de eliminación
+        function mostrarConfirmacionEliminar(form) {
+            Swal.fire({
+                title: '¿Eliminar alojamiento?',
+                text: 'Esto eliminará el hotel en todos sus idiomas.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                background: '#fff',
+                customClass: {
+                    popup: 'swal2-border-radius'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const formTemp = document.createElement('form');
+                    formTemp.method = 'post';
+                    formTemp.action = '/Alojamiento/Eliminar';
+
+                    const inputId = document.createElement('input');
+                    inputId.type = 'hidden';
+                    inputId.name = 'idAlojamiento';
+                    inputId.value = form.querySelector('input[name="idAlojamiento"]').value;
+                    formTemp.appendChild(inputId);
+
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]');
+                    if (token) {
+                        const inputToken = document.createElement('input');
+                        inputToken.type = 'hidden';
+                        inputToken.name = '__RequestVerificationToken';
+                        inputToken.value = token.value;
+                        formTemp.appendChild(inputToken);
+                    }
+
+                    document.body.appendChild(formTemp);
+                    formTemp.submit();
+                }
+            });
+
+            return false;
+        }
+
+        // Vista previa de imágenes
+        let listaAlojamientoImagenes = [];
+
+        function agregarImagenAlojamientoModal() {
+            const input = document.getElementById('inputImagenAlojamiento');
+            const preview = document.getElementById('previewAlojamientoModal');
+            const inputFinal = document.getElementById('ImagenesUploadAlojamiento');
+
+            if (input.files.length === 0) {
+                Swal.fire({
+                    icon: 'info',
+                    text: 'Selecciona una imagen antes de agregar.',
+                    confirmButtonColor: '#3b82f6'
+                });
+                return;
+            }
+
+            Array.from(input.files).forEach(file => {
+                listaAlojamientoImagenes.push(file);
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const item = document.createElement("div");
+                    item.className = "preview-item";
+
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+
+                    const btn = document.createElement("button");
+                    btn.innerHTML = "×";
+                    btn.onclick = () => {
+                        item.remove();
+                        listaAlojamientoImagenes = listaAlojamientoImagenes.filter(f => f !== file);
+                        const dt = new DataTransfer();
+                        listaAlojamientoImagenes.forEach(f => dt.items.add(f));
+                        inputFinal.files = dt.files;
+                    };
+
+                    item.appendChild(img);
+                    item.appendChild(btn);
+                    preview.appendChild(item);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            input.value = "";
+
+            const dataTransfer = new DataTransfer();
+            listaAlojamientoImagenes.forEach(f => dataTransfer.items.add(f));
+            inputFinal.files = dataTransfer.files;
+        }
+
+
+
+
+
+
+
+        //Eliminar imagen
+                document.addEventListener('DOMContentLoaded', () => {
+            const select = document.getElementById('selectEliminarAlojamiento');
+            const contenedor = document.getElementById('contenedorImagenesAlojamiento');
+            const inputIds = document.getElementById('imagenesAEliminarAlojamiento');
+            const hiddenAlojamiento = document.getElementById('idAlojamientoSeleccionadoAlojamiento');
+
+            if (!select.tomselect) {
+                new TomSelect('#selectEliminarAlojamiento', {
+                    create: false,
+                    sortField: { field: "text", direction: "asc" }
+                });
+            }
+
+            select?.addEventListener('change', async function () {
+                const id = this.value;
+                if (!id) return;
+
+                hiddenAlojamiento.value = id;
+                contenedor.innerHTML = '';
+                inputIds.value = '';
+
+                const response = await fetch(`/Alojamiento/ListarImagenesAlojamiento?id=${id}`);
+                const data = await response.json();
+
+                if (!data.exito || data.imagenes.length === 0) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Sin imágenes',
+                        text: 'No se encontraron imágenes en este alojamiento.',
+                        confirmButtonColor: '#3b82f6'
+                    });
+                    return;
+                }
+
+                data.imagenes.forEach(nombre => {
+                    const col = document.createElement('div');
+                    col.className = 'col';
+
+                    const card = document.createElement('div');
+                    card.className = 'card shadow-sm';
+
+                    const img = document.createElement('img');
+                    img.src = `/imagenes/${id}/${nombre}`;
+                    img.className = 'card-img-top';
+                    img.alt = nombre;
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.value = nombre;
+                    checkbox.className = 'form-check-input mt-2 ms-2';
+
+                    checkbox.addEventListener('change', () => {
+                        const seleccionadas = Array.from(contenedor.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
+                        inputIds.value = seleccionadas.join('|');
+                    });
+
+                    card.appendChild(img);
+                    card.appendChild(checkbox);
+                    col.appendChild(card);
+                    contenedor.appendChild(col);
+                });
+            });
+        });
+
+
+
+
+         document.addEventListener("DOMContentLoaded", function () {
+            const tipo = '@TempData["AlertaTipo"]';
+            const mensaje = @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]));
+            if (tipo && mensaje) {
+                Swal.fire({
+                    icon: tipo === 'success' ? 'success' : 'error',
+                    title: tipo === 'success' ? '¡Éxito!' : 'Error',
+                    text: mensaje,
+                    confirmButtonColor: '#3b82f6',
+                    customClass: { popup: 'swal2-border-radius' }
+                });
+            }
+        });
+
+
+
+
+
+
+
+//AudioParam el buscador alojamientod de coordenadas
+            document.addEventListener("DOMContentLoaded", function () {
+                const crearFiltroTabla = (inputs, tablaId) => {
+                    inputs.forEach(({ id, columna }) => {
+                        document.getElementById(id).addEventListener("input", function () {
+                            const valor = this.value.toLowerCase();
+                            const filas = document.querySelectorAll(`#${tablaId} tbody tr`);
+                            filas.forEach(fila => {
+                                const celda = fila.children[columna].textContent.toLowerCase();
+                                fila.style.display = celda.includes(valor) ? "" : "none";
+                            });
+                        });
+                    });
+                };
+
+                // 🟦 Filtros para coordenadas
+                crearFiltroTabla([
+                    { id: "filtroId", columna: 0 },
+                    { id: "filtroIdioma", columna: 1 },
+                    { id: "filtroDestino", columna: 2 },
+                    { id: "filtroNombre", columna: 3 }
+                ], "tablaSinCoordenadas");
+
+                // 🟩 Filtros para categorías
+                crearFiltroTabla([
+                    { id: "filtroCatId", columna: 0 },
+                    { id: "filtroCatIdioma", columna: 1 },
+                    { id: "filtroCatDestino", columna: 2 },
+                    { id: "filtroCatNombre", columna: 3 },
+                    { id: "filtroCatCategoria", columna: 4 }
+                ], "tablaCategoriasLetra");
+            });
+
+
+
+
+
+
+            //Actualiza coordenas
+          let map;
+            let marker;
+            let autocomplete;
+
+            window.initAutocompleteMap = function () {
+                const input = document.getElementById("ModalMapaddress");
+                const latInput = document.getElementById("ModalMapLat");
+                const lngInput = document.getElementById("ModalMapLon");
+                const previewMap = document.getElementById("ModalMapPreview");
+
+                autocomplete = new google.maps.places.Autocomplete(input, {
+                    types: ["establishment"]
+                });
+
+                map = new google.maps.Map(previewMap, {
+                    center: { lat: 18.7357, lng: -70.1627 },
+                    zoom: 6
+                });
+
+                marker = new google.maps.Marker({
+                    map: map,
+                    draggable: false
+                });
+
+                autocomplete.addListener("place_changed", function () {
+                    const place = autocomplete.getPlace();
+
+                    if (!place.geometry || !place.geometry.location) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Ubicación inválida",
+                            text: "Selecciona una opción válida del menú desplegable."
+                        });
+                        return;
+                    }
+
+                    const lat = place.geometry.location.lat().toFixed(6);
+                    const lng = place.geometry.location.lng().toFixed(6);
+
+                    latInput.value = lat;
+                    lngInput.value = lng;
+
+                    document.getElementById("Latitude").value = lat;
+                    document.getElementById("Longitude").value = lng;
+
+                    map.setCenter(place.geometry.location);
+                    map.setZoom(15);
+                    marker.setPosition(place.geometry.location);
+                });
+            };
+
+            // Forzar redibujado cuando se muestra el modal
+            document.addEventListener("DOMContentLoaded", function () {
+                const modal = document.getElementById("ModalMap");
+
+                modal.addEventListener("shown.bs.modal", function () {
+                    if (!autocomplete) {
+                        window.initAutocompleteMap();
+                    } else {
+                        setTimeout(() => {
+                            google.maps.event.trigger(map, "resize");
+                        }, 300);
+                    }
+                });
+            });
+
+
+
+
+
+
+
+
+
+
+
+                    let alojamientoSeleccionado = null;
+
+        function abrirModalMapa(idAlojamiento, nombreHotel) {
+            alojamientoSeleccionado = idAlojamiento;
+
+            // Mostrar info en el modal
+            document.getElementById("modalMapIdHotel").textContent = idAlojamiento;
+            document.getElementById("modalMapNombreHotel").textContent = nombreHotel;
+
+            // Limpiar campos anteriores
+            document.getElementById("ModalMapaddress").value = "";
+            document.getElementById("ModalMapLat").value = "";
+            document.getElementById("ModalMapLon").value = "";
+
+            // Quitar marcador anterior si existe
+            marker?.setMap(null);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                async function guardarCoordenadas() {
+            const lat = document.getElementById("ModalMapLat").value;
+            const lon = document.getElementById("ModalMapLon").value;
+
+            if (!alojamientoSeleccionado || !lat || !lon) {
+                Swal.fire("⚠️ Faltan datos", "Debes seleccionar una ubicación válida.", "warning");
+                return;
+            }
+
+            try {
+                const response = await fetch('/Alojamiento/ActualizarCoordenadas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        idAlojamiento: alojamientoSeleccionado,
+                        latitude: lat,
+                        longitude: lon
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // ✅ Cierra solo el modal del mapa sin afectar el fondo
+                    const modalMapElement = document.getElementById('ModalMap');
+                    const modalInstance = bootstrap.Modal.getInstance(modalMapElement) || new bootstrap.Modal(modalMapElement);
+                    modalInstance.hide();
+
+                    // ✅ Remueve backdrop "extra" si quedó visible
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) backdrop.remove();
+
+                    // ✅ Vuelve a poner foco al modal padre
+                    const modalPadre = document.getElementById('modalSinCoordenadas');
+                    modalPadre.classList.add("show");
+                    modalPadre.style.display = "block";
+                    document.body.classList.add("modal-open");
+
+                    Swal.fire("✅ Coordenadas actualizadas", result.message, "success");
+
+                    // Elimina la fila actual
+                    const filas = document.querySelectorAll("#tablaSinCoordenadas tbody tr");
+                    filas.forEach(fila => {
+                        const celdaId = fila.children[0].textContent.trim();
+                        if (celdaId == alojamientoSeleccionado) {
+                            fila.remove();
+                        }
+                    });
+                } else {
+                    Swal.fire("❌ Error", result.message, "error");
+                }
+            } catch (error) {
+                Swal.fire("❌ Error de conexión", "No se pudo contactar con el servidor.", "error");
+            }
+        }
+
+
+
+
+
+
+
+
+
+        function cerrarSoloModalMapa() {
+            const modalMap = document.getElementById('ModalMap');
+            const modalSinCoordenadas = document.getElementById('modalSinCoordenadas');
+
+            try {
+                // 🧹 Forzar el cierre de TODOS los modales de Bootstrap
+                document.querySelectorAll('.modal.show').forEach(modal => {
+                    modal.classList.remove('show');
+                    modal.style.display = 'none';
+                    modal.removeAttribute('aria-modal');
+                    modal.setAttribute('aria-hidden', 'true');
+                });
+
+                // 🧨 Destruye instancias de Bootstrap.Modal (por si quedaron corruptas)
+                document.querySelectorAll('.modal').forEach(modal => {
+                    const instance = bootstrap.Modal.getInstance(modal);
+                    if (instance) {
+                        instance.hide();
+                    }
+                });
+
+                // 💣 Remueve TODOS los backdrop posibles
+                document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+
+                // 🩹 Restaura el body al estado original
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
+                document.body.style.removeProperty('position');
+
+                // 🟦 Reabre modal padre limpio
+                setTimeout(() => {
+                    const padreInstance = bootstrap.Modal.getInstance(modalSinCoordenadas) || new bootstrap.Modal(modalSinCoordenadas, {
+                        backdrop: 'static',
+                        keyboard: true
+                    });
+                    padreInstance.show();
+                }, 300);
+
+            } catch (error) {
+                console.error('❌ Error forzando cierre total de modales:', error);
+            }
+        }
+
+
+
+
+
+
+
+                // Forzar limpieza de overlays cada vez que cualquier modal se oculta
+        document.addEventListener('hidden.bs.modal', function () {
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+            document.body.classList.remove('modal-open');
+            document.body.style = '';
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Categoria = 1, 2, 3, 4, o 5
+         async function actualizarCategoriaConNumero(idAlojamiento, nuevaCategoria) {
+                try {
+                    const confirmacion = await Swal.fire({
+                        title: `¿Actualizar categoría a '${nuevaCategoria}'?`,
+                        text: `Esto aplicará a los 7 idiomas del alojamiento ${idAlojamiento}.`,
+                        icon: "question",
+                        showCancelButton: true,
+                        confirmButtonText: "Sí, actualizar",
+                        cancelButtonText: "Cancelar",
+                        confirmButtonColor: "#3b82f6"
+                    });
+
+                    if (!confirmacion.isConfirmed) return;
+
+                    const response = await fetch(`/Alojamiento/ActualizarCategoriaLetra?idAlojamiento=${idAlojamiento}&categoria=${nuevaCategoria}`, {
+                        method: 'POST'
+                    });
+
+                    if (!response.ok) throw new Error("No se pudo actualizar.");
+
+                    // ✅ Actualiza todas las filas con ese ID
+                    const filas = document.querySelectorAll(`#tablaCategoriasLetra tbody tr`);
+                    filas.forEach(fila => {
+                        const celdaId = fila.children[0]?.innerText?.trim();
+                        if (celdaId === idAlojamiento.toString()) {
+                            fila.children[4].innerText = nuevaCategoria;
+                            fila.classList.remove("table-warning");
+                            fila.classList.add("table-success");
+                        }
+                    });
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: `✅ Categoría actualizada a '${nuevaCategoria}'`,
+                        confirmButtonColor: "#3b82f6"
+                    });
+
+                } catch (error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: error.message,
+                        confirmButtonColor: "#3b82f6"
+                    });
+                }
+            }
+
+
+
+
+
+
+
+
+                    function confirmarDesactivar(form) {
+            event.preventDefault(); // Evita que se envíe de inmediato
+
+            Swal.fire({
+                title: '¿Desactivar alojamiento?',
+                text: 'Esto inactivará el alojamiento en los 7 idiomas.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3b82f6', // Azul
+                cancelButtonColor: '#d33',     // Rojo
+                confirmButtonText: 'Sí, desactivar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit(); // Envía el formulario si el usuario confirma
+                }
+            });
+
+            return false; // Bloquea el envío por defecto
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                document.addEventListener('DOMContentLoaded', function () {
+          const el = document.getElementById('NombreAlojamiento');
+          // Convierte el <input> en Tom Select con búsqueda remota
+          const ts = new TomSelect(el, {
+            maxItems: 1,
+            valueField: 'nombre',     // lo que se envía en el form (name="nombre")
+            labelField: 'nombre',
+            searchField: ['nombre'],
+            persist: false,
+            create: false,
+            loadThrottle: 300,
+            placeholder: 'Nombre del Alojamiento',
+            load: function (query, callback) {
+              if (!query.length) return callback();
+              fetch(`/Alojamiento/BuscarNombres?term=${encodeURIComponent(query)}`)
+                .then(r => r.json())
+                .then(data => callback(data))
+                .catch(() => callback());
+            },
+            render: {
+              option: (data, escape) => `<div>${escape(data.nombre)}</div>`,
+              item:   (data, escape) => `<div>${escape(data.nombre)}</div>`
+            }
+          });
+
+          // Preseleccionar el valor del ViewBag (si viene con filtro activo)
+          const pre = '@(ViewBag.Nombre ?? "")';
+          if (pre) {
+            ts.addOption({ nombre: pre });
+            ts.setValue(pre, true);
+          }
+        });
+    </script>
+}

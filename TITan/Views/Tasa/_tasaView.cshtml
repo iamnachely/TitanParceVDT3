@@ -1,0 +1,288 @@
+﻿@model TITan.Models.TasaViewModel
+
+<div class="col-md-4">
+    <div class="form-floating">
+        <input asp-for="Id_Tasa" class="form-control form-control-lg" id="Id_Tasa" placeholder="ID Tasa" />
+        <label for="Id_Tasa" class="form-label-modern">
+            <i class="bi bi-hash me-2 text-primary"></i>ID Tasa
+        </label>
+        <span asp-validation-for="Id_Tasa" class="text-danger validation-message"></span>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="form-floating">
+        <select asp-for="IdiomasSeleccionados"
+                asp-items="Model.Idiomas"
+                id="selectIdioma"
+                class="form-select form-control-lg"
+                multiple>
+        </select>
+
+        <label class="form-label-modern">
+            <i class="bi bi-translate me-2 text-success"></i>Idiomas
+        </label>
+        <span asp-validation-for="IdiomasSeleccionados" class="text-danger validation-message"></span>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="form-floating">
+        <input asp-for="Id_Tipo_Tasa" class="form-control form-control-lg" id="Id_Tipo_Tasa" placeholder="Tipo de Tasa" />
+        <label for="Id_Tipo_Tasa" class="form-label-modern">
+            <i class="bi bi-percent me-2 text-success"></i>Tipo de Tasa
+        </label>
+        <span asp-validation-for="Id_Tipo_Tasa" class="text-danger validation-message"></span>
+    </div>
+</div>
+
+<style>
+    /* Estilos generales */
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #f8fdff 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Header */
+    .page-header {
+        background: linear-gradient(135deg, #81d4fa 0%, #4fc3f7 100%);
+        color: white;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(129, 212, 250, 0.3);
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+    }
+
+    .btn-outline-light {
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        color: white;
+        background: transparent;
+        border-radius: 50px;
+        padding: 0.75rem 2rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #4fc3f7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+    /* Contenido */
+    .content-section {
+        padding: 1rem 0 3rem 0;
+    }
+
+    /* Card del formulario */
+    .form-card {
+        background: white;
+        border-radius: 25px;
+        box-shadow: 0 15px 50px rgba(79, 195, 247, 0.15);
+        border: 1px solid rgba(79, 195, 247, 0.1);
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    .form-card-header {
+        background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+        padding: 2rem;
+        border-bottom: 1px solid rgba(79, 195, 247, 0.1);
+    }
+
+    .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        box-shadow: 0 8px 25px rgba(79, 195, 247, 0.3);
+    }
+
+        .icon-wrapper i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+    .form-card-header h4 {
+        font-weight: 600;
+        color: #2c5aa0;
+        margin: 0;
+    }
+
+    .form-card-body {
+        padding: 2.5rem;
+    }
+
+    /* Formulario moderno */
+    .modern-form .form-floating {
+        position: relative;
+        margin-bottom: 0.5rem;
+    }
+
+    .modern-form .form-control,
+    .modern-form .form-select {
+        border: 2px solid #e3f2fd;
+        border-radius: 15px;
+        padding: 1.25rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(5px);
+    }
+
+        .modern-form .form-control:focus,
+        .modern-form .form-select:focus {
+            border-color: #4fc3f7;
+            box-shadow: 0 0 0 0.25rem rgba(79, 195, 247, 0.25);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+    .modern-form .form-floating label {
+        padding: 1.25rem 1rem;
+        font-weight: 500;
+        color: #666;
+        transition: all 0.3s ease;
+    }
+
+    .form-label-modern i {
+        font-size: 0.9rem;
+    }
+
+    .modern-form .form-floating > .form-control:focus ~ label,
+    .modern-form .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .modern-form .form-floating > .form-select:focus ~ label,
+    .modern-form .form-floating > .form-select:not([value=""]) ~ label {
+        opacity: 0.65;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+        color: #4fc3f7;
+    }
+
+    /* Mensajes de validación */
+    .validation-message {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        background: rgba(220, 53, 69, 0.1);
+        border-radius: 8px;
+    }
+
+    /* Alerta de errores */
+    .alert-modern {
+        border: none;
+        border-radius: 15px;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 50%);
+        box-shadow: 0 4px 15px rgba(244, 67, 54, 0.1);
+    }
+
+        .alert-modern .alert-heading {
+            color: #c62828;
+            font-weight: 600;
+        }
+
+        .alert-modern ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .alert-modern li {
+            padding: 0.25rem 0;
+            color: #d32f2f;
+        }
+
+            .alert-modern li:before {
+                content: "•";
+                color: #f44336;
+                font-weight: bold;
+                margin-right: 0.5rem;
+            }
+
+    /* Botones de acción */
+    .form-actions {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(79, 195, 247, 0.1);
+    }
+
+    .btn-action {
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary.btn-action {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        border: none;
+        box-shadow: 0 6px 20px rgba(79, 195, 247, 0.4);
+    }
+
+        .btn-primary.btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.5);
+            background: linear-gradient(135deg, #29b6f6 0%, #03a9f4 100%);
+        }
+
+    .btn-outline-secondary.btn-action {
+        border: 2px solid #6c757d;
+        color: #6c757d;
+        background: transparent;
+    }
+
+        .btn-outline-secondary.btn-action:hover {
+            background: #6c757d;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+        }
+
+    /* Efectos de animación */
+
+    /* Efectos hover para inputs */
+    .modern-form .form-floating:hover .form-control,
+    .modern-form .form-floating:hover .form-select {
+        border-color: #81d4fa;
+        box-shadow: 0 2px 10px rgba(79, 195, 247, 0.1);
+    }
+
+    /* Responsive design */
+
+
+    /* Efectos adicionales */
+    .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(79, 195, 247, 0.2);
+    }
+
+    /* Estados de focus mejorados */
+    .modern-form .form-control:focus,
+    .modern-form .form-select:focus {
+        outline: none;
+        border-color: #29b6f6;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fdff 100%);
+    }
+</style>

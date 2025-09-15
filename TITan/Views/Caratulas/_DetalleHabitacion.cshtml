@@ -1,0 +1,15 @@
+﻿
+@model TITan.Models.CaratulasModel
+
+<h3>Detalle de la Habitación: @Model.NombreHabitacion</h3>
+
+<form action="/Caratulas/CargarImagen" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="idAlojamiento" value="@Model.IdAlojamiento" />
+    <input type="hidden" name="idHabitacion" value="@Model.IdHabitacion" />
+
+    <label for="file">Seleccionar imagen:</label>
+    <input type="file" name="file" id="file" required />
+
+    <button type="submit">Cargar Imagen</button>
+</form>
+

@@ -1,0 +1,422 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Actualizar Datos";
+}
+<link href="~/css/mapawebindex.css" rel="stylesheet" />
+<div class="tituloCircuito">
+    <center><h1>Actualizar Datos por Procedimiento</h1></center>
+</div>
+<br />
+<br />
+@* <h4 class="text-center mb-4">Actualizar Datos por Procedimiento</h4> *@
+
+@if (TempData["AlertaMensaje"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["AlertaMensaje"]
+    </div>
+}
+
+<div class="botonera-modern">
+    <button class="btn-modern btn-inicio" onclick="mostrarFormulario('formInicio')">
+        🌀 <span>Actualizar Inicio</span>
+    </button>
+    <button class="btn-modern btn-destino" onclick="mostrarFormulario('formDestino')">
+        🏨 <span>Alojamiento Destino</span>
+    </button>
+    <button class="btn-modern btn-combinado" onclick="mostrarFormulario('formCombinado')">
+        🧩 <span>Alojamiento Combinado</span>
+    </button>
+</div>
+
+
+
+
+
+<!-- Formulario Actualizar INICIO -->
+<div id="formInicio" class="formulario" style="display:none;">
+    <form asp-action="EjecutarInicio" method="post">
+        <div class="row">
+            <label for="TipoServicio">Tipo Servicio</label>
+            <select class="form-control mb-2 tom-select" name="TipoServicio" id="TipoServicio">
+                <option value="">-- Tipo Servicio --</option>
+                @foreach (var tipo in (IEnumerable<dynamic>)ViewBag.TiposServicio)
+                {
+                    <option value="@tipo.id_tipo_servicio">@tipo.id_tipo_servicio</option>
+                }
+            </select>
+
+            <label for="IdCampanya">Campaña</label>
+            <select class="form-control mb-2 tom-select" name="IdCampanya" id="IdCampanya">
+                <option value="">-- Campaña --</option>
+                @foreach (var camp in (IEnumerable<dynamic>)ViewBag.Campanyas)
+                {
+                    <option value="@camp.id_campanya">@camp.nombre</option>
+                }
+            </select>
+
+            <label for="Destino">Destino</label>
+            <select class="form-control mb-2 tom-select" name="Destino" id="Destino">
+                <option value="">-- Destino --</option>
+                @foreach (var dest in (IEnumerable<dynamic>)ViewBag.Destinos)
+                {
+                    <option value="@dest.id_destino">@dest.id_destino</option>
+                }
+            </select>
+
+            <label for="IdIdioma">Idioma</label>
+            <select class="form-control mb-2 tom-select" name="IdIdioma" id="IdIdioma">
+                <option value="">-- Idioma --</option>
+                @foreach (var idioma in (IEnumerable<dynamic>)ViewBag.Idiomas)
+                {
+                    <option value="@idioma.id_idioma">@idioma.nombre</option>
+                }
+            </select>
+
+            <label for="IdMoneda">Moneda</label>
+            <select class="form-control mb-2 tom-select" name="IdMoneda" id="IdMoneda">
+                <option value="">-- Moneda --</option>
+                @foreach (var moneda in (IEnumerable<dynamic>)ViewBag.Monedas)
+                {
+                    <option value="@moneda.id_moneda">@moneda.id_moneda</option>
+                }
+            </select>
+
+            <label for="Origen">Origen</label>
+            <select class="form-control mb-2 tom-select" name="Origen" id="Origen">
+                <option value="">-- Origen --</option>
+                @foreach (var orig in (IEnumerable<dynamic>)ViewBag.Origenes)
+                {
+                    <option value="@orig.id_destino">@orig.id_destino</option>
+                }
+            </select>
+
+            <label for="IdPaisOrigen">País Origen</label>
+            <select class="form-control mb-2 tom-select" name="IdPaisOrigen" id="IdPaisOrigen">
+                <option value="">-- País Origen --</option>
+                @foreach (var pais in (IEnumerable<dynamic>)ViewBag.PaisesOrigen)
+                {
+                    <option value="@pais.id_pais">@pais.nombre</option>
+                }
+            </select>
+        </div>
+        <center>
+            <button class="btn-guardar-mapa">Ejecutar Inicio</button>
+        </center>
+    </form>
+</div>
+
+
+<!-- Formulario Alojamiento DESTINO -->
+<div id="formDestino" class="formulario" style="display:none;">
+    <form asp-action="EjecutarAlojamientoDestino" method="post">
+        <div class="row">
+            <label for="IdIdioma">Idioma</label>
+            <select class="form-control mb-2 tom-select" name="IdIdioma" id="IdIdioma">
+                <option value="">-- Idioma --</option>
+                @foreach (var idioma in (IEnumerable<dynamic>)ViewBag.Idiomas)
+                {
+                    <option value="@idioma.id_idioma">@idioma.nombre</option>
+                }
+            </select>
+
+            <label for="IdTipoServicio">Tipo Servicio</label>
+            <select class="form-control mb-2 tom-select" name="IdTipoServicio" id="IdTipoServicio">
+                <option value="">-- Tipo Servicio --</option>
+                @foreach (var tipo in (IEnumerable<dynamic>)ViewBag.TiposServicio)
+                {
+                    <option value="@tipo.id_tipo_servicio">@tipo.id_tipo_servicio</option>
+                }
+            </select>
+
+            <label for="IdCampanya">Campaña</label>
+            <select class="form-control mb-2 tom-select" name="IdCampanya" id="IdCampanya">
+                <option value="">-- Campaña --</option>
+                @foreach (var camp in (IEnumerable<dynamic>)ViewBag.Campanyas)
+                {
+                    <option value="@camp.id_campanya">@camp.nombre</option>
+                }
+            </select>
+
+            <label for="IdMoneda">Moneda</label>
+            <select class="form-control mb-2 tom-select" name="IdMoneda" id="IdMoneda">
+                <option value="">-- Moneda --</option>
+                @foreach (var moneda in (IEnumerable<dynamic>)ViewBag.Monedas)
+                {
+                    <option value="@moneda.id_moneda">@moneda.id_moneda</option>
+                }
+            </select>
+
+            <label for="IdPaisOrigen">País Origen</label>
+            <select class="form-control mb-2 tom-select" name="IdPaisOrigen" id="IdPaisOrigen">
+                <option value="">-- País Origen --</option>
+                @foreach (var pais in (IEnumerable<dynamic>)ViewBag.PaisesOrigen)
+                {
+                    <option value="@pais.id_pais">@pais.nombre</option>
+                }
+            </select>
+
+            <label for="IdOrigen">Origen</label>
+            <select class="form-control mb-2 tom-select" name="IdOrigen" id="IdOrigen">
+                <option value="">-- Origen --</option>
+                @foreach (var orig in (IEnumerable<dynamic>)ViewBag.Origenes)
+                {
+                    <option value="@orig.id_destino">@orig.id_destino</option>
+                }
+            </select>
+
+            <label for="IdPaisDestino">País Destino</label>
+            <select class="form-control mb-2 tom-select" name="IdPaisDestino" id="IdPaisDestino">
+                <option value="">-- País Destino --</option>
+                @foreach (var pais in (IEnumerable<dynamic>)ViewBag.PaisesDestino)
+                {
+                    <option value="@pais.id_pais">@pais.nombre</option>
+                }
+            </select>
+
+            <label for="IdDestino">Destino</label>
+            <select class="form-control mb-2 tom-select" name="IdDestino" id="IdDestino">
+                <option value="">-- Destino --</option>
+                @foreach (var dest in (IEnumerable<dynamic>)ViewBag.Destinos)
+                {
+                    <option value="@dest.id_destino">@dest.id_destino</option>
+                }
+            </select>
+        </div>
+        <center>
+            <button class="btn-guardar-mapa">Ejecutar Alojamiento Destino</button>
+        </center>
+    </form>
+</div>
+
+
+
+
+<!-- Formulario Alojamiento COMBINADO -->
+<!-- Formulario Alojamiento COMBINADO -->
+<div id="formCombinado" class="formulario" style="display:none;">
+    <form asp-action="EjecutarAlojamientoCombinado" method="post">
+        <div class="row">
+            <label for="IdIdioma">Idioma</label>
+            <select class="form-control mb-2 tom-select" name="IdIdioma" id="IdIdioma">
+                <option value="">-- Idioma --</option>
+                @foreach (var idioma in (IEnumerable<dynamic>)ViewBag.Idiomas)
+                {
+                    <option value="@idioma.id_idioma">@idioma.nombre</option>
+                }
+            </select>
+
+            <label for="IdTipoServicio">Tipo Servicio</label>
+            <select class="form-control mb-2 tom-select" name="IdTipoServicio" id="IdTipoServicio">
+                <option value="">-- Tipo Servicio --</option>
+                @foreach (var tipo in (IEnumerable<dynamic>)ViewBag.TiposServicio)
+                {
+                    <option value="@tipo.id_tipo_servicio">@tipo.id_tipo_servicio</option>
+                }
+            </select>
+
+            <label for="IdCampanya">Campaña</label>
+            <select class="form-control mb-2 tom-select" name="IdCampanya" id="IdCampanya">
+                <option value="">-- Campaña --</option>
+                @foreach (var camp in (IEnumerable<dynamic>)ViewBag.Campanyas)
+                {
+                    <option value="@camp.id_campanya">@camp.nombre</option>
+                }
+            </select>
+
+            <label for="IdMoneda">Moneda</label>
+            <select class="form-control mb-2 tom-select" name="IdMoneda" id="IdMoneda">
+                <option value="">-- Moneda --</option>
+                @foreach (var moneda in (IEnumerable<dynamic>)ViewBag.Monedas)
+                {
+                    <option value="@moneda.id_moneda">@moneda.id_moneda</option>
+                }
+            </select>
+
+            <label for="IdPaisOrigen">País Origen</label>
+            <select class="form-control mb-2 tom-select" name="IdPaisOrigen" id="IdPaisOrigen">
+                <option value="">-- País Origen --</option>
+                @foreach (var pais in (IEnumerable<dynamic>)ViewBag.PaisesOrigen)
+                {
+                    <option value="@pais.id_pais">@pais.nombre</option>
+                }
+            </select>
+
+            <label for="IdOrigen">Origen</label>
+            <select class="form-control mb-2 tom-select" name="IdOrigen" id="IdOrigen">
+                <option value="">-- Origen --</option>
+                @foreach (var orig in (IEnumerable<dynamic>)ViewBag.Origenes)
+                {
+                    <option value="@orig.id_destino">@orig.id_destino</option>
+                }
+            </select>
+
+            <label for="IdPaisDestino">País Destino</label>
+            <input class="form-control mb-2" name="IdPaisDestino" id="IdPaisDestino" placeholder="Ejemplo: CU / CU" />
+
+            <label for="IdDestino">Destino</label>
+            <input class="form-control mb-2" name="IdDestino" id="IdDestino" placeholder="Ejemplo: Varadero / Varadero" />
+        </div>
+        <center>
+            <button class="btn-guardar-mapa">Ejecutar Alojamiento Combinado</button>
+        </center>
+    </form>
+</div>
+
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+
+@section Scripts {
+    <script>
+        function mostrarFormulario(id) {
+            document.querySelectorAll(".formulario").forEach(f => f.style.display = "none");
+            document.getElementById(id).style.display = "block";
+        }
+
+          // Inicializar todos los selects con clase "tom-select"
+        document.addEventListener("DOMContentLoaded", function () {
+                 document.querySelectorAll('.tom-select').forEach(function (el) {
+                     new TomSelect(el, {
+                         create: false,
+                         placeholder: 'Seleccione una opción',
+                         sortField: {
+                             field: 'text',
+                             direction: 'asc'
+                         }
+                     });
+                 });
+             });
+
+             function mostrarFormulario(id) {
+                 document.querySelectorAll(".formulario").forEach(f => f.style.display = "none");
+                 document.getElementById(id).style.display = "block";
+             }
+    </script>
+}
+
+
+
+<style>
+    body {
+        background: linear-gradient(to right, #f0f9ff, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+        color: #1e3a8a;
+        margin: 0;
+        padding: 0;
+    }
+
+    h4 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: #0c4a6e;
+    }
+
+    .formulario {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 30px;
+        margin: 30px auto;
+        box-shadow: 0 10px 30px rgba(0, 115, 230, 0.1);
+        border: 2px solid #cfeafe;
+        max-width: 650px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px 14px;
+        border: 1px solid #b6d8f5;
+        background-color: #f8fbff;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #60a5fa;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.25);
+        }
+
+    .alert {
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: center;
+        padding: 12px 20px;
+        background: #dbeafe;
+        border: 1px solid #93c5fd;
+        color: #1e3a8a;
+    }
+
+    /* MODERN BUTTON CONTAINER */
+    .botonera-modern {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 2.5rem;
+    }
+
+    .btn-modern {
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        border: 2px solid transparent;
+        border-radius: 16px;
+        padding: 16px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e3a8a;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease-in-out;
+        cursor: pointer;
+        min-width: 230px;
+        text-align: center;
+        text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+        .btn-modern:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-modern span {
+            display: inline-block;
+            transform: translateY(1px);
+        }
+
+    /* INDIVIDUAL BUTTON STYLES */
+    .btn-inicio {
+        background: linear-gradient(135deg, #93c5fd, #3b82f6);
+        color: white;
+        border-color: #60a5fa;
+    }
+
+        .btn-inicio:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+    .btn-destino {
+        background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+        color: white;
+        border-color: #38bdf8;
+    }
+
+        .btn-destino:hover {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+        }
+
+    .btn-combinado {
+        background: linear-gradient(135deg, #c7eefe, #a7d8ec);
+        color: white;
+        border-color: #78bfdc;
+    }
+
+        .btn-combinado:hover {
+            background: linear-gradient(135deg, #8dc3d9, #86c8e3);
+        }
+</style>

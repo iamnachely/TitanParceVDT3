@@ -1,0 +1,112 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.Proveedor_KronosViewModel>
+@{
+    ViewData["Title"] = "Proveedor Kronos";
+}
+<div class="titulo">
+    <center>
+        <h1>Proveedor Kronos</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div>
+        <form class="form-inline" asp-action="Index">
+            <div class="search-container">
+                <input type="text" placeholder="Buscar..." name="search" id="search" />
+                <span class="search-icon" onclick="this.closest('form').submit();">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Proveedor</th>
+            <th>Id Empresa</th>
+            <th>Id Kronos</th>
+
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Proveedor</td>
+                <td>@item.Id_Empresa</td>
+                <td>@item.Id_Kronos</td>
+                <td>
+                    <button class="btn-borde-rojoA" onclick="confirmarEliminar(@item.Id_Proveedor, @item.Id_Empresa, @item.Id_Kronos)">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmarEliminar(idProveedor, idEmpresa, idKronos) {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: 'Esta accion eliminara el proveedor.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3b82f6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Si, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`/Proveedor_Kronos/Eliminar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        Id_Proveedor: idProveedor.toString(),
+                        Id_Empresa: idEmpresa.toString(),
+                        Id_Kronos: idKronos.toString()
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = data.redirectUrl;
+                    }
+                })
+                .catch(error => {
+                    Swal.fire('Error', 'No se pudo eliminar: ' + error, 'error');
+                });
+            }
+        });
+    }
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+        const alertaTipo = '@TempData["AlertaTipo"]';
+        const alertaMensaje = '@TempData["AlertaMensaje"]';
+
+        if (alertaTipo && alertaMensaje) {
+            Swal.fire({
+                icon: alertaTipo,
+                title: alertaTipo === 'success' ? '¡Éxito!' : 'Error',
+                text: alertaMensaje,
+                confirmButtonColor: '#3b82f6',
+            
+            });
+        }
+    });
+</script>

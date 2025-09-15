@@ -1,0 +1,431 @@
+﻿@model IPagedList<TITan.Models.Servicio_Itinerario2ViewModel>
+@using X.PagedList
+
+@{
+    ViewData["Title"] = "Servicio Itinerario";
+}
+
+@{
+    var idsMostrados = new HashSet<int>();
+}
+@* @if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger shadow-sm rounded">
+        <strong>@TempData["Error"]</strong><br />
+        <small>@TempData["StackTrace"]</small>
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success shadow-sm rounded">
+        ✅ @TempData["Success"]
+    </div>
+} *@
+
+<div class="barra-titulo-gradient text-center mb-4">
+    <span> Servicio Itinerario </span>
+</div>
+
+<br />
+<br />
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-2">
+        <input name="Id_Servicio" class="form-control" placeholder="ID Servicio" />
+    </div>
+    <div class="col-md-2">
+        <input name="Segmento" class="form-control" placeholder="Segmento" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Proveedor" class="form-control" placeholder="ID Proveedor" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Estacion_Origen" class="form-control" placeholder="Estación Origen" />
+    </div>
+    <div class="col-md-2">
+        <input name="Origen" class="form-control" placeholder="Origen" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Idioma" class="form-control" placeholder="ID Idioma" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Pais_Origen" class="form-control" placeholder="País Origen" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Estacion_Destino" class="form-control" placeholder="Estación Destino" />
+    </div>
+    <div class="col-md-2">
+        <input name="Destino" class="form-control" placeholder="Destino" />
+    </div>
+    <div class="col-md-2">
+        <input name="Id_Pais_Destino" class="form-control" placeholder="País Destino" />
+    </div>
+    <div class="col-md-2">
+        <input name="Vuelo" class="form-control" placeholder="Vuelo" />
+    </div>
+    <div class="col-md-2">
+        <input name="Fecha_Salida" type="date" class="form-control" placeholder="Fecha Salida" />
+    </div>
+    <div class="col-md-2">
+        <input name="Hora_Salida" class="form-control" placeholder="Hora Salida" />
+    </div>
+    <div class="col-md-2">
+        <input name="Fecha_Regreso" type="date" class="form-control" placeholder="Fecha Regreso" />
+    </div>
+    <div class="col-md-2">
+        <input name="Hora_Regreso" class="form-control" placeholder="Hora Regreso" />
+    </div>
+    <div class="col-md-2">
+        <input name="Clase" class="form-control" placeholder="Clase" />
+    </div>
+    <div class="col-md-2">
+        <select name="Conexion" class="form-select">
+            <option value="">¿Conexión?</option>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-search"></i> Buscar
+        </button>
+    </div>
+</form>
+
+
+
+
+
+
+
+
+
+
+<br />
+<br />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* <h2 class="mb-4">Listado Servicio Itinerario</h2> *@
+<div class="table-responsive2">
+<table class="modern-table">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID Servicio</th>
+            <th>Segmento</th>
+            <th>Proveedor</th>
+            <th>Estación Origen</th>
+            <th>Origen</th>
+            <th>Idioma</th>
+            <th>País Origen</th>
+            <th>Estación Destino</th>
+            <th>Destino</th>
+            <th>País Destino</th>
+            <th>Vuelo</th>
+            <th>F. Salida</th>
+            <th>H. Salida</th>
+            <th>F. Regreso</th>
+            <th>H. Regreso</th>
+            <th>Clase</th>
+            <th>Conexión</th>
+                <th>Acciones</th> <!-- 🚨 Nueva columna -->
+        </tr>
+    </thead>
+    <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id_Servicio</td>
+                    <td>@item.Segmento</td>
+                    <td>@item.Id_Proveedor</td>
+                    <td>@item.Id_Estacion_Origen</td>
+                    <td>@item.Origen</td>
+                    <td>@item.Id_Idioma</td>
+                    <td>@item.Id_Pais_Origen</td>
+                    <td>@item.Id_Estacion_Destino</td>
+                    <td>@item.Destino</td>
+                    <td>@item.Id_Pais_Destino</td>
+                    <td>@item.Vuelo</td>
+                    <td>@(item.Fecha_Salida.HasValue? item.Fecha_Salida.Value.ToString("yyyy-MM-dd") : "")</td>
+                    <td>@item.Hora_Salida</td>
+                    <td>@(item.Fecha_Regreso.HasValue? item.Fecha_Regreso.Value.ToString("yyyy-MM-dd") : "")</td>
+                    <td>@item.Hora_Regreso</td>
+                    <td>@item.Clase</td>
+                    <td>@(item.Conexion ? "Sí" : "No")</td>
+                    <td>
+                        @if (!idsMostrados.Contains(item.Id_Servicio))
+                        {
+                            idsMostrados.Add(item.Id_Servicio);
+                            <a asp-action="Editar" asp-route-id="@item.Id_Servicio"
+                               class="btn btn-sm"
+                               style="background-color: #e0f2fe; color: #0ea5e9;"
+                               title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        }
+
+                        <form asp-action="Eliminar" method="post" class="d-inline eliminar-form">
+                            <input type="hidden" name="idServicio" value="@item.Id_Servicio" />
+                            <input type="hidden" name="segmento" value="@item.Segmento" />
+                            <button type="button"
+                                    class="btn btn-sm eliminar-btn"
+                                    style="background-color: #e0f2fe; color: #FF0000;"
+                                    title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+
+                    </td>
+
+                </tr>
+            }
+
+    </tbody>
+</table>
+</div>
+<div class="pagination-container mt-4">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+@* Alertas
+1. Slider falta formato 1, 2 0 3.
+2. Servicio Itinerario con mas de 2 segmentos
+3. Destino fuera del contenedor
+4. ALojamientos_Destinos sin longitud y latitud
+5. Alojamiento Destino con categoria en letras
+ *@
+
+
+
+
+
+
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+              const success = @Html.Raw(Json.Serialize(TempData["Success"]));
+              const error = @Html.Raw(Json.Serialize(TempData["Error"]));
+
+              if (success) {
+                  Swal.fire({
+                      icon: 'success',
+                      title: '¡Éxito!',
+                      text: success,
+                      confirmButtonColor: '#3b82f6'
+                  });
+              }
+
+              if (error) {
+                  Swal.fire({
+                      icon: 'error',
+                      title: 'Error',
+                      text: error,
+                      confirmButtonColor: '#3b82f6'
+                  });
+              }
+          });
+
+
+
+
+          //Eliminar
+        // Mostrar mensajes de éxito o error
+        const success = @Html.Raw(Json.Serialize(TempData["Success"]));
+        const error = @Html.Raw(Json.Serialize(TempData["Error"]));
+
+        if (success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Éxito',
+                text: success,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+
+        if (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error,
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+
+        // Confirmar antes de eliminar con texto flotante
+        document.querySelectorAll('.eliminar-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const form = this.closest('form');
+                const idServicio = form.querySelector('input[name="idServicio"]').value;
+                const segmento = form.querySelector('input[name="segmento"]').value;
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: '¿Estás seguro?',
+                    html: `¿Estás seguro de eliminar el <b>segmento ${segmento}</b> del <b>servicio ${idServicio}</b>?`,
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonColor: '#3b82f6',
+                    cancelButtonColor: '#d33'
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        font-size: 0.75rem; /* más pequeño */
+    }
+
+        .modern-table thead th {
+            background: linear-gradient(135deg, #00b3ff, #73bbfa);
+            color: white;
+            font-weight: 800;
+            padding: 8px 10px;
+            text-align: center;
+            font-size: 0.75rem; /* más pequeño */
+        }
+
+        .modern-table tbody tr {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(0, 179, 255, 0.05);
+                transform: scale(1.01);
+            }
+
+        .modern-table td {
+            padding: 8px 10px;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.70rem; /* aún más pequeño */
+        }
+
+
+
+
+
+
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .pagination {
+        display: flex;
+        gap: 6px;
+        list-style: none;
+        padding: 0;
+    }
+
+        .pagination li {
+            display: inline;
+        }
+
+            .pagination li a,
+            .pagination li span {
+                display: block;
+                padding: 6px 12px;
+                border-radius: 8px;
+                background: #e2e8f0;
+                color: #1e3a8a;
+                text-decoration: none;
+                transition: background 0.2s ease;
+                font-size: 0.8rem;
+            }
+
+            .pagination li.active span {
+                background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+                color: white;
+                font-weight: 600;
+            }
+
+            .pagination li a:hover {
+                background: #cbd5e1;
+            }
+
+
+
+    .table-responsive2 {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 1rem;
+        background-color: #ffffff;
+        margin-bottom: 1.5rem;
+        max-height: 800px;
+        overflow-y: auto;
+    }
+
+
+
+
+
+
+
+
+
+
+
+    .alert {
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+        font-size: 0.95rem;
+    }
+
+    .alert-danger {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border-left: 6px solid #ef4444;
+    }
+
+    .alert-success {
+        background-color: #dcfce7;
+        color: #14532d;
+        border-left: 6px solid #22c55e;
+    }
+</style>

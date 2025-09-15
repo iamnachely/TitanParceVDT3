@@ -1,0 +1,33 @@
+﻿@model TITan.Models.CaratulasModel
+@{
+    ViewBag.Title = "Cargar Carátulas";
+}
+
+<h2>Cargar Carátulas</h2>
+
+<!-- Formulario para cargar el ID de Alojamiento -->
+<div>
+    <label for="idAlojamiento">ID Alojamiento:</label>
+    <input type="number" id="idAlojamiento" name="idAlojamiento" required />
+    <button type="button" onclick="obtenerHabitaciones()">Buscar Habitaciones</button>
+</div>
+
+<!-- Div para mostrar la lista de habitaciones -->
+<div id="habitacionesContainer"></div>
+
+<!-- Script para obtener las habitaciones del alojamiento -->
+<script>
+    function obtenerHabitaciones() {
+        var idAlojamiento = $('#idAlojamiento').val();
+        console.log("Buscando habitaciones para el ID de alojamiento: " + idAlojamiento);
+
+        $.post('/Caratulas/ObtenerHabitaciones', { idAlojamiento: idAlojamiento }, function (data) {
+            console.log("Habitaciones obtenidas: ", data);
+            $('#habitacionesContainer').html(data);
+        }).fail(function () {
+            console.error("Error al obtener las habitaciones.");
+        });
+    }
+</script>
+
+

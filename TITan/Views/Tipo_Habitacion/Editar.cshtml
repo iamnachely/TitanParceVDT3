@@ -1,0 +1,123 @@
+﻿@model TITan.Models.Tipo_HabitacionViewModel
+
+@{
+    ViewData["Title"] = "Editar Tipo Habitacion";
+}
+
+<style>
+    form {
+        max-width: 800px; /* Ajustamos el ancho */
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .form-group {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    .btn-success, .btn-secondary {
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background-color: transparent;
+        border: 2px solid;
+        transition: all 0.3s ease;
+        width: 45%;
+    }
+
+    .btn-success {
+        color: #00bfff;
+        border-color: #00bfff;
+    }
+
+    .btn-secondary {
+        color: #6c757d;
+        border-color: #6c757d;
+    }
+
+    .btn-success:hover {
+        background-color: #00bfff;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .d-flex {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+
+<h2>Editar Tipo Habitación</h2>
+<br />
+<form asp-action="EditarTipo_Habitacion" method="post" class="shadow p-4 bg-white rounded">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="Id_Tipo_Habitacion">Id Tipo Habitación</label>
+            <input type="text" class="form-control" id="Id_Alojamiento" value="@Model.Id_Tipo_Habitacion"  />
+            <input type="hidden" asp-for="Id_Tipo_Habitacion" />
+        </div>
+
+
+@*         <div class="form-group form-col">
+            <label for="Id_Idioma"> Idiomas</label>
+            <select asp-for="Id_Idioma" class="form-control" asp-items="Model.Idiomas">
+                <option value="">Seleccione un Usuario</option>
+            </select>
+            <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+        </div> *@
+
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var state in ViewData.ModelState)
+                {
+                    foreach (var error in state.Value.Errors)
+                    {
+                        <li>Error en @state.Key: @error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between">
+        <input type="submit" value="Guardar" class="btn btn-success btn-lg px-5" />
+        <a asp-action="Index" class="btn btn-secondary btn-lg px-5">Regresar</a>
+    </div>
+</form>

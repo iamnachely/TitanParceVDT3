@@ -1,0 +1,97 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.AlojamientoViajeViewModel>
+
+@{
+    ViewData["Title"] = "Alojamiento Viaje";
+}
+
+<!-- Estilos CSS personalizados -->
+<style>
+  
+</style>
+
+<!-- Contenido de la página -->
+<!-- Contenido de la página -->
+<div class="titulo">
+    <center>
+        <h1>Alojamiento Viaje</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear
+    </a>
+    <div >
+        <form class="form-inline" asp-action="Index">
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </form>
+    </div>
+</div>
+<br />
+<!-- Tabla con clase de Bootstrap para alternar colores -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Codigo Alojamiento</th>
+            <th>Tipo Alojamiento</th>
+            <th>Destino</th>
+            <th>Idioma</th>
+            <th>Pais</th>
+            <th>Nombre</th>
+            <th>Referencia 1</th>
+           @*  <th>Caratula</th> *@
+           @*  <th>Descripcion</th> *@
+            <th>Referencia 2</th>
+            <th>Grupo</th>
+           @*  <th>Categoria</th> *@
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CodigoAlojamiento</td>
+                <td>@item.NombreTipoAlojamiento</td>
+                <td>@item.NombreDestino</td>
+                <td>@item.CodigoIdioma</td>
+                <td>@item.CodigoPais</td>
+                <td>@item.Nombre</td>
+                <td>@item.Referencia1</td>
+                @* <td>@item.Caratula</td> *@
+      @*           <td>@item.Descripcion</td> *@
+                <td>@item.Referencia2</td>
+                <td>@item.Grupo</td>
+               @*  <td>@item.Categoria</td> *@
+                <td>
+
+
+                    @*                     <a asp-action="Delete"
+                asp-route-id_alojamiento="@item.Id_Alojamiento"
+                asp-route-id_habitacion="@item.Id_Habitacion"
+                asp-route-id_idioma="@item.Id_Idioma"
+                asp-route-id_tipo_habitacion="@item.Id_Tipo_Habitacion"
+                asp-route-codigo="@item.Codigo"
+                asp-route-nombre="@item.Nombre"
+                asp-route-grupo="@item.Grupo"
+                asp-route-nota="@item.Nota"
+
+                class="btn-eliminar">
+                <i class="fa fa-trash"></i>
+                <i class="bi bi-trash3"></i> &nbsp;
+                </a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

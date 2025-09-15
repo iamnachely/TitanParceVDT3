@@ -1,0 +1,50 @@
+﻿@model TITan.Models.FiltroViewModel
+
+@{
+    ViewData["Title"] = "Editar Filtro";
+}
+
+<h1>Editar Filtro</h1>
+
+<h4>Filtro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditarFiltro" method="post">
+            @Html.Partial("_FiltroView", Model)
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+
+        <a asp-action="Index" class="btn btn-secondary mt-2">Volver a la lista</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+
+        @if (TempData["AlertaTipo"] != null && TempData["AlertaMensaje"] != null)
+        {
+            <text>
+                    Toast.fire({
+                        icon: '@TempData["AlertaTipo"]',
+                        title: '@TempData["AlertaMensaje"]'
+                    });
+            </text>
+        }
+    </script>
+}

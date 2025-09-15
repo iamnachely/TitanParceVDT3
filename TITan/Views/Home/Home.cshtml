@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Slider</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        /* Contenedor principal del slider */
+        .slider-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+            background-color: #f7f7f7;
+        }
+
+        /* Contenedor de las tarjetas */
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            will-change: transform; /* Optimización de rendimiento */
+        }
+
+        /* Estilo de las tarjetas */
+        .card {
+            width: 300px;
+            height: 180px;
+            margin: 0 10px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+            /* Tarjeta más grande para el centro */
+            .card.active {
+                transform: scale(1.2);
+                z-index: 10;
+            }
+
+        /* Información de la tarjeta */
+        .card-info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+            .card-info h3 {
+                margin: 0;
+                font-size: 16px;
+            }
+
+            .card-info p {
+                font-size: 12px;
+                margin: 0;
+            }
+
+        /* Botones de navegación */
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            font-size: 24px;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+            .slider-button.left {
+                left: 10px;
+            }
+
+            .slider-button.right {
+                right: 10px;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <button class="slider-button left" onclick="prevSlide()">&#10094;</button>
+        <div class="slider" id="slider">
+            <!-- Tarjetas del slider -->
+            <!-- Las tarjetas se repiten para permitir el efecto circular -->
+        </div>
+        <button class="slider-button right" onclick="nextSlide()">&#10095;</button>
+    </div>
+
+    <script>
+        const cardData = [
+            { bg: 'https://via.placeholder.com/180', title: 'Mount Forel', location: 'Greenland' },
+            { bg: 'https://via.placeholder.com/180', title: 'Eco Camping', location: 'Patagonia' },
+            { bg: 'https://via.placeholder.com/180', title: 'Mount Everest', location: 'Nepal' },
+            { bg: 'https://via.placeholder.com/180', title: 'Andes Mountain', location: 'Chile' },
+            { bg: 'https://via.placeholder.com/180', title: 'Rocky Mountain', location: 'Canada' },
+            { bg: 'https://via.placeholder.com/180', title: 'Kilimanjaro', location: 'Tanzania' },
+            { bg: 'https://via.placeholder.com/180', title: 'Alps', location: 'Switzerland' },
+            { bg: 'https://via.placeholder.com/180', title: 'Mount Forel', location: 'Greenland' },
+            { bg: 'https://via.placeholder.com/180', title: 'Eco Camping', location: 'Patagonia' },
+            { bg: 'https://via.placeholder.com/180', title: 'Mount Everest', location: 'Nepal' },
+            { bg: 'https://via.placeholder.com/180', title: 'Andes Mountain', location: 'Chile' },
+            { bg: 'https://via.placeholder.com/180', title: 'Rocky Mountain', location: 'Canada' },
+            { bg: 'https://via.placeholder.com/180', title: 'Kilimanjaro', location: 'Tanzania' },
+            { bg: 'https://via.placeholder.com/180', title: 'Alps', location: 'Switzerland' }
+        ];
+        const slider = document.getElementById('slider');
+        let currentIndex = 6;
+
+        // Función para generar las tarjetas del slider
+        function generateCards() {
+            cardData.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.style.backgroundImage = `url('${card.bg}')`;
+                cardElement.innerHTML = `<div class="card-info"><h3>${card.title}</h3><p>${card.location}</p></div>`;
+                slider.appendChild(cardElement);
+            });
+        }
+
+        function updateActiveCard() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.remove('active'));
+            if (cards[currentIndex]) {
+                cards[currentIndex].classList.add('active');
+            }
+        }
+
+        function updateSliderPosition() {
+            const cardWidth = 300; // Width of each card
+            const gap = 20; // Gap between cards
+            const offset = (currentIndex - 6) * (cardWidth + gap);
+            slider.style.transform = `translateX(-${offset}px)`;
+            updateActiveCard();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % cardData.length;
+            updateSliderPosition();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + cardData.length) % cardData.length;
+            updateSliderPosition();
+        }
+
+        window.onload = () => {
+            generateCards();
+            updateSliderPosition();
+        };
+
+        setInterval(nextSlide, 3000); // Automatic slide every 3 seconds
+    </script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.NewblueViewModel>
+
+@{
+    ViewData["Title"] = "NewBlue PT Integración";
+}
+
+<div class="titulo">
+    <center><h1>Integración Newblue PT </h1></center>
+</div>
+<br />
+<br />
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+
+        @*  <h2>Gestión de ofertas Newblue.</h2> *@
+        <form method="post" asp-action="crearServicio" asp-controller="NewbluePT">
+            <input type="hidden" id="Dias" name="Dias" />
+            <div class="form-row">
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        @*  <h4 class="text-center font-weight-bold">Selección de Rutas y Promociones</h4> *@
+                        <h4 class="text-center font-weight-bold">Gestión de ofertas Newblue PT.</h4>
+                    </div>
+                </div>
+                <!-- Selección de Orígenes -->
+                <!-- Selección de Orígenes -->
+                <div class="form-group form-col">
+                    <label for="Origenes">Orígenes</label>
+                    <select name="Origenes" id="Origenes" class="form-control">
+                        <option value="">Seleccione un Origen</option>
+
+
+
+                        <!-- Jolidey adaptados -->
+
+                        <option value="BCN">Barcelona</option>
+                        <option value="LIS">Lisboa</option>
+
+                    </select>
+                </div>
+
+                <!-- Selección de Destinos -->
+                <div class="form-group form-col">
+                    <label for="DestinosSelect">Destinos</label>
+                    <select id="DestinosSelect" name="DestinosSelect" class="form-control">
+                        <option value=""></option>
+                        <optgroup label="República Dominicana">
+                            <option value="La Romana">Bayahibe y La Romana</option>
+                            <option value="Punta Cana">Punta Cana  </option>
+                        </optgroup>
+                        <optgroup label="México">
+                            <option value="Playa Mujeres y Costa Mujeres">Playa Mujeres y Costa Mujeres</option>
+                            <option value="Riviera Maya">Riviera Maya </option>
+                            <option value="Cancún">Cancún</option>
+                        </optgroup>
+                        <optgroup label="Cuba">
+                            <option value="Varadero">Varadero</option>
+                            <option value="La Habana">La Habana</option>
+                        </optgroup>
+                        <optgroup label="Africa">
+                            <option value="Zanzibar">Zanzibar</option>
+
+                        </optgroup>
+
+                        <optgroup label="Barbados">
+                            <option value="Barbados">Barbados</option>
+
+                        </optgroup>
+                        <optgroup label="Colombia">
+                            <option value="Colombia">Colombia</option>
+
+                        </optgroup>
+                        <optgroup label="Albania">
+                            <option value="Albania">Albania</option>
+
+                        </optgroup>
+                    </select>
+                </div>
+
+                @*                 <div class="form-group form-col">
+                    <label for="DestinosSelect">Destinos</label>
+                    <select id="DestinosSelect" name="DestinosSelect" class="form-control">
+                        <option value=""></option>
+                        <optgroup label="República Dominicana">
+                            <option value="La Romana">Bayahibe y La Romana - Cyber Days</option>
+                            <option value="Punta Cana">Punta Cana - Cyber Days </option>
+                        </optgroup>
+                        <optgroup label="México">
+                            <option value="Playa Mujeres y Costa Mujeres">Playa Mujeres y Costa Mujeres</option>
+                            <option value="Riviera Maya">Riviera Maya - Cyber Days</option>
+                            <option value="Cancún">Cancún - Cyber Days</option>
+                        </optgroup>
+                        <optgroup label="Cuba">
+                            <option value="Varadero">Varadero</option>
+                            <option value="La Habana">La Habana</option>
+                        </optgroup>
+                        <optgroup label="Africa">
+                            <option value="Zanzibar">Zanzibar</option>
+
+                        </optgroup>
+                    </select>
+                </div> *@
+
+                @* 
+                <!-- Selección de Campaña -->
+                <div class="form-group form-col">
+                    <label for="id_campanya">Campaña</label>
+                    @Html.DropDownList("id_campanya", ViewBag.id_campanya as SelectList, "Seleccione una Campaña", new { @class = "form-control" })
+                </div>
+
+                <!-- Régimen -->
+                <div class="form-group form-col">
+                    <label for="id_regimen">Régimen</label>
+                    @Html.DropDownList("id_regimen", ViewBag.id_regimen as SelectList, "Seleccione un Régimen", new { @class = "form-control" })
+                </div> *@
+
+
+
+
+
+                <!-- Campañas con selección múltiple -->
+                <div class="form-group form-col">
+                    <label for="id_campanya">Campañas</label>
+                    @Html.ListBox("id_campanya", ViewBag.id_campanya as SelectList, new { @class = "form-select tom-select-multiple", multiple = "multiple" })
+                </div>
+
+                <!-- Régimen con selección múltiple -->
+                <div class="form-group form-col">
+                    <label for="id_regimen">Régimen</label>
+                    @Html.ListBox("id_regimen", ViewBag.id_regimen as SelectList, new { @class = "form-select tom-select-multiple", multiple = "multiple" })
+                </div>
+
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Ajustes de Estancia y Descuentos</h4>
+
+                    </div>
+                </div>
+                <!-- Descuento Agencia -->
+                <div class="form-group form-col">
+                    <label for="DescuentoNewBlue">Descuento Agencia</label>
+                    <input type="number" id="DescuentoNewBlue" name="DescuentoNewBlue" class="form-control" placeholder="Ingrese el descuento" />
+                </div>
+
+                <!-- Descuento Joliday o TravelPlan -->
+                <div class="form-group form-col">
+                    <label for="DescuentoJolidey">Descuento Joliday o TravelPlan</label>
+                    <input type="number" id="DescuentoJolidey" name="DescuentoJolidey" class="form-control" placeholder="Ingrese el descuento" />
+                </div>
+                <!-- Noches -->
+                <div class="form-group w-50">
+                    <label for="Dias">Noches</label>
+                    <input type="number" id="Noches" name="Noches" class="form-control" placeholder="Ingrese el número de noches" />
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Vigencia de la Oferta</h4>
+                    </div>
+                </div>
+                <!-- Fecha de Inicio -->
+                <div class="form-group form-col">
+                    <label for="FechaInicio">Fecha de Inicio</label>
+                    <input type="text" id="FechaInicio" name="FechaInicio" class="form-control datepicker" placeholder="Seleccione la fecha de inicio" />
+                </div>
+                <!-- Fecha de Fin -->
+                <div class="form-group form-col">
+                    <label for="FechaFin">Fecha de Fin</label>
+                    <input type="text" id="FechaFin" name="FechaFin" class="form-control datepicker" placeholder="Seleccione la fecha de fin" />
+                </div>
+                <div class="form-group w-100 ">
+                    <div class="separador w-100">
+                        <h4 class="text-center font-weight-bold">Días Hábiles</h4>
+
+                    </div>
+                </div>
+                <!-- Días Hábiles -->
+                <div class="form-group w-100">
+
+                    <label class="control-label col-md-12">Los días hábiles</label>
+                    <label>
+                        <input type="checkbox" id="lunes" value="1" checked /> Lunes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="martes" value="2" checked /> Martes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="miercoles" value="3" checked /> Miercoles
+                    </label>
+                    <label>
+                        <input type="checkbox" id="jueves" value="4" checked /> Jueves
+                    </label>
+                    <label>
+                        <input type="checkbox" id="viernes" value="5" checked /> Viernes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="sabado" value="6" checked /> Sabado
+                    </label>
+                    <label>
+                        <input type="checkbox" id="domingo" value="0" checked /> Domingo
+                    </label>
+
+
+
+                    @* <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="lunes" value="Lunes">
+                        <label class="form-check-label" for="lunes">Lunes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="martes" value="Martes">
+                        <label class="form-check-label" for="martes">Martes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="miercoles" value="Miércoles">
+                        <label class="form-check-label" for="miercoles">Miércoles</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="jueves" value="Jueves">
+                        <label class="form-check-label" for="jueves">Jueves</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="viernes" value="Viernes">
+                        <label class="form-check-label" for="viernes">Viernes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="sabado" value="Sábado">
+                        <label class="form-check-label" for="sabado">Sábado</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="domingo" value="Domingo">
+                        <label class="form-check-label" for="domingo">Domingo</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="todos" value="Todos">
+                        <label class="form-check-label" for="Todos">Todos los días</label>
+                    </div> *@
+                </div>
+            </div>
+            <br /> <br />
+            <div class="d-flex">
+                <button type="submit" class="btn btn-success"><i class="bi bi-floppy m-2"></i>Generar </button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-magic m-2"></i>Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2>.</h2>
+
+<div class="container contenedor__spinner d-none">
+    <h1>Cargando Ofertas </h1>
+    <div class="spinner">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+
+</div>
+
+@*
+    <div id="loadingModal" class="loading-modal">
+    <div class="loading-content">
+        <span class="close-button" onclick="hideLoadingModal()">×</span> <!-- Botón de cerrar -->
+        <div class="spinner"></div>
+        <h2>Generando la oferta...</h2>
+        <p>Por favor, espere un momento mientras procesamos su solicitud.</p>
+    </div>
+</div> 
+
+*@
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <!-- Flatpickr CSS para el estilo del calendario -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css"> <!-- Tema de color -->
+    <!-- Flatpickr JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+             const fechasMes = (elemento) => {
+            let fecha = elemento.value;
+            let fechaRegreso = document.querySelector('#FechaFin');
+            fechaRegreso.value = fecha;
+        }
+
+        document.querySelector("Form").addEventListener("submit", e => {
+
+            e.preventDefault();
+            e.target.classList.add('d-none');
+            document.querySelector("h2").classList.add('d-none');
+            document.querySelector(".contenedor__spinner").classList.remove('d-none');
+            document.querySelector(".contenedor__spinner").classList.add('d-flex');
+            let dias = document.querySelector('#dias');
+            let check = document.querySelectorAll('input[type="checkbox"]:checked')
+            check = Array.from(check);
+            dias.value = check.map(e => {
+
+                return e.value;
+            });
+
+            console.log(dias.value)
+            e.target.submit();
+
+        });
+
+
+
+
+            document.querySelector("form").addEventListener("submit", e => {
+
+
+            e.preventDefault();
+
+            let dias = document.querySelector('#Dias');
+            let check = document.querySelectorAll('input[type="checkbox"]:checked')
+            check = Array.from(check);
+            dias.value = check.map(e => {
+
+                return e.value;
+            });
+
+            console.log(dias.value)
+            e.target.submit();
+
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Inicializar los campos de fecha con Flatpickr
+            flatpickr("#FechaInicio", {
+                dateFormat: "Y-m-d",
+                defaultDate: "today",
+                minDate: "today",
+                locale: "es"
+            });
+            flatpickr("#FechaFin", {
+                dateFormat: "Y-m-d",
+                defaultDate: "today",
+                minDate: "today",
+                locale: "es"
+            });
+        });
+        // // Función para mostrar el modal de carga
+        // function showLoadingModal() {
+        //     document.getElementById("loadingModal").style.display = "flex"; // Mostrar el modal
+        // }
+
+        // // Función para ocultar el modal de carga
+        // function hideLoadingModal() {
+        //     document.getElementById("loadingModal").style.display = "none"; // Ocultar el modal
+        // }
+
+        // // Escuchar el evento de clic en el botón "Generar la Oferta"
+        // document.querySelector("button[type='submit']").addEventListener("click", function (event) {
+        //     event.preventDefault(); // Evitar el envío del formulario
+        //     showLoadingModal(); // Mostrar el modal
+
+        //     // Simulación de un tiempo de espera (por ejemplo, 3 segundos) antes de cerrar el modal
+        //     setTimeout(function () {
+        //         hideLoadingModal(); // Ocultar el modal
+        //         alert("Oferta generada exitosamente (esto es solo una simulación).");
+        //     }, 3000);
+        // });
+
+        // $(document).ready(function () {
+        //     flatpickr("#fechaInicio", { ... });
+        //     flatpickr("#fechaFin", { ... });
+
+        //     $("button[type='submit']").click(function (event) {
+        //         event.preventDefault();
+        //         showLoadingModal();
+
+        //         setTimeout(function () {
+        //             hideLoadingModal();
+        //             alert("Oferta generada exitosamente (esto es solo una simulación).");
+        //         }, 3000);
+        //     });
+        // });
+
+
+
+                document.addEventListener('DOMContentLoaded', function () {
+                new TomSelect('#id_campanya', {
+                    plugins: ['remove_button'],
+                    placeholder: 'Selecciona una o varias campañas...',
+                    persist: false,
+                    create: false
+                });
+
+                new TomSelect('#id_regimen', {
+                    plugins: ['remove_button'],
+                    placeholder: 'Selecciona uno o varios regímenes...',
+                    persist: false,
+                    create: false
+                });
+            });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            //LOG
+                        // Reemplazar comportamiento del botón (NO del form)
+            document.querySelector("button[type='submit']").addEventListener("click", function (e) {
+                e.preventDefault(); // ✅ Detiene el evento antes de que dispare cualquier submit
+
+                const origen = document.getElementById("Origenes").value;
+                const destino = document.getElementById("DestinosSelect").value;
+
+                const campanyas = [...document.getElementById("id_campanya").selectedOptions].map(o => o.text).join(", ");
+                const regimenes = [...document.getElementById("id_regimen").selectedOptions].map(o => o.text).join(", ");
+
+                const descuentoAgencia = document.getElementById("DescuentoNewBlue").value;
+                const descuentoTravelplan = document.getElementById("DescuentoJolidey").value;
+                const noches = document.getElementById("Noches").value;
+
+                const fechaInicio = document.getElementById("FechaInicio").value;
+                const fechaFin = document.getElementById("FechaFin").value;
+
+                const dias = [];
+                if (document.getElementById("lunes").checked) dias.push("Lunes");
+                if (document.getElementById("martes").checked) dias.push("Martes");
+                if (document.getElementById("miercoles").checked) dias.push("Miércoles");
+                if (document.getElementById("jueves").checked) dias.push("Jueves");
+                if (document.getElementById("viernes").checked) dias.push("Viernes");
+                if (document.getElementById("sabado").checked) dias.push("Sábado");
+                if (document.getElementById("domingo").checked) dias.push("Domingo");
+
+                document.getElementById("Dias").value = dias.map(d => {
+                    switch (d) {
+                        case "Domingo": return "0";
+                        case "Lunes": return "1";
+                        case "Martes": return "2";
+                        case "Miércoles": return "3";
+                        case "Jueves": return "4";
+                        case "Viernes": return "5";
+                        case "Sábado": return "6";
+                    }
+                }).join(",");
+
+                const usuario = "@User.Identity.Name";
+
+                let resumen = `
+        <b>Usuario:</b> ${usuario}<br>
+        <b>Origen:</b> ${origen}<br>
+        <b>Destino:</b> ${destino}<br>
+        <b>Campañas:</b> ${campanyas}<br>
+        <b>Régimen:</b> ${regimenes}<br>
+        <b>Descuento Agencia:</b> ${descuentoAgencia}%<br>
+        <b>Descuento Travelplan:</b> ${descuentoTravelplan}%<br>
+        <b>Noches:</b> ${noches}<br>
+        <b>Fecha Inicio:</b> ${fechaInicio}<br>
+        <b>Fecha Fin:</b> ${fechaFin}<br>
+        <b>Días Hábiles:</b> ${dias.join(", ")}
+                `;
+
+                Swal.fire({
+                    title: '¿Confirmar carga?',
+                    html: resumen,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3b82f6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, cargar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Cargando...',
+                            text: 'Por favor espera, estamos cargando los servicios.',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                                // ✅ Ahora sí: enviar el formulario manualmente
+                                document.querySelector("form").submit();
+                            }
+                        });
+                    }
+                });
+            });
+
+
+
+    </script>
+}
+
+
+<!-- CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+<style>
+    /* Forzar color azul claro en los items seleccionados de Tom Select */
+    .ts-wrapper.multi .ts-control > .item {
+        background-color: #3b82f6 !important;
+        color: white !important;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-weight: 500;
+        margin: 3px 5px 3px 0;
+    }
+
+        .ts-wrapper.multi .ts-control > .item .remove {
+            color: white !important;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+
+        .ts-wrapper.multi .ts-control > .item:hover {
+            background-color: #2563eb !important;
+        }
+
+    .ts-wrapper.multi.has-items .ts-control > input {
+        color: #6b7280 !important;
+    }
+</style>
+
+
+
+
+
+
+

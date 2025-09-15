@@ -1,0 +1,40 @@
+﻿@model TITan.Models.Alojamiento_FiltroViewModel
+
+<h5>Eliminar Alojamiento Filtro</h5>
+
+<h6>¿Estás seguro de que deseas eliminar este filtro?</h6>
+<div>
+   
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Código de Alojamiento</th>
+                <th>Idioma</th>
+                <th>Nombre del Filtro</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+                <tr>
+                    <td>@Model.Id_Alojamiento</td>
+                <td>@Model.Id_Idioma</td>
+                <td>@Model.Nombre_Filtro</td>
+
+                </tr>
+            
+        </tbody>
+    </table>
+
+
+
+
+    
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id_Alojamiento" />
+        <input type="hidden" asp-for="Id_Idioma" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

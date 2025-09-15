@@ -1,0 +1,975 @@
+﻿@using X.PagedList
+@using X.Web.PagedList
+@model IPagedList<TITan.Models.Inicio2ViewModel>
+@{
+    ViewData["Title"] = "Inicio2 - Ofertas";
+}
+
+
+<div class="container mt-4">
+    <div class="barra-titulo-gradient text-center mb-4">
+        <span>Consultar Inicio </span>
+    </div>
+    <br /> 
+    <!-- Buscadores individuales por columna -->
+@*     <div class="row mb-3">
+        <div class="col"><input type="text" class="form-control filtro" data-col="1" placeholder="🔍 ID Servicio" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="2" placeholder="🔍 Idioma" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="3" placeholder="🔍 Tipo Servicio" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="4" placeholder="🔍 Campaña" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="7" placeholder="🔍 Origen" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="9" placeholder="🔍 Destino" /></div>
+        <div class="col"><input type="text" class="form-control filtro" data-col="15" placeholder="🔍 Contenedor" /></div>
+    </div> *@
+@*     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSubirImagenDestino">
+        📷 Subir / Eliminar Imágenes de contenedor
+    </button> *@
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSubirImagenDestino">
+        📷 Subir Imágenes de contenedor
+    </button>
+    <button class="btn btn-danger" onclick="abrirSinCacheDominicana()">
+        🧹 Entrar a dominicanatours.com sin caché
+    </button>
+
+
+
+    <br />  <br />
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-2">
+            <input type="number" class="form-control" name="idServicio" placeholder="ID Servicio" value="@ViewBag.IdServicio" />
+        </div>
+
+        <div class="col-md-1">
+            <input type="text" class="form-control" name="idIdioma" placeholder="Idioma" value="@ViewBag.IdIdioma" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="tipoServicio" placeholder="Tipo Servicio" value="@ViewBag.TipoServicio" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" class="form-control" name="campanya" placeholder="Campaña" value="@ViewBag.Campanya" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="origen" placeholder="Origen" value="@ViewBag.Origen" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="destino" placeholder="Destino" value="@ViewBag.Destino" />
+        </div>
+
+        <div class="col-md-4">
+            <input type="text" class="form-control" name="contenedor" placeholder="Contenedor" value="@ViewBag.Contenedor" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-search me-1"></i> Buscar
+            </button>
+        </div>
+    </form>
+
+
+
+    <br />
+    <!-- Tabla responsive -->
+<div class="contenedor-tabla">
+    <div class="tabla-scroll">
+            <table id="tablaInicio" class="table table-borderless modern-table text-center align-middle">
+
+
+            <thead class="table-light">
+                    <tr >
+                    <th>Acciones</th>
+                    <th>#</th>
+                    <th>Id Servicio</th>
+                    <th>Idioma</th>
+                    <th>Tipo Servicio</th>
+                    <th>ID Campaña</th>
+                    <th>Nombre Campaña</th>
+                    <th>Moneda</th>
+                    <th>País Origen</th>
+                    <th>Origen</th>
+                    <th>País Destino</th>
+                    <th>Destino</th>
+                @*  <th>Carátula</th> *@
+                    <th>Descripción</th>
+                    <th>Latitud</th>
+                    <th>Longitud</th>
+                    <th>Precio Web</th>
+                    <th>Id Contenedor</th>
+                    <th>Contenedor</th>
+                    <th>Pos. Contenedor</th>
+                    <th>Pos. Destino</th>
+                    
+                </tr>
+            </thead>
+                <tbody>
+                    @{
+                        var rowIndex = 1 + ((Model.PageNumber - 1) * Model.PageSize);
+                    }
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr id="fila-@item.Id_Servicio-@item.Id_Idioma">
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button class="btn-editar" onclick="abrirModalEditar(@item.Id_Servicio, '@item.Id_Idioma')">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </button>
+                                        <button class="btn-eliminar"
+                                                onclick="confirmarEliminar(
+                                                                            @item.Id_Servicio,
+                                                                            '@item.Id_Idioma',
+                                                                            '@item.Id_Destino',
+                                                                            '@item.Origen',
+                                                                            @item.Id_Campanya,
+                                                                            '@item.PrecioWeb',
+                                                                            '@item.Tipo_Servicio',
+                                                                            '@item.Nombre_Campanya')">
+                                            <i class="bi bi-trash3-fill"></i>
+                                        </button>
+
+                                    </div>
+                                </td>
+                                <td>@rowIndex</td>
+                                <td>@item.Id_Servicio</td>
+                                <td>@item.Id_Idioma</td>
+                                <td>@item.Tipo_Servicio</td>
+                                <td>@item.Id_Campanya</td>
+                                <td>@item.Nombre_Campanya</td>
+
+                                <td>@item.Id_Moneda</td>
+                                <td>@item.Id_Pais_Origen</td>
+                                <td>@item.Origen</td>
+                                <td>@item.Id_PaisDestino</td>
+                                <td>@item.Id_Destino</td>
+                                <td>@item.Descripcion</td>
+                                <td>@item.Latitud</td>
+                                <td>@item.Longitud</td>
+                                <td>@item.PrecioWeb?.ToString("C")</td>
+                                <td>@item.Id_Contenedor</td>
+                                <td>@item.Contenedor</td>
+                                <td>@item.Posicion_Contenedor</td>
+                                <td>@item.Posicion_Destino</td>
+
+                            </tr>
+                            rowIndex++;
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="20" class="text-muted">No se encontraron resultados.</td></tr>
+                    }
+                </tbody>
+
+        </table>
+    </div>
+</div>
+
+    <!-- Paginación -->
+    <div class="text-center mt-3">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new {
+        page,
+        idServicio = ViewBag.IdServicio,
+        idIdioma = ViewBag.IdIdioma,
+        tipoServicio = ViewBag.TipoServicio,
+        campanya = ViewBag.Campanya,
+        origen = ViewBag.Origen,
+        destino = ViewBag.Destino,
+        contenedor = ViewBag.Contenedor
+                }))
+    </div>
+
+</div>
+
+<!-- Modal Editar Inicio2 -->
+<!-- Modal Editar Inicio2 -->
+<div class="modal fade" id="modalEditarInicio2" tabindex="-1" aria-labelledby="modalEditarInicio2Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalEditarInicio2Label">✏️ Editar Oferta</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formEditarInicio2" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <input type="hidden" name="Id_Servicio" id="Editar_Id_Servicio" />
+                        <input type="hidden" name="Id_Idioma" id="Editar_Id_Idioma" />
+
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo Servicio</label>
+                            <input type="text" class="form-control" name="Tipo_Servicio" id="Editar_Tipo_Servicio" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Campaña</label>
+                            <input type="number" class="form-control" name="Id_Campanya" id="Editar_Id_Campanya" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Moneda</label>
+                            <input type="text" class="form-control" name="Id_Moneda" id="Editar_Id_Moneda" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">País Origen</label>
+                            <input type="text" class="form-control" name="Id_Pais_Origen" id="Editar_Id_Pais_Origen" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Origen</label>
+                            <input type="text" class="form-control" name="Origen" id="Editar_Origen" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">País Destino</label>
+                            <input type="text" class="form-control" name="Id_PaisDestino" id="Editar_Id_PaisDestino" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Destino</label>
+                            <input type="text" class="form-control" name="Id_Destino" id="Editar_Id_Destino" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Carátula</label>
+                            <input type="text" class="form-control" name="CaratulaDestino" id="Editar_CaratulaDestino" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Precio Web</label>
+                            <input type="number" step="1" class="form-control" name="PrecioWeb" id="Editar_PrecioWeb" />
+
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Latitud</label>
+                            <input type="number" step="any" class="form-control" name="Latitud" id="Editar_Latitud" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Longitud</label>
+                            <input type="number" step="any" class="form-control" name="Longitud" id="Editar_Longitud" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">ID Contenedor</label>
+                            <input type="number" class="form-control" name="Id_Contenedor" id="Editar_Id_Contenedor" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Contenedor</label>
+                            <input type="text" class="form-control" name="Contenedor" id="Editar_Contenedor" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Pos. Contenedor</label>
+                            <input type="number" class="form-control" name="Posicion_Contenedor" id="Editar_Posicion_Contenedor" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Pos. Destino</label>
+                            <input type="number" class="form-control" name="Posicion_Destino" id="Editar_Posicion_Destino" />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" name="Descripcion" id="Editar_Descripcion" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open me-1"></i> Cerrar
+                    </button>
+                    <button type="button" onclick="guardarEdicionInicio2()" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal: Subir Imagen -->
+<!-- Modal: Subir Imagen -->
+<div class="modal fade" id="modalSubirImagenDestino" tabindex="-1" aria-labelledby="modalSubirImagenDestinoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title">📷 Gestión de Imágenes de Destino</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3" id="tabsImagenes" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-subir-tab" data-bs-toggle="tab" data-bs-target="#tab-subir" type="button" role="tab"> 🖼 Subir Imagen</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-instrucciones-tab" data-bs-toggle="tab" data-bs-target="#tab-instrucciones" type="button" role="tab">🛠 Instrucciones</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-generador-tab" data-bs-toggle="tab" data-bs-target="#tab-generador" type="button" role="tab">⚙️ Generador de Nombre</button>
+                    </li>
+                </ul>
+
+                <!-- Contenido de los tabs -->
+                <div class="tab-content" id="tabsImagenesContent">
+
+                    <!-- Tab: Subir Imagen -->
+                    <div class="tab-pane fade show active" id="tab-subir" role="tabpanel">
+                        <form method="post" enctype="multipart/form-data" asp-action="SubirImagenDestino">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label class="form-label">Nombre de imagen (ej. <strong>puntacana.webp</strong>)</label>
+                                <input type="text" name="NombreImagen" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Seleccionar imagen</label>
+                                <input type="file" id="inputImagenDestino" name="Imagen" class="form-control" accept="image/*" required />
+                            </div>
+
+                            <!-- Previsualización -->
+                            <div class="table-responsive">
+                                <div id="previewImagenDestino" class="text-center mb-3" style="display:none;">
+                                    <p class="text-muted">Vista previa:</p>
+                                    <img id="imgPreviewDestino" src="#" alt="Previsualización" class="img-fluid rounded shadow" style="max-height: 300px;" />
+                                </div>
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-upload"></i> Subir Imagen
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Instrucciones -->
+                    <div class="tab-pane fade" id="tab-instrucciones" role="tabpanel">
+                        <div class="p-3">
+                            <h5>📌 Recomendaciones para subir imágenes</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    ✅ <strong>El nombre de la imagen debe ser igual al nombre del contenedor.</strong>
+                                    <br /><span class="text-muted">Debe seguir estas reglas:</span>
+                                    <ul class="mt-1">
+                                        <li>🔤 Solo letras minúsculas</li>
+                                        <li>⛔ Sin espacios</li>
+                                        <li>🚫 Sin caracteres especiales</li>
+                                    </ul>
+                                </li>
+                                <li class="list-group-item">
+                                    🗂️ <strong>Ejemplos de nombres válidos:</strong>
+                                    <ul class="mt-1">
+                                        <li><code>isladesal.webp</code> <span class="text-muted">→ Destino</span></li>
+                                        <li><code>laromana.webp</code> <span class="text-muted">→ Destino</span></li>
+                                        <li><code>lahabanavaradero.webp</code> <span class="text-muted">→ Combinado</span></li>
+                                        <li><code>trinidadcayosantamaria.webp</code> <span class="text-muted">→ Combinado</span></li>
+                                    </ul>
+                                </li>
+                                <li class="list-group-item">🌐 Formato permitido: <strong>.webp</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Generador de Nombre -->
+                    <div class="tab-pane fade" id="tab-generador" role="tabpanel">
+                        <div class="p-3">
+                            <h5>⚙️ Generar nombre correcto para imagen</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Escribe el nombre del destino o combinado:</label>
+                                <input type="text" id="inputGenerarNombre" class="form-control" placeholder="Ej. La Habana & Varadero" />
+                            </div>
+                            <div class="text-end">
+                                <button type="button" class="btn btn-outline-primary" onclick="generarNombreImagen()">
+                                    <i class="bi bi-magic"></i> Generar Nombre
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <label class="form-label">🔤 Resultado:</label>
+                                <div class="alert alert-success" id="resultadoGenerador" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- SweetAlert2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+<!-- SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // 🟦 Abrir modal de edición
+    async function abrirModalEditar(id, idioma) {
+        const response = await fetch(`/Inicio2/GetById?id=${id}&idioma=${idioma}`);
+        const data = await response.json();
+
+        document.getElementById("Editar_Id_Servicio").value = data.id_Servicio;
+        document.getElementById("Editar_Id_Idioma").value = data.id_Idioma;
+        document.getElementById("Editar_Tipo_Servicio").value = data.tipo_Servicio;
+        document.getElementById("Editar_Id_Campanya").value = data.id_Campanya ?? '';
+        document.getElementById("Editar_Id_Moneda").value = data.id_Moneda;
+        document.getElementById("Editar_Id_Pais_Origen").value = data.id_Pais_Origen;
+        document.getElementById("Editar_Origen").value = data.origen;
+        document.getElementById("Editar_Id_PaisDestino").value = data.id_PaisDestino;
+        document.getElementById("Editar_Id_Destino").value = data.id_Destino;
+        document.getElementById("Editar_CaratulaDestino").value = data.caratulaDestino;
+        document.getElementById("Editar_Descripcion").value = data.descripcion;
+        document.getElementById("Editar_Latitud").value = data.latitud ?? '';
+        document.getElementById("Editar_Longitud").value = data.longitud ?? '';
+        document.getElementById("Editar_PrecioWeb").value = data.precioWeb != null ? Math.round(data.precioWeb) : '';
+        document.getElementById("Editar_Id_Contenedor").value = data.id_Contenedor ?? '';
+        document.getElementById("Editar_Contenedor").value = data.contenedor;
+        document.getElementById("Editar_Posicion_Contenedor").value = data.posicion_Contenedor ?? '';
+        document.getElementById("Editar_Posicion_Destino").value = data.posicion_Destino ?? '';
+
+        new bootstrap.Modal(document.getElementById('modalEditarInicio2')).show();
+    }
+
+    // 🟦 Guardar edición
+    async function guardarEdicionInicio2() {
+        const form = document.getElementById("formEditarInicio2");
+        const formData = new FormData(form);
+
+        const response = await fetch("/Inicio2/Editar", {
+            method: "POST",
+            body: formData
+        });
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById("modalEditarInicio2"));
+
+        if (response.ok) {
+            const data = await response.json();
+            if (modal) modal.hide();
+
+            await Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: 'Los cambios fueron guardados correctamente.',
+                confirmButtonColor: '#3b82f6'
+            });
+
+            const fila = document.querySelector(`#fila-${data.id_Servicio}-${data.id_Idioma}`);
+            if (fila) {
+                fila.innerHTML = `
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn-editar" onclick="abrirModalEditar(${data.id_Servicio}, '${data.id_Idioma}')">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                            <button class="btn-eliminar" onclick="confirmarEliminar(${data.id_Servicio}, '${data.id_Idioma}', '${data.id_Destino}', '${data.origen}', '${data.id_Campanya}', ${data.precioWeb || 0})">
+                                <i class="bi bi-trash3-fill"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td></td>
+                    <td>${data.id_Servicio}</td>
+                    <td>${data.id_Idioma}</td>
+                    <td>${data.tipo_Servicio}</td>
+                    <td>${data.id_Campanya}</td>
+                    <td>${data.nombre_Campanya ?? ''}</td>
+                    <td>${data.id_Moneda}</td>
+                    <td>${data.id_Pais_Origen}</td>
+                    <td>${data.origen}</td>
+                    <td>${data.id_PaisDestino}</td>
+                    <td>${data.id_Destino}</td>
+                    <td>${data.descripcion ?? ''}</td>
+                    <td>${data.latitud ?? ''}</td>
+                    <td>${data.longitud ?? ''}</td>
+                    <td>${parseFloat(data.precioWeb || 0).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</td>
+                    <td>${data.id_Contenedor ?? ''}</td>
+                    <td>${data.contenedor ?? ''}</td>
+                    <td>${data.posicion_Contenedor ?? ''}</td>
+                    <td>${data.posicion_Destino ?? ''}</td>
+                `;
+            }
+        } else {
+            await Swal.fire({
+                icon: 'error',
+                title: '❌ Error',
+                text: 'Ocurrió un problema al guardar los cambios.',
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+    }
+
+        function confirmarEliminar(idServicio, idIdioma, idDestino, origen, idCampanya, precioRaw, tipoServicio, nombreCampanya) {
+        const precioFormateado = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(precioRaw);
+
+        Swal.fire({
+            title: '¿Confirmar eliminación?',
+            html: `
+                <p><strong>Servicio:</strong> ${idServicio}</p>
+                <p><strong>Idioma:</strong> ${idIdioma}</p>
+                <p><strong>Tipo Servicio:</strong> ${tipoServicio}</p>
+                <p><strong>Destino:</strong> ${idDestino}</p>
+                <p><strong>Origen:</strong> ${origen}</p>
+                <p><strong>Campaña:</strong> ${idCampanya} - ${nombreCampanya}</p>
+                <p><strong>Precio:</strong> ${precioFormateado}</p>
+            `,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3b82f6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then(result => {
+            if (result.isConfirmed) {
+                eliminarServicio(idServicio, idIdioma);
+            }
+        });
+    }
+
+
+    // 🟦 Eliminar servicio
+    async function eliminarServicio(idServicio, idIdioma) {
+        const response = await fetch(`/Inicio2/Eliminar?id=${idServicio}&idioma=${idIdioma}`, {
+            method: "POST"
+        });
+
+        if (response.ok) {
+            document.querySelector(`#fila-${idServicio}-${idIdioma}`)?.remove();
+            await Swal.fire({
+                icon: 'success',
+                title: '¡Eliminado!',
+                text: 'El servicio fue eliminado correctamente.',
+                confirmButtonColor: '#3b82f6'
+            });
+        } else {
+            await Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'No se pudo eliminar el servicio.',
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+    }
+
+    // 🟦 Interceptar submit del formulario
+    document.getElementById("formEditarInicio2").addEventListener("submit", function (e) {
+        e.preventDefault();
+        guardarEdicionInicio2();
+    });
+
+    // 🟦 Carga inicial y funciones agrupadas
+    document.addEventListener("DOMContentLoaded", function () {
+        // 🔍 Filtro por columnas
+        const filtros = document.querySelectorAll(".filtro");
+        const filas = document.querySelectorAll("#tablaInicio tbody tr");
+        filtros.forEach(input => {
+            input.addEventListener("input", () => {
+                const criterios = Array.from(filtros).map(input => ({
+                    col: parseInt(input.dataset.col),
+                    valor: input.value.trim().toLowerCase()
+                }));
+
+                filas.forEach(fila => {
+                    const visible = criterios.every(f => {
+                        const celda = fila.children[f.col];
+                        return !f.valor || (celda && celda.textContent.toLowerCase().includes(f.valor));
+                    });
+                    fila.style.display = visible ? "" : "none";
+                });
+            });
+        });
+
+        // 📷 Cargar lista de imágenes
+        fetch('/TuControlador/GetImagenesPorNombre')
+            .then(res => res.json())
+            .then(imagenes => {
+                const contenedor = document.getElementById("contenedorListaImagenes");
+                contenedor.innerHTML = imagenes.length === 0
+                    ? `<div class="text-muted">No hay imágenes disponibles.</div>`
+                    : '';
+                imagenes.forEach(nombre => {
+                    const div = document.createElement("div");
+                    div.className = "col-md-4";
+                    div.innerHTML = `
+                        <div class="border rounded p-2 d-flex justify-content-between align-items-center">
+                            <span class="text-truncate" title="${nombre}">${nombre}</span>
+                            <button class="btn btn-danger btn-sm" onclick="eliminarImagenPorNombre('${nombre}')">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </div>`;
+                    contenedor.appendChild(div);
+                });
+            });
+
+        // 🖼 Modal de subir imagen
+        const modalElement = document.getElementById('modalSubirImagenDestino');
+        const botonAbrir = document.querySelector("[data-bs-target='#modalSubirImagenDestino']");
+        if (botonAbrir && modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            botonAbrir.addEventListener("click", function (e) {
+                e.preventDefault();
+                modal.show();
+            });
+            modalElement.addEventListener("hidden.bs.modal", function () {
+                document.body.classList.remove("modal-open");
+                const backdrop = document.querySelector(".modal-backdrop");
+                if (backdrop) backdrop.remove();
+            });
+        }
+
+        // 📷 Vista previa imagen
+        const input = document.getElementById("inputImagenDestino");
+        const previewContainer = document.getElementById("previewImagenDestino");
+        const imgPreview = document.getElementById("imgPreviewDestino");
+        if (input && previewContainer && imgPreview) {
+            input.addEventListener("change", function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        imgPreview.src = e.target.result;
+                        previewContainer.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewContainer.style.display = "none";
+                }
+            });
+        }
+
+        // 📂 Cargar imágenes al cambiar destino
+        const select = document.getElementById("idDestinoUpload");
+        if (select) {
+            select.addEventListener("change", function () {
+                const idDestino = this.value;
+                const container = document.getElementById("imagenesExistentesDestino");
+                if (!idDestino || !container) return;
+
+                fetch(`/Inicio2Controller/GetImagenesDestino?idDestino=${idDestino}`)
+                    .then(res => res.json())
+                    .then(imagenes => {
+                        container.innerHTML = imagenes.length === 0
+                            ? `<div class="text-muted">No hay imágenes disponibles.</div>`
+                            : '';
+                        imagenes.forEach(nombre => {
+                            const col = document.createElement("div");
+                            col.className = "col-md-4 mb-3";
+                            col.innerHTML = `
+                                <div class="d-flex align-items-center border p-2 rounded shadow-sm bg-light">
+                                    <img src="/imagenes/destinos/${idDestino}/${nombre}" alt="${nombre}" class="img-thumbnail me-2" style="height: 80px; width: auto;" />
+                                    <div class="flex-grow-1 text-truncate">${nombre}</div>
+                                    <button class="btn btn-danger btn-sm" onclick="eliminarImagen('${idDestino}', '${nombre}')">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </div>`;
+                            container.appendChild(col);
+                        });
+                    });
+            });
+        }
+
+        // 📁 Cargar imágenes al cambiar pestaña
+        const tabEliminar = document.getElementById("tab-eliminar-tab");
+        if (tabEliminar) {
+            tabEliminar.addEventListener("click", function () {
+                const select = document.getElementById("idDestinoUpload");
+                if (select && select.value) {
+                    select.dispatchEvent(new Event("change"));
+                }
+            });
+        }
+
+        // 🛎 Mostrar alerta de TempData
+        const tipo = '@TempData["AlertaTipo"]';
+        const mensaje = '@TempData["AlertaMensaje"]';
+        if (tipo && mensaje) {
+            Swal.fire({
+                icon: tipo,
+                title: tipo === "error" ? "Error" : tipo === "warning" ? "Atención" : tipo === "info" ? "Información" : "Éxito",
+                text: mensaje,
+                confirmButtonColor: '#3b82f6',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+
+
+
+
+
+
+
+        function generarNombreImagen() {
+        const entrada = document.getElementById("inputGenerarNombre").value;
+        let resultado = entrada
+            .toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // quitar acentos
+            .replace(/[^a-z0-9]/g, "") + ".webp"; // quitar todo lo que no sea letras o números
+
+        const resultadoDiv = document.getElementById("resultadoGenerador");
+        resultadoDiv.innerText = resultado;
+        resultadoDiv.style.display = "block";
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //Limpiar cache
+  
+    function abrirSinCacheDominicana() {
+        const url = "https://dominicanatours.com/?nocache=" + new Date().getTime();
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+</script>
+
+
+
+
+<!-- ✅ Estilos CSS personalizados -->
+<style>
+    .btn-crear {
+        background: linear-gradient(90deg, #42a5f5, #1976d2);
+        color: white;
+        padding: 10px 20px;
+        font-weight: 500;
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+        transition: 0.3s ease;
+        text-decoration: none;
+    }
+
+        .btn-crear:hover {
+            background: linear-gradient(90deg, #1976d2, #0d47a1);
+            box-shadow: 0 6px 14px rgba(13, 71, 161, 0.35);
+            color: white;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /***********************Modal de Detalles***********************/
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    #modalDestino .form-control,
+    #modalDestino .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #dbeafe;
+        transition: box-shadow 0.3s ease;
+    }
+
+        #modalDestino .form-control:focus,
+        #modalDestino .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .input-codigo-moderna {
+        max-width: 400px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 12px;
+        border: 1px solid #ced4da;
+        transition: all 0.3s ease;
+    }
+
+        .input-codigo-moderna:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+
+
+    #preview-container {
+        max-width: 900px;
+        margin: 0 auto;
+        border: 2px dashed #3b82f6;
+        padding: 10px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #f0f4ff, #ffffff);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    #preview-imagen {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+
+
+
+    .modern-table td,
+    .modern-table th {
+        max-width: 120px; /* Ajusta según necesidad */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle;
+    }
+
+    .modern-table th {
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+
+    .modern-table td {
+        font-size: 14px;
+        color: #333;
+    }
+
+
+
+
+    form.row.g-2 {
+        background: #f8f9fa;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        border: 1px solid #dee2e6;
+        margin-bottom: 30px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-size: 0.95rem;
+    }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        border: none;
+        font-weight: 600;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+        }
+
+    ::placeholder {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+
+
+
+
+
+
+   
+
+
+
+
+</style>

@@ -1,0 +1,455 @@
+﻿@using X.PagedList
+@using Newtonsoft.Json
+@model IPagedList<Titan.Models.LogCargaNewblue>
+@using Newtonsoft.Json
+<script>
+    const registros = @Html.Raw(JsonConvert.SerializeObject(Model));
+</script>
+
+
+
+@{
+    ViewData["Title"] = "Log de Carga Newblue";
+}
+
+<div class="log-container">
+    @* <h2 class="titulo-log">📋 Log de Carga Newblue</h2> *@
+    <div class="barra-titulo-gradient text-center">
+        <span>Historial de cargas Newblue</span>
+    </div>
+
+ 
+        <div class="titulo-contenedor inicio">
+            <i class="bi bi-box-seam icono-titulo"></i>
+        <span>Log de Carga Newblue</span>
+        </div>
+
+
+
+
+    <form method="get" class="mb-4">
+        <div class="row g-2 justify-content-center">
+            <div class="col-md-2">
+                <input type="text" name="codigoOferta" value="@ViewBag.CodigoOferta" class="form-control" placeholder="Código Oferta" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="origen" value="@ViewBag.Origen" class="form-control" placeholder="Origen" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="destino" value="@ViewBag.Destino" class="form-control" placeholder="Destino" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="usuario" value="@ViewBag.Usuario" class="form-control" placeholder="Usuario" />
+            </div>
+            <div class="col-md-2">
+                <input type="date" name="fechaCarga" value="@ViewBag.FechaCarga" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-home w-100">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+            </div>
+        </div>
+    </form>
+
+
+
+
+
+
+    <div class="table-responsive2">
+    <table class="modern-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Campañas</th>
+                <th>Regímenes</th>
+                <th>Desc. Agencia</th>
+                <th>Desc. Travelplan</th>
+                <th>Noches</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Días</th>
+                <th>Usuario</th>
+                <th>Fecha Carga</th>
+                <th>Código Oferta</th>
+                <th>Mantenimiento</th>
+                <th>Estatus</th> <!-- NUEVA COLUMNA -->
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id_Log</td>
+                    <td>@item.Origen</td>
+                    <td>@item.Destino</td>
+                    <td>@item.Campayas</td>
+                    <td>@item.Regimenes</td>
+                    <td>@item.Descuento_Agencia</td>
+                    <td>@item.Descuento_Travelplan</td>
+                    <td>@item.Noches</td>
+                    <td>@item.Fecha_Inicio?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Fecha_Fin?.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Dias_Habiles</td>
+                    <td>@item.Usuario</td>
+                    <td>@item.Fecha_Carga?.ToString("g")</td>
+                    <td>@item.Codigo_Oferta</td>
+                    <td>@item.Mantenimiento</td>
+                   @*  <th>Estatus</th> *@
+
+                    <!-- Dentro del foreach -->
+                    <td>
+                        @{
+                            string colorClass = "";
+                            string texto = "";
+                            string icono = "";
+
+                            switch (item.Status)
+                            {
+                                case 1:
+                                    colorClass = "status-verde";
+                                    texto = "Completa";
+                                    icono = "<i class='bi bi-check-circle-fill'></i>";
+                                    break;
+                                case 2:
+                                    colorClass = "status-rojo";
+                                    texto = "Revisar";
+                                    icono = "<i class='bi bi-exclamation-triangle-fill'></i>";
+                                    break;
+                                case 3:
+                                case null:
+                                default:
+                                    colorClass = "status-gris";
+                                    texto = "Sin status";
+                                    icono = "<i class='bi bi-hourglass-split'></i>";
+                                    break;
+                            }
+                        }
+                        <div class="cuadro-estado @colorClass">
+                            @Html.Raw(icono) @texto
+                        </div>
+                    </td>
+
+                    <td class="text-center">
+                        <button type="button"
+                                class="btn btn-outline-primary btn-sm ver-detalle"
+                                data-id="@item.Id_Log"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalLogDetalle">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+</div>
+<div class="pagination-container mt-4">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>
+
+<!-- Modal de Detalles -->
+<!-- Modal de Detalles -->
+<div class="modal fade" id="modalLogDetalle" tabindex="-1" aria-labelledby="modalLogDetalleLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalLogDetalleLabel">🔍 Detalles de la Carga</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3" id="detalleContenido">
+                    <div class="text-muted">Cargando...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".ver-detalle").forEach(boton => {
+            boton.addEventListener("click", function () {
+                const id = parseInt(this.getAttribute("data-id"));
+                const registro = registros.find(x => x.Id_Log === id);
+                if (!registro) return;
+
+                // 🔄 Interpretar Status
+                let textoStatus = "Sin status";
+                let iconoStatus = "⏳";
+
+                switch (registro.Status) {
+                    case 1:
+                        textoStatus = "Completa";
+                        iconoStatus = "✅";
+                        break;
+                    case 2:
+                        textoStatus = "Revisar";
+                        iconoStatus = "⚠️";
+                        break;
+                    case 3:
+                    case null:
+                    default:
+                        textoStatus = "Sin status";
+                        iconoStatus = "⏳";
+                        break;
+                }
+
+                // 🔄 Interpretar Días Hábiles
+                const diasSemana = {
+                    1: "Lunes",
+                    2: "Martes",
+                    3: "Miércoles",
+                    4: "Jueves",
+                    5: "Viernes",
+                    6: "Sábado",
+                    0: "Domingo"
+                };
+
+                let diasTexto = "—";
+                if (registro.Dias_Habiles) {
+                    diasTexto = registro.Dias_Habiles
+                        .split(",")
+                        .map(num => diasSemana[parseInt(num)] ?? num)
+                        .join(", ");
+                }
+
+                // 🧩 Insertar contenido al modal
+                const contenedor = document.getElementById("detalleContenido");
+                contenedor.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6 detalle-item"><strong>Origen:</strong> ${registro.Origen ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Destino:</strong> ${registro.Destino ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Campañas:</strong> ${registro.Campayas ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Regímenes:</strong> ${registro.Regimenes ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Descuento Agencia:</strong> ${registro.Descuento_Agencia ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Descuento Travelplan:</strong> ${registro.Descuento_Travelplan ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Noches:</strong> ${registro.Noches ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Fecha Inicio:</strong> ${registro.Fecha_Inicio?.substring(0, 10) ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Fecha Fin:</strong> ${registro.Fecha_Fin?.substring(0, 10) ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Días Hábiles:</strong> ${diasTexto}</div>
+                        <div class="col-md-6 detalle-item"><strong>Usuario:</strong> ${registro.Usuario ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Fecha Carga:</strong> ${registro.Fecha_Carga?.substring(0, 16).replace("T", " ") ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Hora Carga:</strong> ${registro.Fecha_Carga?.substring(11, 16) ?? ""}</div>
+                        <div class="col-md-6 detalle-item"><strong>Código Oferta:</strong> ${registro.Codigo_Oferta ?? "—"}</div>
+                        <div class="col-md-6 detalle-item"><strong>Mantenimiento:</strong> ${registro.Mantenimiento ?? "—"}</div>
+                        <div class="col-md-6 detalle-item"><strong>Estatus:</strong> ${iconoStatus} ${textoStatus}</div>
+                        <div class="col-md-12 detalle-item"><strong>Mensaje:</strong> ${registro.Mensaje ?? "—"}</div>
+                    </div>
+                `;
+            });
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+
+    .log-container {
+        padding: 30px;
+    }
+
+    .titulo-log {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        background: linear-gradient(135deg, #e6f7ff, #ccf1ff);
+        color: #00b3ff;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        font-size: 0.85rem; /* letras más pequeñas para todo */
+    }
+
+        .modern-table thead th {
+            background: linear-gradient(135deg, #00b3ff, #73bbfa);
+            color: white;
+            font-weight: 600;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 0; /* bordes cuadrados */
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .modern-table tbody tr {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            border-radius: 0;
+        }
+
+            .modern-table tbody tr:hover {
+                background-color: rgba(0, 179, 255, 0.05);
+                transform: scale(1.01);
+            }
+
+        .modern-table td {
+            padding: 10px 12px;
+            vertical-align: middle;
+            border: none;
+            font-size: 0.70rem;
+            text-align: center;
+        }
+
+
+
+
+
+
+
+    .pagination .page-item .page-link {
+        border-radius: 30px;
+        margin: 0 5px;
+        color: #00b3ff;
+        border: 1px solid #00b3ff;
+        padding: 6px 14px;
+        font-weight: 500;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, #00b3ff, #73bbfa);
+        color: white;
+        border: none;
+    }
+
+    .pagination .page-item .page-link:hover {
+        background-color: #e6f7ff;
+        border-color: #00b3ff;
+        color: #00b3ff;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Estilo para los datos del modal de detalle */
+    /* Estilo contenedor general */
+    #detalleContenido {
+        font-size: 0.95rem;
+        color: #1e293b;
+        padding: 10px 5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        /* Estilo de cada tarjeta de dato */
+        #detalleContenido .detalle-item {
+            flex: 1 1 calc(50% - 12px);
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            min-width: 280px;
+        }
+
+            #detalleContenido .detalle-item:hover {
+                transform: scale(1.02);
+                box-shadow: 0 4px 16px rgba(59, 130, 246, 0.12);
+            }
+
+        /* Estilo del texto destacado */
+        #detalleContenido strong {
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+
+
+
+
+    .cuadro-estado {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: white;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .status-verde {
+        background-color: #28a745;
+    }
+
+    .status-rojo {
+        background-color: #dc3545;
+    }
+
+    .status-gris {
+        background-color: #6c757d;
+    }
+
+
+
+
+    .detalle-item {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+
+
+    .table-responsive2 {
+        width: 100%;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 1rem;
+        background-color: #ffffff;
+        margin-bottom: 1.5rem;
+        max-height: 600px; /* 🔹 Aumenta este valor si quieres más altura visible */
+        overflow-y: auto; /* 🔹 Scroll vertical */
+        overflow-x: auto; /* 🔹 Scroll horizontal si hay muchas columnas */
+    }
+</style>

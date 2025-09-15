@@ -1,0 +1,177 @@
+﻿@using System.IO
+
+<h2>Detalles de la Habitación</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID Habitación</th>
+        <td>@Model.Id_Habitacion</td>
+    </tr>
+    <tr>
+        <th>Nombre</th>
+        <td>@Model.Nombre</td>
+    </tr>
+    <tr>
+        <th>ID Alojamiento</th>
+        <td>@Model.Id_Alojamiento</td>
+    </tr>
+    <tr>
+        <th>ID Idioma</th>
+        <td>@Model.Id_Idioma</td>
+    </tr>
+    <tr>
+        <th>ID Tipo Habitación</th>
+        <td>@Model.Id_Tipo_Habitacion</td>
+    </tr>
+    <tr>
+        <th>Código</th>
+        <td>@Model.Codigo</td>
+    </tr>
+    <tr>
+        <th>Grupo</th>
+        <td>@Model.Grupo</td>
+    </tr>
+    <tr>
+        <th>Nota</th>
+        <td>@Model.Nota</td>
+    </tr>
+</table>
+<div class="button-group">
+<!-- Botón para las Imágenes Cargadas -->
+    <button class="btn-custom" type="submit" form="mostrarImagenesForm">
+    Imágenes Cargadas
+</button>
+<form id="mostrarImagenesForm" asp-action="MostrarImagenes" method="post">
+    <input type="hidden" name="idAlojamiento" value="@Model.Id_Alojamiento" />
+    <input type="hidden" name="idHabitacion" value="@Model.Id_Habitacion" />
+</form>
+
+
+<!-- Botón para la Imagen Principal -->
+    <button class="btn-custom" type="submit" form="mostrarImagenPrincipalForm">
+    Imagen Principal
+</button>
+<form id="mostrarImagenPrincipalForm" asp-action="MostrarImagenPrincipal" method="post">
+    <input type="hidden" name="idAlojamiento" value="@Model.Id_Alojamiento" />
+    <input type="hidden" name="idHabitacion" value="@Model.Id_Habitacion" />
+</form>
+</div>
+
+<!-- Mostrar las imágenes cargadas si están disponibles -->
+@if (ViewBag.Imagenes != null && ViewBag.Imagenes.Count > 0)
+{
+    <h3>Imágenes de la habitación @Model.Id_Habitacion</h3>
+    <div>
+        @foreach (var imagen in ViewBag.Imagenes)
+        {
+            <img src="@imagen" style="max-width: 100px; margin: 10px;" />
+        }
+    </div>
+}
+<!-- Mostrar la imagen principal si existe -->
+@if (ViewBag.ImagenPrincipal != null)
+{
+    <h3>Imagen Principal habitación @Model.Id_Habitacion</h3>
+    <div class="imagen-principal">
+        <img src="@ViewBag.ImagenPrincipal" style="max-width: 200px; margin: 10px; border: 3px solid #007bff;" />
+    </div>
+}
+
+
+<div class="cargar-imagenes">
+<!-- Cargar Imagenes -->
+<h3>Cargar Imagen</h3>
+
+@if (Model != null && Model.Id_Alojamiento != null)
+{
+    <form asp-action="CargarImagenIntegracion" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="idAlojamiento" value="@Model.Id_Alojamiento" />
+        <input type="hidden" name="idHabitacion" value="@Model.Id_Habitacion" />
+            <div class="form-group-horizontal">
+                <input type="file" name="imagen" class="form-control input-pequeno" />
+
+                <button type="submit" class="btn-custom btn-pequeno"><i class="bi bi-cloud-arrow-up m-2"></i>Cargar Imagenes</button>
+            </div>
+        </form>
+}
+else
+{
+    <p>No se ha encontrado la habitación o el alojamiento.</p>
+}
+
+<br/>
+
+<!-- Nueva sección para cargar y mostrar la imagen principal -->
+<h3>Cargar Imagen Principal</h3>
+@if (Model != null && Model.Id_Alojamiento != null && Model.Id_Habitacion != null)
+{
+    <form asp-action="CargarImagenPrincipal" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="idAlojamiento" value="@Model.Id_Alojamiento" />
+        <input type="hidden" name="idHabitacion" value="@Model.Id_Habitacion" />
+            <div class="form-group-horizontal">
+                <input type="file" name="imagenPrincipal" class="form-control input-pequeno" />
+
+                <button type="submit" class="btn-custom btn-pequeno"> <i class="bi bi-cloud-arrow-up m-2"></i>Cargar Principal</button>
+            </div>
+        </form>
+
+
+}
+</div>
+
+
+
+
+
+
+
+
+<style>
+    .button-group {
+        display: flex;
+        justify-content: center; /* Centramos los botones horizontalmente */
+        gap: 20px; /* Espaciado entre los botones */
+        margin-top: 20px; /* Margen superior */
+    }
+
+    .btn-custom {
+        background-color: transparent; /* Fondo blanco */
+        color: #007bff; /* Texto azul claro */
+        border: 2px solid #007bff; /* Borde azul claro */
+        padding: 10px 20px; /* Ajuste del tamaño */
+        font-size: 16px; /* Tamaño del texto */
+        border-radius: 5px; /* Bordes redondeados */
+        cursor: pointer; /* Cursor pointer para indicar que es clicable */
+        transition: background-color 0.3s ease, color 0.3s ease; /* Transiciones suaves */
+        width: 200px; /* Ancho fijo para los botones */
+        text-align: center; /* Centramos el texto dentro del botón */
+    }
+
+        .btn-custom:hover {
+            background-color: #007bff; /* Fondo azul en hover */
+            color: white; /* Texto blanco en hover */
+        }
+
+    .form-carga {
+        display: flex;
+        flex-direction: column;
+        
+    }
+
+    .form-group-horizontal {
+        display: flex;
+        align-items: center; /* Alinea verticalmente al centro */
+        justify-content: flex-start; /* Alineación horizontal al principio */
+        gap: 10px; /* Espacio entre el input y el botón */
+    }
+
+    .input-pequeno {
+        width: 30%; /* Ajusta el tamaño del input */
+    }
+
+    .btn-pequeno {
+        padding: 5px 10px; /* Ajusta el tamaño del botón */
+        white-space: nowrap; /* Evita que el texto dentro del botón se divida en varias líneas */
+    }
+</style>
+

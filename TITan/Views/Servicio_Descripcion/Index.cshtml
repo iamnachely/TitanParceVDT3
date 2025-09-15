@@ -1,0 +1,835 @@
+﻿@using X.PagedList
+@using X.Web.PagedList
+@model IPagedList<TITan.Models.Servicio_DescripcionViewModel>
+
+@{
+    ViewData["Title"] = "Servicio Descripción";
+}
+
+
+
+
+<div class="container mt-4">
+    <div class="barra-titulo-gradient text-center">
+        <span>Consultar Descripciones</span>
+    </div>
+    <br />
+    <!-- Buscador estilizado -->
+    <form method="get" class="mb-4 buscador-form d-flex justify-content-center align-items-center gap-2">
+        <input type="text" name="busqueda" value="@ViewBag.Busqueda"
+               class="form-control buscador-input"
+               placeholder="🔍 Buscar por código..." />
+        <button type="submit" class="btn btn-buscar">
+            <i class="bi bi-search"></i> Buscar
+        </button>
+    </form>
+    <br />
+    <div id="contenedor-servicio-extra" class="contenedor-tabla mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="titulo-contenedor inicio">
+                <i class="bi bi-box-seam icono-titulo"></i>
+                <span>Listado de Descripciones de Ofertas</span>
+            </div>
+
+            <button type="button" class="btn btn-crear" data-bs-toggle="modal" data-bs-target="#modalDescripcionServicio">
+                <i class="bi bi-plus-circle me-1"></i> Crear descripción
+            </button>
+
+@*             <a asp-action="Create" class="btn-crear">
+                <i class="bi bi-plus-circle"></i>&nbsp; Crear Slider Movil
+            </a> *@
+
+
+        </div>
+    </div>
+
+
+
+    <div class="contenedor-tabla">
+        <table class="table table-borderless modern-table text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Idioma</th>
+                    <th>Nota</th>
+                    <th>Incluye</th>
+                    <th>No Incluye</th>
+                    <th>Itinerario</th>
+                    <th>Imagen</th>
+                    <th>Oferta Especial</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Codigo</td>
+                            <td>@item.Id_Idioma</td>
+                            <td>@item.Nota</td>
+                            <td>@item.Incluye</td>
+                            <td>@item.No_Incluye</td>
+                            <td>@item.Itinerario</td>
+                            <td>@item.Imagen</td>
+                            <td>@item.Oferta_Especial</td>
+                            <td>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalEditarDescripcion"
+                                        onclick="abrirModalEditar('@item.Codigo')">
+                                    <i class="bi bi-pencil-square"></i> 
+                                </button>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger ms-1"
+                                        onclick="eliminarDescripcion('@item.Codigo')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </td>
+
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-muted">No hay descripciones disponibles.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, busqueda = ViewBag.Busqueda }))
+    </div>
+</div>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- Modal Crear Descripción Servicio -->
+<div class="modal fade" id="modalDescripcionServicio" tabindex="-1" aria-labelledby="modalDescripcionServicioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalDescripcionServicioLabel">📝 Crear Descripción de Ofertas</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formCrearDescripcionServicio" method="post" enctype="multipart/form-data" action="/Servicio_Descripcion/CreateMultiple">
+
+                <div class="modal-body">
+
+
+
+                    <div class="text-center mb-4">
+
+
+                        <label for="Codigo" class="form-label fs-5 fw-semibold text-primary"> 🔢 Código de la Oferta</label>Add commentMore actions
+
+
+                        <input type="text" name="Codigo" class="form-control input-codigo-moderna mx-auto" placeholder="Ej: COD123" required />
+
+
+                    </div>
+
+
+
+                    <!-- Tabs Nav -->
+                    <ul class="nav nav-tabs mb-4" id="tabsIdiomas" role="tablist">
+                        @{
+                            var idiomas = new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" };
+                            var nombres = new Dictionary<string, string> {
+                                                { "ES", "ES" }, { "EX", "EX" }, { "FR", "FR" }, { "US", "US" },
+                                                { "IT", "IT" }, { "PT", "PT" }, { "RO", "RO" }
+                                                };
+                        }
+
+                        @for (int i = 0; i < idiomas.Length; i++)
+                        {
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(i == 0 ? "active" : "")" id="tab-@idiomas[i]" data-bs-toggle="tab" data-bs-target="#contenido-@idiomas[i]" type="button" role="tab">
+                                     @nombres[idiomas[i]]
+                                </button>
+                            </li>
+                        }
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-IMAGEN" data-bs-toggle="tab" data-bs-target="#contenido-IMAGEN" type="button" role="tab">
+                                📷 Imagen
+                            </button>
+                        </li>
+
+                    </ul>
+
+                    <!-- Tabs Content -->
+                    <div class="table-responsive">
+                    <div class="tab-content" id="contenidoTabsIdiomas">
+                        @for (int i = 0; i < idiomas.Length; i++)
+                        {
+                            var lang = idiomas[i];
+                            <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="contenido-@lang" role="tabpanel">
+                                <input type="hidden" name="Idiomas[@lang].Id_Idioma" value="@lang" />
+                                <div class="row g-3 mb-4">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Oferta Especial</label>
+                                            <textarea class="form-control" name="Idiomas[@lang].Oferta_Especial" rows="2"></textarea>
+                                        </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">Nota</label>
+                                        <textarea class="form-control" name="Idiomas[@lang].Nota" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="form-label">Incluye</label>
+                                        <textarea class="form-control" name="Idiomas[@lang].Incluye" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="form-label">No Incluye</label>
+                                        <textarea class="form-control" name="Idiomas[@lang].No_Incluye" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="form-label">Itinerario</label>
+                                        <textarea class="form-control" name="Idiomas[@lang].Itinerario" rows="2"></textarea>
+                                    </div>
+
+@*                                     <div class="col-md-12">
+                                        <label class="form-label">Imagen</label>
+                                        <input type="text" class="form-control" name="Idiomas[@lang].Imagen" />
+                                    </div> *@
+
+
+                                </div>
+                            </div>
+                        }
+
+
+
+                            <div class="tab-pane fade" id="contenido-IMAGEN" role="tabpanel">
+                                <div class="row g-3 mb-4">
+                        @*             <div style="background-color: #f8d7da; color: #721c24; border-left: 5px solid #dc3545; padding: 10px 15px; margin-top: 20px; border-radius: 5px; font-size: 16px;">
+                                        ❌ <strong>Atención:</strong> la imagen es obligatoria para guardar esta descripciones.
+                                    </div> *@
+                                    <br/>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nombre del Archivo ( .webp )</label>
+                                        <input type="text" class="form-control" name="NombreImagen" id="NombreImagen" placeholder="ej: oferta_especial.webp"  />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Subir Imagen</label>
+                                        <input type="file" class="form-control" name="ArchivoImagen" id="ArchivoImagen" accept=".webp .jpg,.png,.jpeg" />
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-12 text-center mt-2">
+                                    <label class="form-label">Vista previa</label>
+                                    <div id="preview-container">
+                                        <img id="preview-imagen" src="#" alt="Vista previa" style="display: none;" />
+                                    </div>
+                                </div>
+                            </div>
+
+                    </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i> Cerrar
+                    </button>
+                    <button type="button" class="btn-guardar-destino" id="btnGuardarDescripcion">
+                        <i class="bi bi-floppy m-2"></i> Guardar
+                    </button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal Editar Descripción Servicio -->
+<div class="modal fade" id="modalEditarDescripcion" tabindex="-1" aria-labelledby="modalEditarDescripcionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content borde-azul">
+            <div class="modal-header bg-azul text-white">
+                <h5 class="modal-title" id="modalEditarDescripcionLabel">✏️ Editar Descripción de Servicio</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formEditarDescripcionServicio" method="post" enctype="multipart/form-data">
+
+              @*  <input type="hidden" id="EditarCodigo" name="Codigo" /> *@
+
+                <div class="modal-body">
+
+
+                    <div class="text-center mb-4">
+                        <label for="Codigo" class="form-label fs-5 fw-semibold text-primary"> 🔢 Código de la Oferta para EDITAR</label>
+                        <input type="text" class="form-control input-codigo-moderna mx-auto" id="EditarCodigo" name="Codigo" readonly />
+                    </div>
+@*                     <div class="mb-3">
+                        <label class="form-label">Código del Servicio</label>
+                        <input type="text" class="form-control" id="EditarCodigo" name="Codigo" readonly />
+                    </div> *@
+
+
+                    <ul class="nav nav-tabs mb-4" id="tabsEditar" role="tablist">
+                        @{
+                            var idiomas = new[] { "ES", "EX", "FR", "US", "IT", "PT", "RO" };
+                        }
+
+                        @for (int i = 0; i < idiomas.Length; i++)
+                        {
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(i == 0 ? "active" : "")" id="tab-edit-@idiomas[i]" data-bs-toggle="tab" data-bs-target="#contenido-edit-@idiomas[i]" type="button" role="tab">
+                                    @idiomas[i]
+                                </button>
+                            </li>
+                        }
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-edit-IMAGEN" data-bs-toggle="tab" data-bs-target="#contenido-edit-IMAGEN" type="button" role="tab">
+                                📷 Imagen
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="table-responsive">
+                        <div class="tab-content" id="contenidoTabsEditar">
+                            @{
+                                for (int i = 0; i < idiomas.Length; i++)
+                                {
+                                    var lang = idiomas[i];
+                                }
+                            }
+                            @for (int i = 0; i < idiomas.Length; i++)
+                            {
+                                var lang = idiomas[i];
+                                <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="contenido-edit-@lang" role="tabpanel">
+                                    <input type="hidden" name="Descripciones[@lang].Id_Idioma" value="@lang" />
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-12">
+                                            <label class="form-label">Oferta Especial</label>
+                                            <textarea class="form-control" name="Descripciones[@lang].Oferta_Especial" rows="2" id="OfertaEspecial_@lang"></textarea>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label">Nota</label>
+                                            <textarea class="form-control" name="Descripciones[@lang].Nota" rows="2" id="Nota_@lang"></textarea>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label">Incluye</label>
+                                            <textarea class="form-control" name="Descripciones[@lang].Incluye" rows="2" id="Incluye_@lang"></textarea>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label">No Incluye</label>
+                                            <textarea class="form-control" name="Descripciones[@lang].No_Incluye" rows="2" id="NoIncluye_@lang"></textarea>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label">Itinerario</label>
+                                            <textarea class="form-control" name="Descripciones[@lang].Itinerario" rows="2" id="Itinerario_@lang"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+
+                            <div class="tab-pane fade" id="contenido-edit-IMAGEN" role="tabpanel">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nombre del Archivo (con extensión)</label>
+                                        <input type="text" class="form-control" name="NombreImagen" id="EditarNombreImagen" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Subir Nueva Imagen</label>
+                                        <input type="file" class="form-control" name="ArchivoImagen" id="EditarArchivoImagen" accept=".jpg,.png,.jpeg" />
+                                    </div>
+                                </div>
+@*                                 <div class="col-md-12 text-center mt-2">
+                                    <label class="form-label">Vista previa</label>
+                                    <div id="preview-container-edit">
+                                        <img id="preview-imagen-edit" src="#" alt="Vista previa"
+                                             style="display: none; max-height: 250px; border-radius: 8px;" />
+                                    </div>
+                                </div> *@
+                                <div class="col-md-12 text-center mt-2">
+                                    <label class="form-label">Vista previa</label>
+                                    <div id="preview-container">
+                                        <img id="preview-imagen" src="#" alt="Vista previa" style="display: none;" />
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar-destino" data-bs-dismiss="modal">
+                        <i class="bi bi-door-open m-2"></i> Cerrar
+                    </button>
+                    <button type="button" class="btn-guardar-destino" id="btnGuardarEdicionDescripcion">
+                        <i class="bi bi-floppy m-2"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Tom Select CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" />
+
+<!-- Tom Select JS -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById("btnGuardarDescripcion").addEventListener("click", async function () {
+        const form = document.getElementById("formCrearDescripcionServicio");
+
+        // Asegura que el formulario tiene enctype adecuado
+        form.setAttribute("enctype", "multipart/form-data");
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('/Servicio_Descripcion/CreateMultiple', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                await Swal.fire({
+                    icon: 'success',
+                    title: '¡Guardado exitosamente!',
+                    text: 'Las descripciones se guardaron en todos los idiomas.',
+                    confirmButtonText: 'Listo',
+                    confirmButtonColor: '#3b82f6'
+                });
+
+                location.reload(); // o cerrar modal y recargar tabla
+            } else {
+                throw new Error("No se pudo guardar");
+            }
+
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error al guardar',
+                text: 'Verifica los campos e intenta de nuevo.',
+                confirmButtonText: 'Listo',
+                confirmButtonColor: '#3b82f6'
+            });
+        }
+    });
+
+
+
+
+
+
+
+
+
+        document.getElementById("ArchivoImagen").addEventListener("change", function (event) {
+        const input = event.target;
+        const preview = document.getElementById("preview-imagen");
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    });
+
+
+
+
+
+
+
+    //Script de editar
+       async function abrirModalEditar(codigo) {
+        document.getElementById("EditarCodigo").value = codigo;
+
+        const response = await fetch(`/Servicio_Descripcion/GetByCodigo?codigo=${codigo}`);
+        const data = await response.json();
+
+        const idiomas = ["ES", "EX", "FR", "US", "IT", "PT", "RO"];
+        idiomas.forEach(lang => {
+            document.getElementById(`Nota_${lang}`).value = data[lang]?.nota || '';
+            document.getElementById(`Incluye_${lang}`).value = data[lang]?.incluye || '';
+            document.getElementById(`NoIncluye_${lang}`).value = data[lang]?.no_incluye || '';
+            document.getElementById(`Itinerario_${lang}`).value = data[lang]?.itinerario || '';
+            document.getElementById(`OfertaEspecial_${lang}`).value = data[lang]?.oferta_especial || '';
+        });
+
+        const nombreImagen = data["ES"]?.imagen || '';
+        document.getElementById("EditarNombreImagen").value = nombreImagen;
+
+        const preview = document.getElementById("preview-imagen-edit");
+        if (nombreImagen) {
+            preview.src = `/imagenes/descripcion/${nombreImagen}`;
+            preview.style.display = "block";
+        } else {
+            preview.style.display = "none";
+        }
+
+        new bootstrap.Modal(document.getElementById('modalEditarDescripcion')).show();
+    }
+
+         document.getElementById("btnGuardarEdicionDescripcion").addEventListener("click", async function () {
+        const form = document.getElementById("formEditarDescripcionServicio");
+        const formData = new FormData(form);
+
+        const response = await fetch("/Servicio_Descripcion/EditarMultiple", {
+            method: "POST",
+            body: formData
+        });
+
+        if (response.ok) {
+            await Swal.fire({
+                icon: "success",
+                title: "Guardado",
+                text: "La descripción se actualizó correctamente.",
+                confirmButtonColor: "#3b82f6"
+            });
+
+            // ✅ Cerrar modal y limpiar correctamente la pantalla negra
+            const modal = bootstrap.Modal.getInstance(document.getElementById("modalEditarDescripcion"));
+            if (modal) modal.hide();
+
+            // 🔥 Remover el backdrop manualmente y asegurarse que el scroll vuelva
+            document.body.classList.remove("modal-open");
+            document.querySelectorAll(".modal-backdrop").forEach(el => el.remove());
+            document.body.style = "";
+
+            // Espera breve y recarga
+            setTimeout(() => {
+                location.reload();
+            }, 300);
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "No se pudo guardar la descripción.",
+                confirmButtonColor: "#3b82f6"
+            });
+        }
+    });
+
+
+
+
+
+
+
+        document.getElementById('modalEditarDescripcion').addEventListener('hidden.bs.modal', function () {
+        // Asegura que el fondo y scroll se restauren completamente
+        document.body.classList.remove('modal-open');
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        document.body.style = "";
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        async function eliminarDescripcion(codigo) {
+        const confirmacion = await Swal.fire({
+            title: '¿Eliminar descripción?',
+            text: `Se eliminarán todas las descripciones del código: ${codigo} en los 7 idiomas.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        });
+
+        if (confirmacion.isConfirmed) {
+            const response = await fetch(`/Servicio_Descripcion/EliminarPorCodigo?codigo=${codigo}`, {
+                method: 'POST'
+            });
+
+            if (response.ok) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Eliminado',
+                    text: `Las descripciones con código ${codigo} fueron eliminadas.`,
+                    confirmButtonColor: '#3b82f6'
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'No se pudo eliminar. Intenta nuevamente.',
+                    confirmButtonColor: '#3b82f6'
+                });
+            }
+        }
+    }
+
+
+
+
+
+
+     document.addEventListener("change", function (e) {
+        if (e.target && e.target.id === "EditarArchivoImagen") {
+            const file = e.target.files[0];
+            const preview = document.getElementById("preview-imagen");
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    preview.src = evt.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "";
+                preview.style.display = 'none';
+            }
+        }
+    });
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ✅ Estilos CSS personalizados -->
+<style>
+    .btn-crear {
+        background: linear-gradient(90deg, #42a5f5, #1976d2);
+        color: white;
+        padding: 10px 20px;
+        font-weight: 500;
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+        transition: 0.3s ease;
+        text-decoration: none;
+    }
+
+        .btn-crear:hover {
+            background: linear-gradient(90deg, #1976d2, #0d47a1);
+            box-shadow: 0 6px 14px rgba(13, 71, 161, 0.35);
+            color: white;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /***********************Modal de Detalles***********************/
+
+    .bg-azul {
+        background: linear-gradient(135deg, #3b82f6, #0ea5e9, #60a5fa, #1e40af);
+        background-size: 400% 400%;
+        animation: animarFondo 8s ease infinite;
+    }
+
+
+    .borde-azul {
+        border: 2px solid #3b82f6;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    #modalDestino .form-control,
+    #modalDestino .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #dbeafe;
+        transition: box-shadow 0.3s ease;
+    }
+
+        #modalDestino .form-control:focus,
+        #modalDestino .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+    /* Botón personalizado - GUARDAR */
+    .btn-guardar-destino {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-guardar-destino:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+
+    /* Botón personalizado - CANCELAR */
+    .btn-cancelar-destino {
+        background: linear-gradient(135deg, #bebebe, #96a9b1);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-cancelar-destino:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.03);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .input-codigo-moderna {
+        max-width: 400px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 12px;
+        border: 1px solid #ced4da;
+        transition: all 0.3s ease;
+    }
+
+        .input-codigo-moderna:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+
+
+    #preview-container {
+        max-width: 900px;
+        margin: 0 auto;
+        border: 2px dashed #3b82f6;
+        padding: 10px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #f0f4ff, #ffffff);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    #preview-imagen {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+
+
+
+    .modern-table td,
+.modern-table th {
+    max-width: 120px;      /* Ajusta según necesidad */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.modern-table th {
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.modern-table td {
+    font-size: 14px;
+    color: #333;
+}
+
+</style>

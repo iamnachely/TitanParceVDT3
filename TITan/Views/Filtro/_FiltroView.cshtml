@@ -1,0 +1,23 @@
+﻿@model TITan.Models.FiltroViewModel
+
+<div class="form-group">
+    <label asp-for="Id_Idioma" class="control-label"></label>
+    <input asp-for="Id_Idioma" class="form-control" readonly />
+    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Nombre_Filtro" class="control-label"></label>
+    <input asp-for="Nombre_Filtro" class="form-control" />
+    <span asp-validation-for="Nombre_Filtro" class="text-danger"></span>
+</div>
+
+<!-- 🔥 AQUI AGREGA EL CAMPO HIDDEN correctamente -->
+<input type="hidden" asp-for="Nombre_Filtro_Original" />
+
+<div class="form-group">
+    <label asp-for="Tipo" class="control-label"></label>
+    <input asp-for="Tipo" class="form-control" />
+    <span asp-validation-for="Tipo" class="text-danger"></span>
+</div>
+

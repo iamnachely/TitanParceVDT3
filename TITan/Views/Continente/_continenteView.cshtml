@@ -1,0 +1,23 @@
+﻿@model TITan.Models.ContinenteViewModel
+
+<div class="form-group col-md-6">
+    <label class="control-label">Idioma</label>
+    @if (Model.SoloLecturaIdioma)
+    {
+        <input class="form-control" value="@Model.Id_Idioma" readonly />
+        <input type="hidden" asp-for="Id_Idioma" />
+    }
+    else
+    {
+        @Html.DropDownListFor(model => model.Id_Idioma, Model.Idiomas!, "Seleccione un idioma", new { @class = "form-control tom-select" })
+    }
+    <span asp-validation-for="Id_Idioma" class="text-danger"></span>
+</div>
+
+
+
+<div class="form-group col-md-6">
+    <label asp-for="Nombre_Continente" class="control-label"></label>
+    <input asp-for="Nombre_Continente" class="form-control" oninput="uppcaseInput(this)" />
+    <span asp-validation-for="Nombre_Continente" class="text-danger"></span>
+</div>

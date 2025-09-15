@@ -1,0 +1,20 @@
+﻿@model TITan.Models.RolViewModel
+
+<h1>Editar Rol</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<form asp-action="EditarRol" method="post">
+    @Html.Hidden("codigoRolOriginal", Model.codigoRol)
+    <partial name="_rolView" model="Model" />
+    <div class="form-group mt-5">
+        <input type="submit" value="Editar" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </div>
+</form>
+

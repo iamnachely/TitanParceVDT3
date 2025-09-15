@@ -1,0 +1,129 @@
+﻿@model List<SelectListItem>
+
+@{
+    ViewData["Title"] = "Importar Hoteles";
+}
+
+<h2>Importar Hoteles por Destino</h2>
+
+<form asp-action="Procesar" method="post">
+    <div class="form-group">
+        <label for="countryName">Destino:</label>
+        <select name="countryName" class="form-control" required>
+            <option value="">Seleccione un país</option>
+            @foreach (var item in Model)
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Buscar Hoteles</button>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["AlertaMensaje"] != null)
+    {
+        var tipo = TempData["AlertaTipo"]?.ToString();
+        var titulo = tipo == "success" ? "Éxito"
+                    : tipo == "warning" ? "Advertencia"
+                    : "Error";
+
+        <text>
+            Swal.fire({
+            icon: '@tipo',
+            title: '@titulo',
+            text: '@TempData["AlertaMensaje"]',
+            confirmButtonColor: '#3b82f6'
+            });
+        </text>
+    }
+
+    @if (TempData["Errores"] != null)
+    {
+        <text>
+            Swal.fire({
+            icon: 'error',
+            title: 'Errores detallados',
+            html: '@TempData["Errores"]'.replaceAll("|", "<br>"),
+            confirmButtonColor: '#3b82f6',
+            width: '700px'
+            });
+        </text>
+    }
+}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9fafb;
+        padding: 2rem;
+        color: #1f2937;
+    }
+
+    h2 {
+        text-align: center;
+        color: #0f172a;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    form {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #334155;
+    }
+
+    select.form-control {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+        select.form-control:focus {
+            border-color: #3b82f6;
+            outline: none;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+    button.btn {
+        width: 100%;
+        background: linear-gradient(90deg, #3b82f6, #6366f1);
+        border: none;
+        padding: 0.75rem 1.2rem;
+        border-radius: 0.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+        button.btn:hover {
+            background: linear-gradient(90deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+        }
+
+        button.btn:active {
+            transform: scale(0.98);
+        }
+</style>

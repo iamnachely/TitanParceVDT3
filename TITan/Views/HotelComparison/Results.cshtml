@@ -1,0 +1,23 @@
+﻿@model List<TITan.Models.HotelComparisonViewModel>
+
+<h2>Resultados de la Comparación</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id Integración (Barcelo)</th>
+            <th>Código (Newblue)</th>
+            <th>Id HC</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Hotel_Barcelo</td>
+                <td>@item.Codigo</td>
+                <td>@item.Id_HC</td>
+            </tr>
+        }
+    </tbody>
+</table>

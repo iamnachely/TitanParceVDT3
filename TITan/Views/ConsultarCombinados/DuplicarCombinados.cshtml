@@ -1,0 +1,86 @@
+﻿@{
+    Layout = null; // Para que sea una vista parcial
+}
+
+<!-- Modal Bootstrap -->
+<div class="modal fade" id="modalDuplicarCombinados" tabindex="-1" aria-labelledby="modalDuplicarCombinadosLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalDuplicarOfertasLabel"><strong><i class="bi bi-clipboard2-plus m-2"></i>Duplicar los Combinados mostradas </strong></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Opción: Duplicar por Campaña -->
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="duplicarFiltro" id="duplicarCampana">
+                    <label class="form-check-label " for="duplicarCampana">
+                        Duplicar los Combinados filtradas por campaña
+                    </label>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label class="fw-bold">De la campaña</label>
+                        <select class="form-select">
+                            <option selected>Seleccione una Campaña</option>
+                            <option>Campaña 1</option>
+                            <option>Campaña 2</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="fw-bold">a la campaña</label>
+                        <select class="form-select">
+                            <option selected>Seleccione una Campaña</option>
+                            <option>Campaña 1</option>
+                            <option>Campaña 2</option>
+                        </select>
+                    </div>
+                </div>
+                <br />
+                <!-- Opción: Duplicar por Origen -->
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="radio" name="duplicarFiltro" id="duplicarOrigen">
+                    <label class="form-check-label" for="duplicarOrigen">
+                        Duplicar los Combinados filtradas por origen
+                    </label>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label class="fw-bold">Del origen</label>
+                        <select class="form-select">
+                            <option selected>Seleccione un Origen</option>
+                            <option>Origen 1</option>
+                            <option>Origen 2</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="fw-bold">al origen</label>
+                        <select class="form-select">
+                            <option selected>Seleccione un Origen</option>
+                            <option>Origen 1</option>
+                            <option>Origen 2</option>
+                        </select>
+                    </div>
+                </div>
+                <br />
+                <!-- Opción: Duplicar por Categoría de Habitación -->
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="radio" name="duplicarFiltro" id="duplicarCategoria">
+                    <label class="form-check-label " for="duplicarCategoria">
+                        Duplicar los Combinados filtradas por Categoría de Habitación
+                    </label>
+                </div>
+
+            </div>
+            <br /><br />
+            <div class="modal-footer">
+                <button type="button" class="btn btn-A">
+                    <i class="bi bi-files m-2"></i> Duplicar
+                </button>
+                <button type="button" class="btn btn-B" data-bs-dismiss="modal"><i class="bi bi-door-closed m-2"></i>Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+

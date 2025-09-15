@@ -1,0 +1,64 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.Servicio_NotaViewModel>
+
+@{
+    ViewData["Title"] = "Servicio Nota";
+}
+
+
+
+
+<div class="titulo">
+    <center>
+        <h1>Servicios Nota</h1>
+    </center>
+</div>
+<br />
+<br />
+<div class="top-actions">
+
+    <a asp-action="Create" class="btn btn-outline-primary">
+        <i class="bi bi-plus-circle"></i>&nbsp; Crear servicios Nota
+    </a>
+
+    <div class="search-container">
+        <form class="form-inline" asp-action="Index">
+            <input type="text" placeholder="Buscar..." name="search" id="search" value="@ViewBag.search" />
+            <span class="search-icon" onclick="this.closest('form').submit();">
+                <i class="bi bi-search"></i>
+            </span>
+        </form>
+    </div>
+</div>
+<br />
+<!-- Tabla de notas de servicio -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id Servicio</th>
+            <th>Secuencia</th>
+            <th>Nota 1</th>
+            <th>Nota 2</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id_Servicio</td>
+                <td>@item.Secuencia</td>
+                <td>@item.Nota1</td>
+                <td>@item.Nota2</td>
+                <td>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Enlaces de Paginación -->
+<div class="pagination-container">
+    @await Html.PartialAsync("_paginacion", Model)
+</div>

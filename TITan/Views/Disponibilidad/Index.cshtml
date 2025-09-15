@@ -1,0 +1,233 @@
+﻿@model DisponibilidadViewModel
+@{
+    ViewData["Title"] = "Consulta de Disponibilidad";
+}
+
+<style>
+
+    body {
+        background-color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .glass-card {
+        background: linear-gradient(135deg, #e0f7ff, #c2e9fb); /* Azul claro suave */
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        color: #0f172a;
+        margin-bottom: 2rem;
+    }
+
+        .glass-card h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #1e3a8a; /* Azul oscuro */
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #1e3a8a;
+    }
+
+    .form-control,
+    .form-select {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #d1d5db;
+        color: #1f2937;
+        border-radius: 12px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .form-control::placeholder,
+        .form-select option {
+            color: #6b7280;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #38bdf8; /* Azul brillante */
+            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.3);
+        }
+
+    .btn-modern {
+        background: linear-gradient(to right, #3b82f6, #60a5fa); /* Azul degradado */
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+        .btn-modern:hover {
+            background: linear-gradient(to right, #2563eb, #3b82f6);
+            transform: translateY(-2px);
+        }
+
+    .alert {
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-top: 2rem;
+    }
+
+</style>
+
+
+
+<div class="container mt-5">
+    <div class="glass-card">
+        <h2>🔍 Consulta de Disponibilidad</h2>
+
+        <form method="post">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="Fecha" class="form-label">📅 Fecha de inicio</label>
+                    <input asp-for="Fecha" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ProductId" class="form-label">🏨 Producto</label>
+                    <select asp-for="ProductId" class="form-select">
+                        <option value="">-- Selecciona un producto --</option>
+                        <optgroup label="🌴 Zanzibar">
+                            <option value="3183">3183 - Zanzibar</option>
+                            <option value="3412">3412 - Zanzibar</option>
+                            <option value="1681">1681 - Zanzibar</option>
+                        </optgroup>
+                        <optgroup label="🌴 Barbados">
+                            <option value="298">298 - Barbados Dynamic</option>
+                        </optgroup>
+                        <optgroup label="🌴 Colombia">
+                            <option value="2754">2754 - Colombia Essence</option>
+                            <option value="2755">2755 - Colombia Quality</option>
+                        </optgroup>
+                        <optgroup label="🌴 Albania">
+                            <option value="997">997 - Albania Essence</option>
+                        </optgroup>
+                        <optgroup label="🌴 Bayahibe y La Romana">
+                            <option value="25">25 - Bayahibe y La Romana</option>
+                        </optgroup>
+                        <optgroup label="🌴 Varadero">
+                            <option value="16">16 - Varadero</option>
+                        </optgroup>
+                        <optgroup label="🌴 Italia">
+                            <option value="16">16 - Milán</option>
+                        </optgroup>
+                        <optgroup label="🌴 Punta Cana">
+                            <option value="17">17 - Punta Cana</option>
+                        </optgroup>
+                        <optgroup label="🌴 La Habana">
+                            <option value="28">28 - La Habana</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="codigoNewblue" class="form-label">🔢 Código Newblue (opcional)</label>
+                    <input type="text" name="codigoNewblue" id="codigoNewblue" class="form-control" placeholder="Ej: JP785479" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-grid gap-3">
+                <div class="row g-3">
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" formaction="/Disponibilidad/Index" class="btn btn-modern">
+                            🔍 Consultar
+                        </button>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" formaction="/Disponibilidad/DescargarHabitaciones" class="btn btn-modern">
+                            ⏬ Descargar Habitaciones
+                        </button>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" formaction="/Disponibilidad/DescargarHabitacionesPorCodigo" class="btn btn-modern">
+                            ⬇️ Descargar por Código
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-4 d-grid">
+                        <button type="button" class="btn btn-modern" onclick="actualizarIdsHotel()">
+                            🔄 Actualizar ID Hotel y HC
+                        </button>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="button" id="btnSincronizarDescripciones" class="btn btn-modern">
+                            🔄 Sincronizar descripciones
+                        </button>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="button" id="btnDescargarImg" class="btn btn-modern">
+                            🖼️ Descargar imágenes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger bg-danger bg-opacity-75 text-white mt-4">@ViewBag.Error</div>
+        }
+
+        @if (ViewBag.Resultado != null)
+        {
+            <div class="alert alert-success bg-success bg-opacity-75 text-white mt-4">
+                @Html.Raw(ViewBag.Resultado)
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        async function actualizarIdsHotel() {
+            const confirmacion = await Swal.fire({
+                title: '¿Actualizar IDs Hotel y HC?',
+                text: 'Esto buscará y actualizará automáticamente los campos.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, actualizar',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#3b82f6'
+            });
+
+            if (confirmacion.isConfirmed) {
+                try {
+                    const respuesta = await fetch('/Disponibilidad/ActualizarIdsHotel', { method: 'POST' });
+                    const resultado = await respuesta.text();
+                    Swal.fire({ title: 'Resultado', html: resultado, icon: 'info', confirmButtonColor: '#3b82f6' });
+                } catch {
+                    Swal.fire('Error', 'No se pudo ejecutar la acción.', 'error');
+                }
+            }
+        }
+
+        document.getElementById('btnSincronizarDescripciones')
+            .addEventListener('click', async () => {
+                const resp = await fetch('/Disponibilidad/SincronizarDescripciones', { method: 'POST' });
+                const html = await resp.text();
+                Swal.fire({ title: 'Resultado', html: html, icon: 'info', confirmButtonColor: '#3b82f6' });
+            });
+
+        document.getElementById('btnDescargarImg')
+            .addEventListener('click', async () => {
+                const resp = await fetch('/Disponibilidad/DescargarImagenes', { method: 'POST' });
+                const html = await resp.text();
+                Swal.fire({ title: 'Resultado', html, icon: 'info', confirmButtonColor: '#3b82f6' });
+            });
+    </script>
+}

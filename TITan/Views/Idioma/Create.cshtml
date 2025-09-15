@@ -1,0 +1,40 @@
+﻿@model TITan.Models.IdiomaViewModel
+<div class="cssGeneral2">
+<h2>Crear Idioma</h2>
+
+
+        <form asp-action="Create" method="post" class="row" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_idiomaView" model="Model" />
+            <div class="form-group col-md-12">
+            <div class="nota-importante">
+                <i class="bi bi-info-circle-fill"></i> Un idioma único por creación.
+            </div>
+
+                <br />
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+</div>
+<style>
+    .nota-importante {
+        background-color: #e3f2fd; /* azul claro */
+        border-left: 5px solid #2196f3; /* azul intenso */
+        padding: 10px 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #0d47a1; /* azul oscuro para texto */
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .nota-importante i {
+            color: #2196f3; /* azul intenso para el ícono */
+            font-size: 18px;
+        }
+
+</style>

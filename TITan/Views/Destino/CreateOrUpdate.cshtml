@@ -1,0 +1,461 @@
+﻿@model TITan.Models.DestinoViewModel
+@{
+    ViewData["Title"] = "Crear o Completar Destino";
+}
+
+<br />
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <form asp-action="CreateOrUpdate" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">🌍 Crear o Completar Destino</h4>
+                </div>
+                <br />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Id">ID (opcional)</label>
+                    <input asp-for="Id" class="form-control"  />
+                </div>
+
+           
+
+                <div class="form-group form-col">
+                    <label for="Id_Destino">Id Destino<span class="text-danger"> *obligatorio</span></label>
+                    <input asp-for="Id_Destino" class="form-control" />
+                </div>
+
+
+
+
+
+
+
+                <div class="form-group form-col">
+                    <label for="Id_Pais">País<span class="text-danger"> *obligatorio</span></label>
+                    @Html.DropDownListFor(model => model.Id_Pais, Model.Paises, "Seleccione un país", new { @class = "form-control tom-select", id = "Id_Pais" })
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group form-col">
+                    <label for="Latitud">Latitud <span class="text-danger"> *obligatorio</span></label>
+                    <input asp-for="Latitud" id="Latitude" class="form-control" />
+                </div>
+
+                <div class="form-group form-col">
+                    <label for="Longitud">Longitud<span class="text-danger"> *obligatorio</span> </label>
+                    <input asp-for="Longitud" id="Longitude" class="form-control" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                <button type="button" class="btn btn-azul-claro" data-bs-toggle="modal" data-bs-target="#ModalMap">
+                    <i class="fa fa-map-marker-alt"></i> Seleccionar Ubicación
+                </button>
+            </div>
+
+            <br /><br />
+
+            <!-- NUEVO: Selección de idiomas -->
+            <div class="form-group">
+                <label for="IdiomasSeleccionados">Idiomas<span class="text-danger">*</span></label>
+                <select asp-for="IdiomasSeleccionados" class="form-control tom-select-multiple" multiple
+                        asp-items="Model.Idiomas"></select>
+            </div>
+
+
+
+            <br />
+            <br />
+            <!-- Título -->
+            <div class="form-group w-100" id="tituloServicioContainer">
+                <div class="separador w-100">
+                    <h4 class="text-center font-weight-bold" id="tituloServicio">📚 Información por Idioma (opcional)</h4>
+                </div>
+                <br />
+            </div>
+
+            <!-- Botón traducir -->
+            <div class="d-flex justify-content-center mt-3">
+                <button type="button" id="btnTraducirInfo" class="btn btn-azul-claro">
+                    <i class="bi bi-translate m-2"></i> Traducir
+                </button>
+            </div>
+            <br />
+
+            <!-- Información por idioma -->
+            <div class="form-group">
+                <label>Información (ES)</label>
+                <textarea asp-for="Informacion" class="form-control" data-lang="es" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (EX)</label>
+                <textarea asp-for="InformacionEX" class="form-control" data-lang="ex" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (FR)</label>
+                <textarea asp-for="InformacionFR" class="form-control" data-lang="fr" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (US)</label>
+                <textarea asp-for="InformacionUS" class="form-control" data-lang="en" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (IT)</label>
+                <textarea asp-for="InformacionIT" class="form-control" data-lang="it" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (PT)</label>
+                <textarea asp-for="InformacionPT" class="form-control" data-lang="pt" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Información (RO)</label>
+                <textarea asp-for="InformacionRO" class="form-control" data-lang="ro" rows="2"></textarea>
+            </div>
+
+            <br />
+
+
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success"><i class="bi bi-floppy m-2"></i>Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left-square m-2"></i>Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal MAPA -->
+<div class="modal fade" id="ModalMap" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="ModalMapaddress">Ubicación</label>
+                    <input type="text" id="ModalMapaddress" class="form-control" placeholder="Buscar destino..." autocomplete="off" />
+                </div>
+
+                <div id="ModalMapPreview" style="width:100%; height:400px; margin:15px 0;"></div>
+
+                <div class="row">
+                    <div class="col-md-6"><label>Latitud:</label><input type="text" id="ModalMapLat" class="form-control" readonly /></div>
+                    <div class="col-md-6"><label>Longitud:</label><input type="text" id="ModalMapLon" class="form-control" readonly /></div>
+                </div>
+
+                <div class="mt-3 text-end">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALJjppZh8gC3M5BlioBUJTbRK5PHycWdI&libraries=places&callback=initAutocompleteMap">
+    </script>
+
+    <!-- Tom Select CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+
+    <!-- Tom Select JS -->
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+
+
+    <script>
+        // Google Maps
+        let map, marker, autocomplete;
+        window.initAutocompleteMap = function () {
+            const input = document.getElementById("ModalMapaddress");
+            const latInput = document.getElementById("ModalMapLat");
+            const lngInput = document.getElementById("ModalMapLon");
+            const previewMap = document.getElementById("ModalMapPreview");
+
+            autocomplete = new google.maps.places.Autocomplete(input, { types: ["(regions)"] });
+
+            map = new google.maps.Map(previewMap, {
+                center: { lat: 18.7357, lng: -70.1627 },
+                zoom: 6
+            });
+
+            marker = new google.maps.Marker({ map: map, draggable: false });
+
+            autocomplete.addListener("place_changed", function () {
+                const place = autocomplete.getPlace();
+                if (!place.geometry || !place.geometry.location) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Ubicación inválida",
+                        text: "Selecciona una opción válida del menú desplegable.",
+                        confirmButtonColor: "#3b82f6"
+                    });
+                    return;
+                }
+
+                const lat = place.geometry.location.lat().toFixed(6);
+                const lng = place.geometry.location.lng().toFixed(6);
+                latInput.value = lat;
+                lngInput.value = lng;
+                document.getElementById("Latitude").value = lat;
+                document.getElementById("Longitude").value = lng;
+                map.setCenter(place.geometry.location);
+                map.setZoom(15);
+                marker.setPosition(place.geometry.location);
+            });
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            new TomSelect('select.tom-select');
+            const alertaTipo = '@TempData["AlertaTipo"]';
+            const alertaMensaje = @Html.Raw(Json.Serialize(TempData["AlertaMensaje"]));
+
+            if (alertaTipo && alertaMensaje) {
+                Swal.fire({
+                    icon: alertaTipo === 'success' ? 'success' : 'error',
+                    title: alertaTipo === 'success' ? 'Éxito' : 'Error',
+                    text: alertaMensaje,
+                    confirmButtonColor: '#3b82f6'
+                }).then(() => {
+                    if (alertaTipo === 'success') {
+                        const form = document.querySelector('form');
+                        if (form) form.reset();
+                    }
+                });
+            }
+        });
+
+        // Imagen
+        let listaImagen = [];
+        function agregarImagen() {
+            const input = document.getElementById('inputImagen');
+            const preview = document.getElementById('preview');
+            const inputFinal = document.getElementById('Imagen');
+
+            if (input.files.length === 0) {
+                Swal.fire({
+                    icon: 'info',
+                    text: 'Selecciona una imagen antes de agregar.',
+                    confirmButtonColor: '#3b82f6'
+                });
+                return;
+            }
+
+            const file = input.files[0];
+            listaImagen = [file];
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.innerHTML = "";
+
+                const item = document.createElement("div");
+                item.className = "preview-item";
+
+                const img = document.createElement("img");
+                img.src = e.target.result;
+
+                const btn = document.createElement("button");
+                btn.innerHTML = "×";
+                btn.onclick = () => {
+                    item.remove();
+                    listaImagen = [];
+                    inputFinal.value = "";
+                };
+
+                item.appendChild(img);
+                item.appendChild(btn);
+                preview.appendChild(item);
+            };
+
+            reader.readAsDataURL(file);
+
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            inputFinal.files = dt.files;
+
+            input.value = "";
+        }
+
+
+
+            new TomSelect(".tom-select-multiple", {
+            plugins: ['remove_button'],
+            placeholder: "Selecciona uno o más idiomas..."
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                document.addEventListener("DOMContentLoaded", function () {
+            new TomSelect('select.tom-select');
+
+            const alertaTipo = '@TempData["AlertaTipo"]';
+            const alertaMensaje = '@TempData["AlertaMensaje"]'.replace(/&quot;/g, '"');
+
+            if (alertaTipo && alertaMensaje) {
+                Swal.fire({
+                    icon: alertaTipo === 'success' ? 'success' : 'error',
+                    title: alertaTipo === 'success' ? '✅ Éxito' : '❌ Error',
+                    text: alertaMensaje,
+                    confirmButtonColor: '#3b82f6'
+                }).then(() => {
+                    if (alertaTipo === 'success') {
+                        const form = document.querySelector('form');
+                        if (form) form.reset();
+                        document.getElementById("preview").innerHTML = "";
+                    }
+                });
+            }
+
+            new TomSelect(".tom-select-multiple", {
+                plugins: ['remove_button'],
+                placeholder: "Selecciona uno o más idiomas..."
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const tipo = '@TempData["AlertaTipo"]';
+            const mensaje = '@TempData["AlertaMensaje"]';
+
+            if (tipo && mensaje) {
+                Swal.fire({
+                    icon: tipo,
+                    title: tipo === 'success' ? '¡Éxito!' : 'Error',
+                    text: mensaje,
+                    confirmButtonColor: '#3b82f6'
+                });
+            }
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                (function () {
+          const btn = document.getElementById("btnTraducirInfo");
+          const API_URL = "https://erp.grupovdt.com/translate/TranslateMessages";
+
+          const useSwal = !!window.Swal;
+          const swal = (opts) => useSwal
+            ? Swal.fire(Object.assign({ confirmButtonColor: '#3b82f6' }, opts))
+            : alert(opts.text || opts.title || 'Aviso');
+
+          function getSource() {
+            return document.querySelector('textarea[data-lang="es"]');
+          }
+
+          function getTargets() {
+            return Array.from(document.querySelectorAll('textarea[data-lang]'))
+              .filter(t => {
+                const lang = (t.dataset.lang || "").toLowerCase();
+                return lang && lang !== "es" && lang !== "ex"; // EX no se traduce: se copia de ES
+              });
+          }
+
+          async function translate({ text, from = "es", to }) {
+            const url = `${API_URL}?text=${encodeURIComponent(text)}&fromLanguage=${encodeURIComponent(from)}&toLanguage=${encodeURIComponent(to)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+            return await res.json(); // asume JSON con string resultante
+          }
+
+          function setLoading(state) {
+            if (!btn) return;
+            btn.disabled = state;
+            btn.dataset.originalText = btn.dataset.originalText || btn.innerHTML;
+            btn.innerHTML = state
+              ? '<span class="spinner-border spinner-border-sm me-2"></span> Traduciendo…'
+              : btn.dataset.originalText;
+          }
+
+          btn?.addEventListener("click", async () => {
+            const src = getSource();
+            if (!src) return swal({ icon: 'warning', title: 'Falta ES', text: 'No se encontró el campo Español (ES).' });
+
+            const originalText = (src.value || "").trim();
+            if (!originalText) return swal({ icon: 'info', title: 'Vacío', text: 'La información en español está vacía.' });
+
+            const targets = getTargets();
+            if (!targets.length) return swal({ icon: 'info', title: 'Sin destinos', text: 'No hay campos destino para traducir.' });
+
+            setLoading(true);
+            try {
+              // 1) Copiar ES -> EX
+              const ex = document.querySelector('textarea[data-lang="ex"]');
+              if (ex) ex.value = originalText;
+
+              // 2) Traducir en paralelo
+              await Promise.all(targets.map(async (t) => {
+                const lang = t.dataset.lang.toLowerCase();
+                try {
+                  const translated = await translate({ text: originalText, to: lang });
+                  t.value = typeof translated === "string" ? translated : (translated?.text ?? "");
+                } catch (err) {
+                  console.error(`Error traduciendo a ${lang}:`, err);
+                  t.placeholder = "❗No se pudo traducir";
+                }
+              }));
+            } finally {
+              setLoading(false);
+            }
+          });
+        })();
+
+
+
+    </script>
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    .pac-container {
+        z-index: 2000 !important;
+        position: absolute !important;
+    }
+
+
+</style>

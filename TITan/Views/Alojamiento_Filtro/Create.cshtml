@@ -1,0 +1,62 @@
+﻿@model TITan.Models.Alojamiento_FiltroViewModel
+@{
+    ViewData["Title"] = "Autocompletar Alojamiento Filtro";
+}
+
+<div class="css-form-container">
+    <div class="cssGeneral2">
+        <br />
+        <h2>Carga Automática de Servicios por Hotel</h2>
+
+        @* Mostrar mensajes de éxito o errores *@
+        @if (!string.IsNullOrEmpty(ViewBag.Message))
+        {
+            <div class="alert alert-success">
+                @ViewBag.Message
+            </div>
+        }
+
+        @if (ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        @if (ViewBag.ErrorDetails != null)
+        {
+            <div class="alert alert-danger">
+                <strong>Detalles del error:</strong>
+                <pre>@ViewBag.ErrorDetails</pre>  <!-- Mostrar la excepción completa -->
+            </div>
+        }
+
+        @* Formulario para iniciar el proceso de autocompletado *@
+        <form asp-action="AutocompletarAlojamientos" asp-controller="Alojamiento_Filtro" method="post">
+           @*  <button type="submit" class="btn btn-primary">Autocompletar Alojamientos</button> *@
+            <div class="d-flex">
+
+                <button type="submit" class="btn btn-success">Autocompletar Alojamientos Filtros</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        
+        
+        
+        </form>
+
+        <br />
+
+        
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

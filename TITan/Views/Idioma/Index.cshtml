@@ -1,0 +1,341 @@
+﻿@using X.PagedList;
+@model IPagedList<TITan.Models.IdiomaViewModel>
+
+@{
+    ViewData["Title"] = "Idiomas";
+}
+
+<script src="~/js/parcevdt.js"></script>
+
+<!-- Header Section -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="page-title">
+                    <i class="bi bi-globe2"></i>
+                    Gestión de Idiomas
+                </h1>
+                <p class="page-subtitle text-muted">Administra los idiomas disponibles en el sistema</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="page-stats">
+                    <span class="badge bg-primary fs-6">
+                        <i class="bi bi-list-ul"></i>
+                        Total: @Model.TotalItemCount
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Bar -->
+<div class="action-bar">
+    <div class="container-fluid">
+        <div class="row g-3 align-items-center">
+            <!-- Create Button -->
+            <div class="col-auto">
+                <button type="button" class="btn btn-primary btn-create" data-bs-toggle="modal" data-bs-target="#modalCrearIdioma">
+                    <i class="bi bi-plus-lg"></i>
+                    <span class="btn-text">Nuevo Idioma</span>
+                </button>
+            </div>
+            
+            <!-- Search Form -->
+            <div class="col">
+                <form method="get" asp-controller="Idioma" asp-action="Index" class="search-form">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-code"></i></span>
+                                <input type="text" name="codigo" id="codigo" class="form-control" 
+                                       placeholder="Código" value="@ViewBag.codigo" maxlength="2" />
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-type"></i></span>
+                                <input type="text" name="nombre" id="nombre" class="form-control" 
+                                       placeholder="Nombre del idioma" value="@ViewBag.nombre" />
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-outline-primary">
+                                <i class="bi bi-search"></i>
+                                <span class="btn-text">Buscar</span>
+                            </button>
+                        </div>
+                        @if (!string.IsNullOrEmpty(ViewBag.codigo?.ToString()) || !string.IsNullOrEmpty(ViewBag.nombre?.ToString()))
+                        {
+                            <div class="col-auto">
+                                <a href="@Url.Action("Index", "Idioma")" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-lg"></i>
+                                    <span class="btn-text">Limpiar</span>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content Section -->
+<div class="content-section">
+    <div class="container-fluid">
+        @if (Model.Any())
+        {
+            <!-- Results Info -->
+            <div class="results-info">
+                <small class="text-muted">
+                    Mostrando @Model.FirstItemOnPage - @Model.LastItemOnPage de @Model.TotalItemCount idiomas
+                </small>
+            </div>
+
+            <!-- Data Table -->
+            <div class="card table-card">
+               
+                    <table class="table table-hover mb-0">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="col-code">
+                                    <i class="bi bi-code-square"></i>
+                                    Código
+                                </th>
+                                <th class="col-name">
+                                    <i class="bi bi-translate"></i>
+                                    Nombre del Idioma
+                                </th>
+                                <th class="col-actions text-center">
+                                    <i class="bi bi-gear"></i>
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="table-row">
+                                    <td class="code-cell">
+                                        <span class="language-code">@item.Id_Idioma</span>
+                                    </td>
+                                    <td class="name-cell">
+                                        <div class="language-info">
+                                            <span class="language-name">@item.Nombre</span>
+                                        </div>
+                                    </td>
+                                    <td class="actions-cell text-center">
+                                        <div class="btn-group action-buttons" role="group">
+                                            <button class="btn btn-sm btn-outline-info btn-editar-idioma"
+                                                    data-id="@item.Id_Idioma"
+                                                    data-nombre="@item.Nombre"
+                                                    data-bs-toggle="tooltip"
+                                                    title="Editar idioma">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                                    onclick="confirmarEliminarIdioma('@item.Id_Idioma')"
+                                                    data-bs-toggle="tooltip"
+                                                    title="Eliminar idioma">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+             
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-wrapper">
+                @await Html.PartialAsync("_paginacion", Model)
+            </div>
+        }
+        else
+        {
+            <!-- Empty State -->
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-globe2"></i>
+                </div>
+                <h3>No hay idiomas registrados</h3>
+                <p class="text-muted">Comienza creando tu primer idioma para el sistema</p>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCrearIdioma">
+                    <i class="bi bi-plus-lg"></i>
+                    Crear Primer Idioma
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal Crear Idioma -->
+<div class="modal fade" id="modalCrearIdioma" tabindex="-1" aria-labelledby="modalCrearLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modern-modal">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+                <div>
+                    <h5 class="modal-title" id="modalCrearLabel">Crear Nuevo Idioma</h5>
+                    <small class="text-muted">Agrega un idioma al sistema</small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formCrearIdioma" class="needs-validation" novalidate>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="id_idioma" placeholder="ES" 
+                               maxlength="2" required pattern="[A-Z]{2}" style="text-transform: uppercase;" />
+                        <label for="id_idioma">
+                            <i class="bi bi-code"></i>
+                            Código del Idioma
+                        </label>
+                        <div class="form-text">Código de 2 letras (ej: ES, EN, FR)</div>
+                        <div class="invalid-feedback">
+                            Por favor, ingresa un código válido de 2 letras mayúsculas
+                        </div>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="text" class="form-control" id="nombre" placeholder="Español" 
+                               maxlength="50" required />
+                        <label for="nombre">
+                            <i class="bi bi-translate"></i>
+                            Nombre del Idioma
+                        </label>
+                        <div class="form-text">Nombre completo del idioma</div>
+                        <div class="invalid-feedback">
+                            Por favor, ingresa el nombre del idioma
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-lg"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i>
+                            Guardar Idioma
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Idioma -->
+<div class="modal fade" id="modalEditarIdioma" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modern-modal">
+            <div class="modal-header">
+                <div class="modal-icon edit-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <div>
+                    <h5 class="modal-title" id="modalEditarLabel">Editar Idioma</h5>
+                    <small class="text-muted">Modifica la información del idioma</small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formEditarIdioma" class="needs-validation" novalidate>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="edit_id_idioma" placeholder="ES" readonly />
+                        <label for="edit_id_idioma">
+                            <i class="bi bi-code"></i>
+                            Código del Idioma
+                        </label>
+                        <div class="form-text">El código no se puede modificar</div>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="text" class="form-control" id="edit_nombre" placeholder="Español" 
+                               maxlength="50" required />
+                        <label for="edit_nombre">
+                            <i class="bi bi-translate"></i>
+                            Nombre del Idioma
+                        </label>
+                        <div class="invalid-feedback">
+                            Por favor, ingresa el nombre del idioma
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-lg"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i>
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+<script>
+// Inicializar tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+
+// Validación de formularios
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+
+// Manejo del modal de edición
+// Manejo del modal de edición
+document.addEventListener('DOMContentLoaded', function () {
+    const editButtons = document.querySelectorAll('.btn-editar-idioma');
+
+    editButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const id = this.getAttribute('data-id');
+            const nombre = this.getAttribute('data-nombre');
+
+            document.getElementById('edit_id_idioma').value = id;
+            document.getElementById('edit_nombre').value = nombre;
+
+            // Obtener o crear la instancia del modal correctamente
+            const modalElement = document.getElementById('modalEditarIdioma');
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modal.show();
+        });
+    });
+});
+
+// Auto-uppercase para código de idioma (si usas esto en otro input)
+const inputCodigo = document.getElementById('id_idioma');
+if (inputCodigo) {
+    inputCodigo.addEventListener('input', function () {
+        this.value = this.value.toUpperCase();
+    });
+}
+</script>

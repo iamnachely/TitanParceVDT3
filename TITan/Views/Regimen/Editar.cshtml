@@ -1,0 +1,18 @@
+﻿@model TITan.Models.RegimenViewModel
+
+<h1>Editar Régimen</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<form asp-action="EditarRegimen">
+    <partial name="_RegimenView" model="Model" />
+    <div class="form-group mt-5">
+        <input type="submit" value="Editar" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+    </div>
+</form>

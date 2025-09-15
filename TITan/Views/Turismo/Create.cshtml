@@ -1,0 +1,19 @@
+﻿@model TITan.Models.TurismoViewModel
+<div class="cssGeneral2">
+<h2>Crear Turismo</h2>
+
+        <form asp-action="Create" method="post" class="row" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_turismoView" model="Model" />
+            <div class="form-group col-md-12">
+                
+                <button type="submit" class="btn btn-success">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            </div>
+        </form>
+
+</div>
+
+
+
+
